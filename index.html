@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>タケルくんの卵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6ff;--card:#fff;--ink:#23344a;--sub:#6f84a0;--accent:#2f86f0;--accent2:#7cc8ff;--ok:#3cc47c;--ng:#ff6b6b;--line:#d4e4f6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{font-family:"M PLUS Rounded 1c",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  background-image:radial-gradient(circle at 15% 8%,#dcecff 0 16%,transparent 17%),radial-gradient(circle at 90% 85%,#d8f0ff 0 14%,transparent 15%)}
+#app{position:fixed;inset:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 12px)}
+.screen{display:none;flex:1;flex-direction:column;min-height:0}
+.screen.on{display:flex}
+button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:none}
+.ibtn{background:#fff;border:2px solid var(--line);border-radius:12px;width:42px;height:42px;font-size:19px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.ibtn:active{transform:scale(.92)}
+
+/* タイトル */
+.t-top{display:flex;justify-content:space-between;align-items:center}
+.ver{font-size:11px;color:var(--sub)}
+.t-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.4dvh,12px);text-align:center}
+.t-egg{height:clamp(100px,24dvh,190px);aspect-ratio:156/190;animation:bob 2.4s ease-in-out infinite}
+.t-egg svg{width:100%;height:100%}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+.logo{font-size:clamp(38px,11vw,56px);font-weight:800;letter-spacing:.06em;color:var(--accent);text-shadow:3px 3px 0 #fff,5px 5px 0 #b8d8ff;line-height:1.1}
+.tagline{font-size:clamp(12px,3.4vw,14px);color:var(--sub);line-height:1.5}
+.collect{font-size:13px;font-weight:800;background:#fff;border:2px solid var(--line);border-radius:20px;padding:4px 14px}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.lv{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:clamp(8px,1.8dvh,14px) 6px;font-size:clamp(18px,5vw,21px);font-weight:800;box-shadow:0 4px 0 var(--line)}
+.lv small{display:block;font-size:11px;color:var(--sub);font-weight:500;margin-top:2px}
+.lv:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.lv.mix{background:linear-gradient(90deg,#e0f0ff,#e8e4ff)}
+.link-btn{font-size:15px;color:var(--accent);font-weight:800;padding:8px 14px}
+
+/* クイズ */
+.q-top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#fff;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .3s}
+.count{font-weight:800;font-size:15px;min-width:48px;text-align:right}
+.egg-area{flex:1 1 auto;min-height:80px;display:flex;align-items:center;justify-content:center;position:relative}
+.egg-wrap{height:min(100%,200px);aspect-ratio:156/190;position:relative}
+.egg-wrap svg{width:100%;height:100%;display:block}
+.combo{position:absolute;left:4px;top:6px;font-weight:800;font-size:15px;color:#fff;background:var(--accent);border-radius:14px;padding:3px 10px;opacity:0;transition:opacity .2s}
+.combo.on{opacity:1}
+.cheer{position:absolute;top:8%;left:50%;transform:translateX(-50%);font-weight:800;font-size:clamp(18px,5.4vw,24px);color:var(--accent);opacity:0;white-space:nowrap;text-shadow:2px 2px 0 #fff}
+.cheer.show{animation:cheer 1s ease-out}
+@keyframes cheer{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px)}}
+.pt{position:absolute;left:50%;top:50%;font-size:22px;pointer-events:none;animation:fly .9s ease-out forwards}
+@keyframes fly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(var(--r));opacity:0}}
+.a-hop{animation:hop .6s}
+@keyframes hop{30%{transform:translateY(-34px) scale(1.05,.95)}55%{transform:translateY(0) scale(1.1,.88)}75%{transform:translateY(-10px)}}
+.a-spin{animation:spin .7s}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.a-squash{animation:squash .6s}
+@keyframes squash{25%{transform:scale(1.25,.75)}50%{transform:scale(.85,1.2)}75%{transform:scale(1.08,.94)}}
+.a-flip{animation:flip .7s}
+@keyframes flip{50%{transform:translateY(-30px) rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.a-dance{animation:dance .8s}
+@keyframes dance{20%{transform:rotate(-16deg) translateX(-10px)}40%{transform:rotate(16deg) translateX(10px)}60%{transform:rotate(-12deg) translateX(-6px)}80%{transform:rotate(10deg)}}
+.a-big{animation:big .9s}
+@keyframes big{30%{transform:scale(1.35) rotate(-8deg)}60%{transform:scale(1.2) rotate(8deg)}}
+.a-ng{animation:ng .5s}
+@keyframes ng{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.qcard{background:var(--card);border-radius:22px;border:3px solid var(--line);padding:clamp(8px,1.6dvh,14px) 50px;text-align:center;position:relative;margin:6px 0 10px;flex:0 0 auto}
+.qlabel{font-size:12px;color:var(--sub)}
+.qword{font-size:clamp(30px,10vw,48px);font-weight:800;line-height:1.2;word-break:break-word}
+.speak{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#e6f2ff;border-radius:50%;width:40px;height:40px;font-size:18px}
+.choices{flex:0 0 auto;display:flex;flex-direction:column;gap:clamp(6px,1.2dvh,10px)}
+.ch{height:clamp(50px,8.6dvh,72px);background:#fff;border:3px solid var(--line);border-radius:16px;font-size:clamp(17px,5.2vw,22px);font-weight:800;box-shadow:0 4px 0 var(--line);padding:0 10px;transition:background .15s}
+.ch:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ch.ok{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 4px 0 #2a9a5f}
+.ch.ng{background:var(--ng);border-color:var(--ng);color:#fff;box-shadow:0 4px 0 #d84d4d}
+
+/* 孵化 */
+.hatch{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.h-egg{height:min(40dvh,260px);aspect-ratio:156/190}
+.h-egg svg{width:100%;height:100%}
+.shake{animation:shake .32s 4}
+@keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.shake2{animation:shake2 .2s 8}
+@keyframes shake2{25%{transform:rotate(-16deg) scale(1.05)}75%{transform:rotate(16deg) scale(1.05)}}
+.h-msg{font-size:clamp(18px,5.4vw,24px);font-weight:800;min-height:1.5em}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
+.flash.go{animation:flash 1s ease-out}
+@keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+
+/* 結果 */
+.res{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.born{font-size:13px;color:var(--sub);text-align:center}
+.mei-card{border-radius:24px;padding:10px 12px 12px;border:3px solid var(--line);background:#fff;position:relative;overflow:hidden;text-align:center;flex:0 0 auto}
+.mei-card .art{height:clamp(110px,25dvh,190px);aspect-ratio:1;margin:0 auto;animation:appear .8s cubic-bezier(.2,1.6,.4,1)}
+.mei-card .art svg{width:100%;height:100%}
+@keyframes appear{0%{transform:scale(.1) rotate(-20deg)}100%{transform:scale(1)}}
+.rare-tag{display:inline-block;font-weight:800;font-size:13px;color:#fff;border-radius:10px;padding:2px 10px;margin-bottom:2px}
+.mei-name{font-size:clamp(24px,8vw,34px);font-weight:800;line-height:1.2}
+.stars{font-size:16px;letter-spacing:2px;color:#f5b400}
+.mei-desc{font-size:13px;margin-top:4px;line-height:1.5}
+.score{font-size:14px;font-weight:800}
+.score b{font-size:24px;color:var(--accent)}
+.new-badge{position:absolute;top:10px;left:10px;background:var(--ng);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.review{flex:1;min-height:0;background:#fff;border-radius:18px;border:2px solid var(--line);padding:8px 12px;display:flex;flex-direction:column}
+.review h3{font-size:14px;margin-bottom:4px}
+.review ul{flex:1;overflow-y:auto;min-height:0}
+.review li{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px dashed var(--line);font-size:15px}
+.review li b{font-weight:800}
+.review .perfect{flex:1;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:16px}
+.btns{display:flex;gap:10px;flex:0 0 auto}
+.btn{flex:1;padding:13px 6px;border-radius:16px;font-size:16px;font-weight:800;background:var(--accent);color:#fff;box-shadow:0 4px 0 #1f64c0}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+
+/* 図鑑 */
+.z-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.z-head h2{font-size:21px;flex:1}
+.z-sum{font-size:13px;font-weight:800;color:var(--sub)}
+.z-tabs{display:flex;gap:5px;margin-bottom:8px;overflow-x:auto;flex:0 0 auto}
+.z-tab{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:12px;padding:5px 9px;font-size:12px;font-weight:800}
+.z-tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;align-content:start;padding-bottom:6px}
+.cell{background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 2px 5px;text-align:center;position:relative}
+.cell svg{width:100%;height:auto;aspect-ratio:1;display:block}
+.cell .nm{font-weight:800;font-size:10px;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.cell .no{position:absolute;top:3px;left:5px;font-size:9px;color:var(--sub)}
+.cell.locked svg{filter:brightness(0) opacity(.13)}
+.cell.locked .nm{color:#c9b9a0}
+
+/* モーダル */
+.modal{position:fixed;inset:0;background:rgba(60,40,20,.45);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}
+.modal.on{display:flex}
+.m-box{background:#fff;border-radius:24px;padding:18px;width:100%;max-width:400px;max-height:90dvh;overflow-y:auto;text-align:center;animation:mpop .25s}
+@keyframes mpop{0%{transform:scale(.85);opacity:0}}
+.m-box h3{font-size:19px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-top:1px dashed var(--line);font-weight:800;font-size:15px;gap:10px}
+.sw{width:54px;height:30px;border-radius:20px;background:#ddd;position:relative;flex:0 0 auto;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--ok)}
+.sw.on::after{left:27px}
+.songs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.song{border:2px solid var(--line);border-radius:12px;padding:8px 4px;font-size:13px;font-weight:800;background:#fff}
+.song.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rates{font-size:12px;color:var(--sub);text-align:left;line-height:1.7;margin-top:6px;font-weight:500}
+.d-art{width:min(60vw,220px);aspect-ratio:1;margin:0 auto}
+.d-art svg{width:100%;height:100%}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- タイトル -->
+  <section class="screen on" id="s-title">
+    <div class="t-top"><span class="ver">ver 1.0</span><button class="ibtn" data-open="settings" aria-label="設定">⚙️</button></div>
+    <div class="t-main">
+      <div class="t-egg" id="tEgg"></div>
+      <div class="logo">タケルくんの卵</div>
+      <div class="tagline">20問の英単語で卵をあたためよう。<br>成績がいいほど、レアなタケルが生まれるよ！</div>
+      <div class="collect" id="tCollect">図鑑 0 / 0</div>
+      <div class="levels">
+        <button class="lv" data-lv="5">英検5級<small>やさしい</small></button>
+        <button class="lv" data-lv="4">英検4級<small>ふつう</small></button>
+        <button class="lv" data-lv="3">英検3級<small>むずかしい・レア↑</small></button>
+        <button class="lv mix" data-lv="0">ミックス<small>5〜3級・レア↑</small></button>
+      </div>
+      <button class="link-btn" id="toZukan">📖 タケル図鑑</button>
+    </div>
+  </section>
+
+  <!-- クイズ -->
+  <section class="screen" id="s-quiz">
+    <div class="q-top">
+      <button class="ibtn" id="quitBtn" aria-label="やめる">✕</button>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="count" id="count">1/20</div>
+      <button class="ibtn" data-open="settings" aria-label="設定">⚙️</button>
+    </div>
+    <div class="egg-area" id="eggArea">
+      <div class="combo" id="combo">2コンボ</div>
+      <div class="egg-wrap" id="qEgg"></div>
+      <div class="cheer" id="cheer">いいね！</div>
+    </div>
+    <div class="qcard">
+      <div class="qlabel" id="qlabel">この単語の意味は？</div>
+      <div class="qword" id="qword">apple</div>
+      <button class="speak" id="speak" aria-label="発音">🔊</button>
+    </div>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <!-- 孵化 -->
+  <section class="screen" id="s-hatch">
+    <div class="hatch">
+      <div class="h-egg" id="hEgg"></div>
+      <div class="h-msg" id="hMsg"></div>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section class="screen" id="s-result"><div class="res" id="res"></div></section>
+
+  <!-- 図鑑 -->
+  <section class="screen" id="s-zukan">
+    <div class="z-head"><button class="ibtn" id="zBack" aria-label="もどる">←</button><h2>タケル図鑑</h2><span class="z-sum" id="zSum"></span></div>
+    <div class="z-tabs" id="zTabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<!-- 設定 -->
+<div class="modal" id="m-settings"><div class="m-box">
+  <h3>⚙️ せってい</h3>
+  <div class="row">BGM<button class="sw" data-sw="bgm"></button></div>
+  <div class="row">効果音<button class="sw" data-sw="sfx"></button></div>
+  <div class="row">単語を自動で読み上げ<button class="sw" data-sw="voice"></button></div>
+  <div class="row" style="flex-direction:column;align-items:stretch">問題中のBGM<div class="songs" id="songs"></div></div>
+  <div class="row" style="flex-direction:column;align-items:stretch">レア度と出やすさ
+    <div class="rates">N ＜ R ＜ SR ＜ SSR ＜ UR ＜ LR の順にレア。<br>正解数が多いほどレアが出やすく、3級・ミックスはさらに少し出やすくなります。<br>LR（レジェンド）は全問正解でもめったに出ません。</div>
+  </div>
+  <button class="btn" style="width:100%;margin-top:10px" data-close>とじる</button>
+</div></div>
+
+<!-- やめる確認 -->
+<div class="modal" id="m-quit"><div class="m-box">
+  <h3>卵をあたためるのをやめる？</h3>
+  <p style="font-size:14px;color:var(--sub);margin-bottom:14px">ここまでの成績は消えてしまいます。</p>
+  <div class="btns"><button class="btn ghost" data-close>つづける</button><button class="btn" id="quitYes">やめる</button></div>
+</div></div>
+
+<!-- 図鑑詳細 -->
+<div class="modal" id="m-detail"><div class="m-box" id="detail"></div></div>
+
+<div class="flash" id="flash"></div>
+
+<script>
+"use strict";
+/* ================= 単語データ（英語:意味:品詞 n名詞 v動詞 a形容詞） ================= */
+const RAW = {
+5:`apple:りんご:n|banana:バナナ:n|orange:オレンジ:n|dog:犬:n|cat:ねこ:n|bird:鳥:n|fish:魚:n|rabbit:うさぎ:n|horse:馬:n|book:本:n|desk:机:n|chair:いす:n|pen:ペン:n|notebook:ノート:n|bag:かばん:n|cap:(つばのある)帽子:n|water:水:n|milk:牛乳:n|juice:ジュース:n|tea:お茶:n|bread:パン:n|egg:卵:n|rice:ご飯・米:n|cake:ケーキ:n|school:学校:n|teacher:先生:n|student:生徒:n|friend:友だち:n|family:家族:n|mother:母:n|father:父:n|sister:姉・妹:n|brother:兄・弟:n|morning:朝:n|afternoon:午後:n|night:夜:n|today:今日:n|house:家:n|room:部屋:n|kitchen:台所:n|window:窓:n|door:ドア:n|flower:花:n|tree:木:n|river:川:n|park:公園:n|sea:海:n|mountain:山:n|sky:空:n|rain:雨:n|snow:雪:n|spring:春:n|summer:夏:n|winter:冬:n|color:色:n|music:音楽:n|song:歌:n|hand:手:n|eye:目:n|name:名前:n|week:週:n|year:年:n|birthday:誕生日:n|car:車:n|bike:自転車:n|train:電車:n|city:都市:n|game:試合・ゲーム:n|picture:絵・写真:n|lunch:昼食:n|run:走る:v|swim:泳ぐ:v|eat:食べる:v|drink:飲む:v|sing:歌う:v|read:読む:v|write:書く:v|cook:料理する:v|sleep:眠る:v|open:開ける:v|close:閉める:v|walk:歩く:v|listen:聞く:v|speak:話す:v|study:勉強する:v|like:好きである:v|want:ほしい:v|go:行く:v|come:来る:v|watch:(じっと)見る:v|make:作る:v|buy:買う:v|help:手伝う:v|know:知っている:v|live:住む:v|use:使う:v|wash:洗う:v|dance:踊る:v|jump:跳ぶ:v|sit:すわる:v|stand:立つ:v|big:大きい:a|small:小さい:a|new:新しい:a|old:古い:a|cold:寒い・冷たい:a|hot:暑い・熱い:a|happy:幸せな:a|tall:背が高い:a|fast:速い:a|long:長い:a|short:短い:a|good:よい:a|bad:悪い:a|beautiful:美しい:a|cute:かわいい:a|young:若い:a|nice:すてきな:a|sad:悲しい:a|many:たくさんの:a`,
+4:`library:図書館:n|museum:博物館:n|hospital:病院:n|station:駅:n|weather:天気:n|vacation:休暇:n|ticket:切符:n|money:お金:n|idea:考え:n|question:質問:n|answer:答え:n|problem:問題:n|airport:空港:n|uniform:制服:n|dictionary:辞書:n|restaurant:レストラン:n|bridge:橋:n|building:建物:n|village:村:n|country:国:n|world:世界:n|plane:飛行機:n|map:地図:n|letter:手紙:n|message:伝言:n|homework:宿題:n|concert:コンサート:n|hobby:趣味:n|job:仕事:n|dream:夢:n|life:生活・命:n|clothes:服:n|shoe:くつ:n|meat:肉:n|vegetable:野菜:n|fruit:果物:n|breakfast:朝食:n|dinner:夕食:n|minute:分:n|hour:1時間:n|month:(暦の)月:n|museum:博物館:n|borrow:借りる:v|visit:訪れる:v|arrive:到着する:v|forget:忘れる:v|remember:覚えている:v|begin:始める:v|finish:終える:v|carry:運ぶ:v|decide:決める:v|travel:旅行する:v|practice:練習する:v|invite:招待する:v|wait:待つ:v|catch:つかまえる:v|sell:売る:v|leave:出発する:v|return:戻る:v|send:送る:v|show:見せる:v|teach:教える:v|learn:学ぶ:v|lose:なくす:v|find:見つける:v|build:建てる:v|draw:(線で絵を)描く:v|change:変える:v|enjoy:楽しむ:v|hope:望む:v|move:動かす:v|call:電話する:v|clean:掃除する:v|plan:計画する:v|busy:忙しい:a|famous:有名な:a|interesting:おもしろい:a|easy:簡単な:a|difficult:難しい:a|sick:病気の:a|early:早い:a|popular:人気のある:a|quiet:静かな:a|hungry:おなかがすいた:a|tired:疲れた:a|free:ひまな:a|warm:暖かい:a|cool:すずしい:a|dark:暗い:a|strong:強い:a|weak:弱い:a|rich:金持ちの:a|poor:貧しい:a|heavy:重い:a|light:軽い:a|expensive:高価な:a|cheap:安い:a|favorite:お気に入りの:a|wonderful:すばらしい:a|sure:確信して:a`,
+3:`environment:環境:n|experience:経験:n|festival:祭り:n|information:情報:n|island:島:n|language:言語:n|nature:自然:n|culture:文化:n|future:未来:n|temperature:温度:n|accident:事故:n|advice:助言:n|history:歴史:n|population:人口:n|opinion:意見:n|earth:地球:n|pollution:汚染:n|technology:科学技術:n|scientist:科学者:n|government:政府:n|peace:平和:n|war:戦争:n|effort:努力:n|chance:機会:n|reason:理由:n|result:結果:n|goal:目標:n|event:行事・出来事:n|tradition:伝統:n|century:世紀:n|symbol:象徴:n|rule:規則:n|area:地域:n|explain:説明する:v|understand:理解する:v|protect:守る:v|solve:解決する:v|introduce:紹介する:v|believe:信じる:v|collect:集める:v|improve:改善する:v|receive:受け取る:v|share:共有する:v|worry:心配する:v|choose:選ぶ:v|continue:続ける:v|break:こわす:v|spend:(時間を)過ごす:v|save:救う・節約する:v|raise:育てる・上げる:v|reach:着く:v|produce:生産する:v|communicate:意思を伝え合う:v|discover:発見する:v|invent:発明する:v|develop:発達させる:v|prepare:準備する:v|agree:賛成する:v|waste:むだにする:v|increase:増える:v|decrease:減る:v|recycle:再利用する:v|respect:尊敬する:v|important:重要な:a|necessary:必要な:a|dangerous:危険な:a|different:異なる:a|special:特別な:a|careful:注意深い:a|useful:役に立つ:a|traditional:伝統的な:a|foreign:外国の:a|kind:親切な:a|excited:わくわくした:a|surprised:驚いた:a|glad:うれしい:a|afraid:こわがって:a|lucky:幸運な:a|possible:可能な:a|natural:自然の:a|international:国際的な:a|similar:似ている:a|simple:単純な:a|safe:安全な:a`
+};
+const WORDS = {};
+for (const k in RAW){
+  const seen = new Set();
+  WORDS[k] = RAW[k].split("|").map(s=>s.split(":")).filter(w=>{ if(seen.has(w[0])) return false; seen.add(w[0]); return true; })
+    .map(w=>({en:w[0], ja:w[1], pos:w[2], lv:+k}));
+}
+
+/* ================= キャラクターデータ ================= */
+// 名前|レア度|体色|おなか色|形|目|口|頭|おまけ|説明
+const CHAR_RAW = `
+どろんこ|1|#a47148|#d8b58f|r|n|grin|spiky|spots,bandage|毎日どろだらけで帰ってくるわんぱくタケル。
+やんちゃ|1|#ff9f43|#ffe0c0|r|angry|grin|spiky|bandage|けんかっ早いけど、ほんとはやさしい。
+ねぼすけ|1|#b8c4e8|#e6ebf8|r|sleepy|o|nightcap|zzz|授業中によくねている。起こすとおこる。
+はなたれ|1|#a8dcff|#e3f4ff|r|cry|open|spiky|snot|鼻水がいつもたれている。キモい。
+おっさん|1|#f4c9a0|#fbe2cc|r|tired|mustache|hair3||なぜか背広を持っている。キモかわ代表。
+すねげ|1|#ffe066|#fff3b0|r|n|grin|spiky|legs|足だけやたらと立派。キモい。
+はっぱ|1|#8ee07a|#dcf7d0|r|n|beak|sprout||光を浴びるとちょっとだけ伸びる。
+いし|1|#b8b8b8|#d9d9d9|w|dot|line|none|spots|ほとんど動かない。たまに転がる。
+おにぎり|1|#ffffff|#3a3a3a|t|dot|grin|none||おなかののりがチャームポイント。
+ダンゴムシ|1|#8a96a8|#a8b4c4|w|dot|line|antenna|stripes2|さわるとすぐ丸くなる。ちょっとキモい。
+トカゲ|1|#8fd36a|#d8f5c6|r|n|smile|none|tail,spots|しっぽが自慢。切れてもまた生える。
+ヤモリ|1|#c8b48a|#ece0c4|w|big|smile|none|tail|かべにピタッとはりつける。キモかわ。
+オタマジャクシ|1|#3a3a4a|#6a6a7a|s|n|o|none||もうすぐカエルになる予定。
+カエル|1|#7fd36a|#d8f5c6|w|frog|grin|none||ケロッと忘れて、ケロッと思い出す。
+コウモリ|1|#5a4a7a|#8a7aaa|r|n|fang|catears|darkwings|夜になると元気になる。
+こぐま|1|#b07a4f|#e0c09c|r|dot|w|bear||はちみつのにおいにつられる。
+こいぬ|1|#e8c48a|#fff3dc|r|n|w|dogears|tongue|しっぽをふって単語を追いかける。
+キャップ|1|#ffe58a|#fff6cc|r|n|grin|cap||帽子は後ろ向きがこだわり。
+サッカー|1|#ffffff|#ffffff|r|n|grin|spiky|ball|ボールが友だち。休み時間は全力。
+やきゅう|1|#fff0e0|#ffffff|r|angry|grin|cap|bandage|ホームランをねらう未来のスター。
+ヘッドホン|1|#7ec8f0|#d6effc|r|sleepy|smile|headphones|notes|いつも音楽を聴いている。
+ゴーグル|1|#ffb84d|#ffe3b8|r|goggles|grin|spiky||どこでも探検する冒険家。
+ばんそうこう|1|#ffc89a|#ffe8d4|r|n|grin|spiky|bandage|転んでもすぐ立ち上がる。
+まゆげ|1|#ffe58a|#fff6cc|r|n|grin|spiky|brows|まゆげで気持ちが全部わかる。
+くちびる|1|#ffe066|#fff3b0|r|n|lips|spiky||くちびるだけ異様にセクシー。キモい。
+よだれ|1|#ffe066|#fff3b0|r|big|drool|none||おいしそうな単語を見るとよだれが止まらない。
+しろめ|1|#ffd3b0|#ffeadb|r|white|open|spiky||目が合っているのか、いないのか。キモい。
+げっぷ|1|#b4e07a|#e3f5c8|r|sleepy|open|none|burp|給食を食べすぎた。ちょっとくさい。
+ぶよぶよ|1|#ff9ec7|#ffd6e8|s|dot|wavy|none||さわると「ぶよん」と音がする。
+ナメクジ|1|#c6e06a|#e8f5b8|s|stalk|drool|none||通ったあとがキラキラ光る。キモい。
+ほこり|1|#9c9c9c|#bdbdbd|b|dot|line|none|fuzz|部屋のすみっこが好き。キモい。
+くつした|1|#e6e0d0|#f5f0e4|t|tired|open|none|flies,spots|部活帰りのくつした。においがヤバい。キモい。
+モヒカン|1|#ffd3b0|#ffeadb|r|angry|grin|mohawk||髪型だけはいつも気合いが入っている。
+とさか|1|#ffffff|#fff4e6|r|n|beak|crest||朝いちばんに大声であいさつする。
+カレー|1|#e8a040|#fff0b0|w|n|grin|none|spots|からさは中辛。人気ナンバーワン。
+からあげ|1|#d8902a|#f0c070|b|n|grin|none|fuzz|カリッとジューシー。お弁当の主役。
+ソーダ|1|#8fd8ff|#e0f6ff|t|sparkle|grin|none|bubbles|シュワッと元気がはじける。
+たまご|1|#ffe58a|#fff6cc|r|n|beak|spiky||いちばんふつうのタケル。でもそれがいい。
+ねぐせ|1|#ffe58a|#fff6cc|r|sleepy|o|messy||毎朝ねぐせがひどい。
+くしゃみ|1|#ffd3b0|#ffeadb|r|closed|open|spiky|snot|へっくしょい！キモい。
+いがぐり|1|#a8845f|#e6cfae|r|n|grin|none|spikes|秋になるとあらわれる。さわると痛い。
+炎|2|#ff7a45|#ffd0b0|r|angry|grin|flame||やる気がメラメラ燃えている。
+いかずち|2|#ffe14d|#fff6b8|r|angry|fang|bolt||さわるとビリッとくる。
+森|2|#6fcf5a|#d4f5c6|r|n|grin|sprout2||ふたばが大きく育ったタケル。
+サメ|2|#6aa8d8|#e8f4ff|r|angry|shark|fin|bubbles|海のギャング。でも泳ぐのは遅い。
+カブトムシ|2|#7a4a2a|#a8704a|r|angry|grin|beetle|shine|昆虫界のキング。夏休みのヒーロー。
+クワガタ|2|#2a2a30|#4a4a54|r|angry|line|kuwagata|shine|大きなあごで単語をはさみこむ。
+きょうりゅう|2|#6fcf5a|#d4f5c6|r|n|fang|none|plates,tail|大昔からやってきた小さなきょうりゅう。
+プテラ|2|#c89a6a|#ecd2b4|r|angry|beak|crest|darkwings|空を飛ぶのが得意。着地は苦手。
+こおに|2|#ff6b6b|#ffd3d3|r|angry|fang|horns|tigerstripes|節分になるとかくれる。
+こあくま|2|#9a6bd6|#d9c6f5|r|angry|fang|horns|tail|いたずら好き。でも根はいい子。
+ゾンビ|2|#9cc79a|#cfe6cd|r|x|teeth|none|stitches|何度まちがえても立ち上がる。
+ほねほね|2|#f8f8f0|#ffffff|r|hollow|teeth|none||カルシウムのとりすぎ。
+みつめ|2|#b28ae0|#e9dcf8|r|three|grin|none||3つ目でテストの答えを見抜く。キモい。
+ひとつめ|2|#8fd36a|#d8f5c6|r|cyclops|fang|none||大きな1つ目でじっと見てくる。キモい。
+しょくしゅ|2|#ff8fb8|#ffd6e6|r|n|o|none|tentacles|足がたくさん。数えるとふえる。キモい。
+けむくじゃら|2|#8a5a3a|#b98a66|b|dot|open|none|fuzz|毛の中に何か住んでいる。キモい。
+はぐき|2|#ffe066|#fff3b0|r|n|gums|spiky||笑うと歯ぐきが全部見える。キモい。
+むしば|2|#ffe8a0|#fff6d6|r|cry|cavity|spiky||あまい物の食べすぎ。キモい。
+おばけ|2|#ffffff|#f2f2ff|s|n|o|none||夜になると透明になる。
+グラサン|2|#ffd43b|#fff3b0|r|sun|grin|spiky||だまっていてもかっこいい。
+うずまき|2|#ffb84d|#ffe3b8|r|spiral|zig|none||見つめると目が回る。
+プロペラ|2|#7ec8f0|#d6effc|r|n|grin|propeller||たまに飛ぶ。たまに落ちる。
+うちゅう|2|#9de07a|#dcf5cf|t|n|o|antenna||ピピピ…と電波を受信中。
+ヤンキー|2|#ffd3b0|#ffeadb|r|sun|line|pompadour||リーゼントはくずさない。勉強もがんばる。
+カッパ|2|#7fd36a|#fff0a0|r|n|beak|plate||頭のお皿がかわくと元気がなくなる。
+ペンギン|2|#2f3a4a|#ffffff|r|n|beak|none||泳ぎが得意。歩くのは苦手。
+オオカミ|2|#8a96a8|#d8dee6|r|angry|fang|catears|tail|満月の夜に遠ぼえする。
+トラ|2|#ffa23a|#fff0d8|r|angry|w|catears|tigerstripes|しま模様がほこり。
+ゴリラ|2|#4a4a54|#8a8a94|w|angry|line|bear|brows|胸をたたいて気合いを入れる。
+ハリネズミ|2|#a8845f|#e6cfae|r|n|beak|none|spikes|さわると痛い。でも抱きしめたい。
+さざなみ|2|#5bb8f0|#d3eefc|w|wink|grin|drop|bubbles|海の音が聞こえるタケル。
+ドラゴン|3|#5fbf6a|#d4f0c4|r|angry|fang|horns|wings,tail,plates|小さいけど火をふける。
+星|3|#ffd84d|#fff3b0|r|sparkle|grin|star|sparkles|夜空のようにキラキラかがやく。
+三日月|3|#3b4a8a|#7c8fd6|r|sleepy|smile|moon|sparkles|夜にだけ本気を出す。
+雪|3|#ffffff|#eaf6ff|r|n|beak|snow|sparkles|ふれると冷たい。心はあったかい。
+にんじゃ|3|#3a3a4a|#6a6a7a|r|mask|line|headband||気配を消して単語を覚える。
+さむらい|3|#f4d0a8|#fbe8d4|r|angry|line|topknot|scar|一語一語に命をかける。
+きし|3|#c8d0dc|#e6eaf0|r|n|line|helmet|sparkles|正義の心で英単語を守る。
+ロボット|3|#b8c4d0|#dde4ea|t|robot|teeth|antenna|bolts|ピポパ…単語データ読みこみ中。
+マグマ|3|#ff5a36|#ffb08a|s|angry|fang|flame||怒ると体がとける。キモい。
+タコ|3|#ff6b5b|#ffc4bc|t|n|o|none|tentacles,spots|8本の足で8倍覚える。キモかわ。
+めだま|3|#ffb3c7|#ffe0ea|b|many|o|none||目がいっぱい。全部こっちを見ている。キモい。
+ミイラ|3|#efe6cf|#f7f1e2|t|dot|line|none|wraps|包帯の下はひみつ。
+ピエロ|3|#ffffff|#ffe6f0|r|n|clown|none|dots|笑っているけど何を考えているかわからない。キモい。
+ライオン|3|#ffc04a|#fff0c4|r|angry|w|none|mane|百獣の王。たてがみが自慢。
+パンダ|3|#ffffff|#ffffff|r|panda|w|pandaears||ささを食べながら勉強する。
+かいぞく|3|#f4d0a8|#fbe8d4|r|patch|grin|bandana|scar|英単語という宝をさがす海賊。
+ほうせき|3|#4fd1c5|#c8f5ef|r|sparkle|grin|gem|sparkles|体の中で光が反射している。
+ティラノ|3|#4a9a4a|#b8e0a8|r|angry|shark|none|plates,tail|きょうりゅうの王さま。手はみじかい。
+オーロラ|3|#7ee0c0|#d8c8ff|r|sparkle|smile|none|aura,sparkles|空の上でゆらゆら光る。
+ゆうしゃ|3|#ffe0b8|#fff2e0|r|sparkle|grin|spiky|cape,sparkles|伝説の剣をさがして旅をしている。
+太陽|4|#ffb627|#ffe08a|r|sparkle|grin|none|rays,sparkles|まぶしすぎて直視できない。
+氷竜|4|#bfe8ff|#ffffff|r|angry|fang|icecrown|wings,tail,sparkles|ふれたものを一瞬でこおらせるドラゴン。
+王さま|4|#ff6b6b|#ffe0b0|r|n|mustache|crown|cape,sparkles|えらそう。でもやさしい。
+まほうつかい|4|#6c5ce7|#c9c2ff|r|wink|smile|wizard|sparkles|単語を呪文に変えてしまう。
+ふしちょう|4|#ff7a2e|#ffd28a|r|angry|beak|flame|firewings,sparkles|何度でもよみがえる不死鳥。
+しんかい|4|#1e3a6a|#3d6aa8|r|big|fang|lure|bubbles|深い海の底からやってきた。キモかわ。
+エイリアン|4|#b8c0c8|#dde2e6|t|alien|line|antenna|aura|地球の言葉を研究中。キモい。
+キメラ|4|#a07ad0|#ddccf5|r|three|fang|horns|tentacles,wings|いろんな生き物がまざっている。キモい。
+雷竜|4|#ffd400|#fff3a0|r|angry|fang|bolt|darkwings,tail,plates|いなずまをまとって空をかけるドラゴン。
+だるま|4|#ff4d4d|#ffe6cc|w|angry|mustache|none|sparkles|七転び八起き。
+黒竜|4|#2a2a36|#4a4a5a|r|sparkle|fang|horns|darkwings,tail,aura|やみの中から現れる黒いドラゴン。
+おうごんおっさん|4|#ffd23d|#fff0a0|r|tired|mustache|hair3|sparkles|なぜか金色に輝くおっさん。キモかわ。
+虹竜|5|#ffffff|#fff4fb|r|sparkle|fang|horns|rainbow,wings,sparkles|一度もまちがえない伝説のドラゴン。
+てんし|5|#fffdf0|#ffffff|r|n|smile|halo|angelwings,sparkles|まちがえた単語をそっと教えてくれる。
+まおう|5|#4a2a6a|#8a5ab0|r|angry|fang|devilcrown|darkwings,tail,aura|闇の力で英単語を支配する。
+時|5|#d8c090|#f5ead0|r|clock|line|none|sparkles,aura|時間をあやつる。テスト時間ものばせる？
+ダイヤ|5|#c8f0ff|#ffffff|r|sparkle|grin|gem|sparkles,aura|世界一かたくて、世界一キラキラ。
+竜王|5|#e8402a|#ffc080|r|angry|fang|crown|firewings,tail,plates,aura|すべてのドラゴンをしたがえる王。
+銀河竜|6|#3b2f7a|#7d6bd6|r|sparkle|fang|horns|galaxy,ring,darkwings|宇宙のはてから生まれたまぼろしのドラゴン。
+はじまり|6|#fff6d0|#ffffff|r|sparkle|grin|halo|galaxy,rainbow,angelwings|すべてのタケルの生みの親。
+かみおっさん|6|#ffe27a|#fff6c4|r|tired|mustache|halo|rays,angelwings,sparkles|伝説の神々しいおっさん。キモかわの神。`;
+const CHARS = CHAR_RAW.trim().split("\n").map((l,i)=>{
+  const [nm,r,body,belly,shape,eyes,mouth,head,ex,desc]=l.split("|");
+  return {no:i+1,id:nm,name:nm+"のタケル",r:+r,body,belly,shape,eyes,mouth,head,ex:ex?ex.split(","):[],desc};
+});
+const RARE = {1:{l:"N",c:"#9aa5b1",g:"#ffffff"},2:{l:"R",c:"#3cc47c",g:"#b8f5c8"},3:{l:"SR",c:"#3d8ef5",g:"#a8d4ff"},
+  4:{l:"SSR",c:"#f0a500",g:"#ffd84d"},5:{l:"UR",c:"#ff4fa0",g:"#ff9fd0"},6:{l:"LR",c:"#7d5cff",g:"#b9a4ff"}};
+
+/* ================= キャラSVG ================= */
+let UID=0;
+const K="#3a2a1a";
+const GEO={r:{top:52,ey:96,ex:20},t:{top:40,ey:92,ex:18},w:{top:66,ey:108,ex:24},s:{top:54,ey:98,ex:20},b:{top:52,ey:96,ex:20}};
+const BODY={
+ r:"M100 52 C60 52 42 90 42 124 C42 160 68 180 100 180 C132 180 158 160 158 124 C158 90 140 52 100 52Z",
+ b:"M100 52 C60 52 42 90 42 124 C42 160 68 180 100 180 C132 180 158 160 158 124 C158 90 140 52 100 52Z",
+ t:"M100 40 C68 40 52 84 52 124 C52 160 72 180 100 180 C128 180 148 160 148 124 C148 84 132 40 100 40Z",
+ w:"M100 66 C50 66 30 100 30 130 C30 162 60 180 100 180 C140 180 170 162 170 130 C170 100 150 66 100 66Z",
+ s:"M100 54 C62 54 44 92 44 126 L44 166 Q52 182 60 168 Q70 186 82 170 Q93 188 104 170 Q116 186 128 170 Q140 184 156 166 L156 126 C156 92 138 54 100 54Z"
+};
+function star(cx,cy,R,r,fill,extra=""){let p="";for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r:R;p+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1);}return `<path d="${p}Z" fill="${fill}" ${extra}/>`;}
+function eyesSVG(m,y,L,R){
+  const t=m.eyes, n=x=>`<circle cx="${x}" cy="${y}" r="7" fill="${K}"/><circle cx="${x+2.5}" cy="${y-3}" r="2.4" fill="#fff"/>`;
+  const both=f=>f(L,0)+f(R,1);
+  switch(t){
+  case "dot": return both(x=>`<circle cx="${x}" cy="${y}" r="4.2" fill="${K}"/>`);
+  case "big": return both((x,i)=>`<circle cx="${x}" cy="${y-2}" r="14" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="${x+(i?-4:4)}" cy="${y+2}" r="6.5" fill="${K}"/><circle cx="${x+(i?-2:6)}" cy="${y}" r="2" fill="#fff"/>`);
+  case "sleepy": return both(x=>`<path d="M${x-8} ${y} Q${x} ${y+6} ${x+8} ${y}" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`);
+  case "angry": return n(L)+n(R)+`<path d="M${L-10} ${y-15} L${L+8} ${y-9}" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M${R+10} ${y-15} L${R-8} ${y-9}" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`;
+  case "sparkle": return both(x=>`<circle cx="${x}" cy="${y}" r="8.5" fill="${K}"/><circle cx="${x+3}" cy="${y-3.5}" r="3.2" fill="#fff"/><circle cx="${x-3}" cy="${y+3}" r="1.6" fill="#fff"/>`);
+  case "cry": return n(L)+n(R)+both(x=>`<path d="M${x-3} ${y+8} q-5 9 0 13 q5 -4 0 -13z" fill="#6cc0ff"/>`);
+  case "wink": return n(L)+`<path d="M${R-8} ${y+2} Q${R} ${y-7} ${R+8} ${y+2}" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  case "heart": return both(x=>`<path d="M${x} ${y+8} C${x-13} ${y-1} ${x-7} ${y-12} ${x} ${y-4} C${x+7} ${y-12} ${x+13} ${y-1} ${x} ${y+8}Z" fill="#ff3d74"/>`);
+  case "spiral": return both(x=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M${x} ${y} m-1 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -7 0 a5.5 5.5 0 1 1 11 0" fill="none" stroke="${K}" stroke-width="1.8"/>`);
+  case "three": return n(L)+n(R)+`<ellipse cx="100" cy="${y-20}" rx="9" ry="7" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="100" cy="${y-20}" r="4.5" fill="${K}"/>`;
+  case "cyclops": return `<circle cx="100" cy="${y}" r="18" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="101" cy="${y+2}" r="9" fill="${K}"/><circle cx="104" cy="${y-1}" r="3" fill="#fff"/>`;
+  case "many": return [[78,y-2,7],[122,y-2,7],[100,y-18,6],[64,y+14,5],[136,y+14,5],[100,y+4,4],[86,y-30,4],[116,y-30,4],[56,y-8,4],[144,y-8,4]].map(([x,yy,r])=>`<circle cx="${x}" cy="${yy}" r="${r}" fill="#fff" stroke="${K}" stroke-width="1.8"/><circle cx="${x+1}" cy="${yy+1}" r="${r*.5}" fill="${K}"/>`).join("");
+  case "white": return both(x=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="${x+1}" cy="${y-1}" r="1.5" fill="${K}"/>`);
+  case "x": return both(x=>`<path d="M${x-6} ${y-6} L${x+6} ${y+6} M${x+6} ${y-6} L${x-6} ${y+6}" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`);
+  case "hollow": return both(x=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="11" fill="${K}"/>`)+`<path d="M97 ${y+10} L100 ${y+5} L103 ${y+10}Z" fill="${K}"/>`;
+  case "sun": return `<path d="M${L-15} ${y-7} h30 v5 q0 11 -15 11 q-15 0 -15 -11z" fill="#1d1d1d"/><path d="M${R-15} ${y-7} h30 v5 q0 11 -15 11 q-15 0 -15 -11z" fill="#1d1d1d"/><path d="M${L+15} ${y-5} H${R-15}" stroke="#1d1d1d" stroke-width="3"/><path d="M${L-9} ${y-3} l6 0" stroke="#fff" stroke-width="2" opacity=".6"/>`;
+  case "mask": return `<rect x="50" y="${y-12}" width="100" height="22" rx="10" fill="#1d1d24"/>`+both(x=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#fff"/><circle cx="${x}" cy="${y}" r="2.6" fill="${K}"/>`);
+  case "robot": return both(x=>`<rect x="${x-9}" y="${y-8}" width="18" height="15" rx="3" fill="#2b2b33"/><rect x="${x-5}" y="${y-4}" width="7" height="7" fill="#6ff0ff"/>`);
+  case "alien": return `<ellipse cx="${L-1}" cy="${y}" rx="11" ry="16" transform="rotate(-28 ${L-1} ${y})" fill="#101014"/><ellipse cx="${R+1}" cy="${y}" rx="11" ry="16" transform="rotate(28 ${R+1} ${y})" fill="#101014"/><circle cx="${L+2}" cy="${y-6}" r="3" fill="#fff"/><circle cx="${R+4}" cy="${y-6}" r="3" fill="#fff"/>`;
+  case "frog": return both(x=>`<circle cx="${x}" cy="${y-24}" r="14" fill="${m.body}" stroke="rgba(0,0,0,.12)" stroke-width="2.5"/>`+n(x).replace(/cy="(\d+)"/g,(a,b)=>`cy="${b-24}"`));
+  case "closed": return `<path d="M${L-7} ${y-6} L${L+5} ${y} L${L-7} ${y+6}" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M${R+7} ${y-6} L${R-5} ${y} L${R+7} ${y+6}" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  case "tired": return n(L)+n(R)+both(x=>`<path d="M${x-10} ${y-4} L${x+10} ${y-4}" stroke="${m.body}" stroke-width="7"/><path d="M${x-10} ${y-1} L${x+10} ${y-1}" stroke="${K}" stroke-width="2.5" stroke-linecap="round"/><path d="M${x-8} ${y+10} Q${x} ${y+15} ${x+8} ${y+10}" stroke="#a07a6a" stroke-width="2" fill="none"/>`);
+  case "stalk": return both((x,i)=>`<path d="M${x+(i?-6:6)} ${y-6} L${x+(i?4:-4)} ${y-36}" stroke="${m.body}" stroke-width="6" stroke-linecap="round"/><circle cx="${x+(i?4:-4)}" cy="${y-38}" r="8" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="${x+(i?4:-4)}" cy="${y-38}" r="3.6" fill="${K}"/>`);
+  case "clock": return both(x=>`<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${K}" stroke-width="2.5"/><path d="M${x} ${y} L${x} ${y-7} M${x} ${y} L${x+5} ${y+2}" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`);
+  case "panda": return both((x,i)=>`<ellipse cx="${x}" cy="${y+1}" rx="12" ry="10" transform="rotate(${i?20:-20} ${x} ${y})" fill="#222"/><circle cx="${x+(i?-1:1)}" cy="${y}" r="4" fill="#fff"/><circle cx="${x+(i?-1:1)}" cy="${y}" r="2" fill="${K}"/>`);
+  case "goggles": return `<path d="M50 ${y} H150" stroke="#555" stroke-width="5"/>`+both(x=>`<circle cx="${x}" cy="${y}" r="13" fill="#bfe8ff" stroke="#ff9f43" stroke-width="5"/><circle cx="${x}" cy="${y}" r="5.5" fill="${K}"/><circle cx="${x+3}" cy="${y-4}" r="2.4" fill="#fff"/>`);
+  case "patch": return n(R)+`<path d="M50 ${y-18} L150 ${y+10}" stroke="#222" stroke-width="2.5"/><ellipse cx="${L}" cy="${y}" rx="11" ry="9" fill="#1d1d1d"/>`;
+  default: return n(L)+n(R);
+  }
+}
+function mouthSVG(t,y,m){
+  switch(t){
+  case "grin": return `<path d="M86 ${y-5} Q100 ${y+16} 114 ${y-5}Z" fill="#7a2a2a" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><path d="M88 ${y-4} H112 L110 ${y} H90Z" fill="#fff"/>`;
+  case "shark": return `<path d="M82 ${y-4} Q100 ${y+16} 118 ${y-4}Z" fill="#7a2a2a"/><path d="M84 ${y-4} l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6Z" fill="#fff"/>`;
+  case "beak": return `<path d="M93 ${y-4} L100 ${y+5} L107 ${y-4}Z" fill="#ffa62b" stroke="#e8891a" stroke-width="1.5" stroke-linejoin="round"/>`;
+  case "smile": return `<path d="M90 ${y-3} Q100 ${y+8} 110 ${y-3}" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  case "o": return `<ellipse cx="100" cy="${y}" rx="4.5" ry="5.5" fill="#7a2a2a"/>`;
+  case "open": return `<path d="M87 ${y-4} Q100 ${y+20} 113 ${y-4}Z" fill="#7a2a2a"/><path d="M93 ${y+6} Q100 ${y+13} 107 ${y+6} Q100 ${y+1} 93 ${y+6}" fill="#ff7a8a"/>`;
+  case "fang": return `<path d="M89 ${y-3} Q100 ${y+8} 111 ${y-3}" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M92 ${y-1} l3 7 l3 -6z M108 ${y-1} l-3 7 l-3 -6z" fill="#fff" stroke="${K}" stroke-width="1.2"/>`;
+  case "drool": return `<path d="M90 ${y-3} Q100 ${y+12} 110 ${y-3}Z" fill="#7a2a2a"/><path d="M106 ${y+2} q3 14 1 20 q-5 3 -5 -4 q1 -8 0 -14z" fill="#9fe0ff" stroke="#6cc0ef" stroke-width="1"/>`;
+  case "teeth": return `<rect x="86" y="${y-5}" width="28" height="11" rx="3" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M93 ${y-5} V${y+6} M100 ${y-5} V${y+6} M107 ${y-5} V${y+6} M86 ${y} H114" stroke="${K}" stroke-width="1.5"/>`;
+  case "gums": return `<path d="M78 ${y-8} Q100 ${y+24} 122 ${y-8}Z" fill="#ff7a9a" stroke="#d84d70" stroke-width="2"/>`+[84,92,100,108,116].map((x,i)=>`<rect x="${x-3.5}" y="${y-4+(i%2)}" width="7" height="8" rx="2" fill="#fffdf0" stroke="#d8c8a0" stroke-width="1"/>`).join("");
+  case "mustache": return `<path d="M100 ${y-3} C92 ${y-10} 80 ${y-8} 74 ${y+1} C82 ${y-1} 92 ${y+4} 100 ${y} C108 ${y+4} 118 ${y-1} 126 ${y+1} C120 ${y-8} 108 ${y-10} 100 ${y-3}Z" fill="#5a3a22"/><path d="M95 ${y+7} Q100 ${y+10} 105 ${y+7}" stroke="${K}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  case "lips": return `<path d="M84 ${y} Q92 ${y-9} 100 ${y-3} Q108 ${y-9} 116 ${y} Q100 ${y+16} 84 ${y}Z" fill="#ff2d55" stroke="#c81e40" stroke-width="1.5"/><path d="M86 ${y} Q100 ${y+3} 114 ${y}" stroke="#c81e40" stroke-width="1.5" fill="none"/><ellipse cx="93" cy="${y-3}" rx="3" ry="1.5" fill="#fff" opacity=".7"/>`;
+  case "zig": return `<path d="M88 ${y} l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4" stroke="${K}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`;
+  case "w": return `<path d="M90 ${y-3} Q95 ${y+5} 100 ${y-1} Q105 ${y+5} 110 ${y-3}" stroke="${K}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+  case "line": return `<path d="M92 ${y} H108" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;
+  case "wavy": return `<path d="M86 ${y} q4 -5 7 0 t7 0 t7 0 t7 0" stroke="${K}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  case "cavity": return `<path d="M88 ${y-4} Q100 ${y+14} 112 ${y-4}Z" fill="#7a2a2a"/><rect x="91" y="${y-4}" width="6" height="6" fill="#fff"/><rect x="97.5" y="${y-4}" width="6" height="6" fill="#3a2a1a"/><rect x="104" y="${y-4}" width="6" height="6" fill="#fff"/>`;
+  case "clown": return `<circle cx="100" cy="${y-9}" r="7" fill="#ff2d2d"/><circle cx="98" cy="${y-11}" r="2" fill="#fff" opacity=".7"/><path d="M80 ${y-2} Q100 ${y+20} 120 ${y-2}" stroke="#e8203a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  default: return "";
+  }
+}
+function headSVG(m){
+  const b=m.body;
+  switch(m.head){
+  case "leaf": return `<path d="M100 56 Q98 42 104 36" stroke="#6b4a2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M104 40 C112 26 130 28 132 34 C124 46 110 46 104 40Z" fill="#5cbf4a"/>`;
+  case "sprout": return `<path d="M100 56 V40" stroke="#4c9a3a" stroke-width="4" stroke-linecap="round"/><path d="M100 42 C90 30 78 34 80 42 C86 46 96 46 100 42Z" fill="#5cbf4a"/><path d="M100 42 C110 30 122 34 120 42 C114 46 104 46 100 42Z" fill="#7ad65f"/>`;
+  case "sprout2": return `<path d="M100 56 V30" stroke="#4c9a3a" stroke-width="5" stroke-linecap="round"/><path d="M100 34 C84 14 62 22 64 34 C74 42 92 42 100 34Z" fill="#4cb83a"/><path d="M100 34 C116 14 138 22 136 34 C126 42 108 42 100 34Z" fill="#6fd458"/>`;
+  case "flame": return `<path d="M100 14 C112 30 124 38 116 56 C126 52 128 44 128 38 C140 56 128 72 100 72 C72 72 62 56 74 40 C74 48 80 54 86 54 C80 38 92 28 100 14Z" fill="#ff4d2e"/><path d="M100 36 C106 46 112 52 108 62 C104 68 96 68 92 62 C88 54 96 46 100 36Z" fill="#ffd43b"/>`;
+  case "drop": return `<path d="M100 22 C108 36 116 44 116 54 C116 63 108 68 100 68 C92 68 84 63 84 54 C84 44 92 36 100 22Z" fill="#4db3ef" stroke="#2d94d6" stroke-width="2"/><ellipse cx="94" cy="52" rx="3" ry="6" fill="#fff" opacity=".8"/>`;
+  case "nightcap": return `<path d="M62 66 Q100 8 140 64 Z" fill="#8e7cc3"/><path d="M60 66 Q100 54 142 64" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="148" cy="28" r="9" fill="#fff" stroke="#8e7cc3" stroke-width="3"/><path d="M138 62 Q150 40 146 34" stroke="#8e7cc3" stroke-width="6" fill="none"/>`;
+  case "cloud": return `<g fill="#fff" stroke="#d6dde6" stroke-width="2"><circle cx="84" cy="44" r="12"/><circle cx="118" cy="46" r="11"/><circle cx="101" cy="36" r="16"/></g>`;
+  case "flower": return [0,72,144,216,288].map(a=>`<circle cx="${100+11*Math.cos(a*Math.PI/180)}" cy="${38+11*Math.sin(a*Math.PI/180)}" r="8" fill="#fff"/>`).join("")+`<circle cx="100" cy="38" r="7" fill="#ffb800"/>`;
+  case "sakura": return [0,72,144,216,288].map(a=>`<ellipse cx="${100+9*Math.cos((a-90)*Math.PI/180)}" cy="${40+9*Math.sin((a-90)*Math.PI/180)}" rx="6" ry="9" transform="rotate(${a} ${100+9*Math.cos((a-90)*Math.PI/180)} ${40+9*Math.sin((a-90)*Math.PI/180)})" fill="#ff9ec0"/>`).join("")+`<circle cx="100" cy="40" r="4" fill="#ffe066"/>`;
+  case "swirl": return `<path d="M100 56 C96 44 104 36 112 38 C120 40 120 50 112 52 C106 54 104 46 110 44" stroke="#5ccfa8" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  case "ice": return `<path d="M76 60 L82 40 L90 56 L100 32 L110 56 L118 40 L124 60Z" fill="#d8f4ff" stroke="#8fd3ff" stroke-width="2" stroke-linejoin="round"/>`;
+  case "caramel": return `<path d="M64 76 C66 52 82 44 100 44 C118 44 134 52 136 76 Q128 68 120 78 Q110 66 100 76 Q90 66 80 78 Q72 68 64 76Z" fill="#a0521e"/>`;
+  case "tuft": return `<path d="M94 56 Q88 40 98 44 Q96 32 104 40 Q110 32 108 46 Q116 42 106 56" fill="${b}" stroke="rgba(0,0,0,.12)" stroke-width="2"/>`;
+  case "hair3": return `<path d="M92 56 Q86 38 96 32 M100 55 Q99 34 108 28 M108 56 Q116 40 112 32" stroke="#2a2a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  case "catears": return `<path d="M62 80 L66 46 L92 60Z" fill="${b}" stroke="rgba(0,0,0,.12)" stroke-width="2.5" stroke-linejoin="round"/><path d="M138 80 L134 46 L108 60Z" fill="${b}" stroke="rgba(0,0,0,.12)" stroke-width="2.5" stroke-linejoin="round"/><path d="M70 66 L70 54 L82 61Z M130 66 L130 54 L118 61Z" fill="#ffb3c7"/>`;
+  case "bunny": return `<ellipse cx="82" cy="20" rx="10" ry="28" fill="${b}" stroke="rgba(0,0,0,.12)" stroke-width="2.5"/><ellipse cx="118" cy="20" rx="10" ry="28" fill="${b}" stroke="rgba(0,0,0,.12)" stroke-width="2.5"/><ellipse cx="82" cy="22" rx="5" ry="20" fill="#ffc2d4"/><ellipse cx="118" cy="22" rx="5" ry="20" fill="#ffc2d4"/>`;
+  case "bear": case "pandaears": { const c=m.head==="pandaears"?"#222":b; return `<circle cx="66" cy="66" r="14" fill="${c}" stroke="rgba(0,0,0,.12)" stroke-width="2.5"/><circle cx="134" cy="66" r="14" fill="${c}" stroke="rgba(0,0,0,.12)" stroke-width="2.5"/>`+(c===b?`<circle cx="66" cy="66" r="7" fill="#e8c8a8"/><circle cx="134" cy="66" r="7" fill="#e8c8a8"/>`:""); }
+  case "antenna": return `<path d="M88 56 L78 28 M112 56 L122 28" stroke="#3a3a3a" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="26" r="6" fill="#ff5a8a"/><circle cx="122" cy="26" r="6" fill="#ff5a8a"/>`;
+  case "mushroom": return `<path d="M58 62 C58 30 142 30 142 62 Z" fill="#ff4d4d" stroke="#d83030" stroke-width="2"/><circle cx="82" cy="46" r="6" fill="#fff"/><circle cx="104" cy="38" r="7" fill="#fff"/><circle cx="124" cy="50" r="5" fill="#fff"/>`;
+  case "bow": return `<path d="M120 54 L100 42 L102 66Z M120 54 L140 42 L138 66Z" fill="#ff5c8d" stroke="#e03a6e" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="54" r="6" fill="#ff7aa3"/>`;
+  case "bolt": return `<path d="M104 14 L88 44 L100 44 L94 66 L114 34 L102 34 Z" fill="#ffd400" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/>`;
+  case "horns": return `<path d="M76 66 Q66 40 80 32 Q78 48 88 60Z" fill="#fff4dc" stroke="#c8a878" stroke-width="2"/><path d="M124 66 Q134 40 120 32 Q122 48 112 60Z" fill="#fff4dc" stroke="#c8a878" stroke-width="2"/>`;
+  case "horns2": return `<path d="M70 70 C50 66 52 40 70 46 C80 50 76 60 70 58" stroke="#c8a878" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M130 70 C150 66 148 40 130 46 C120 50 124 60 130 58" stroke="#c8a878" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  case "propeller": return `<path d="M100 56 V38" stroke="#555" stroke-width="4"/><ellipse cx="84" cy="36" rx="16" ry="5" fill="#ff6b6b"/><ellipse cx="116" cy="36" rx="16" ry="5" fill="#4dabf7"/><circle cx="100" cy="36" r="4" fill="#ffd43b"/>`;
+  case "messy": return `<path d="M70 70 L76 46 L84 62 L90 38 L98 58 L106 36 L112 58 L122 42 L124 64 L134 52 L132 72" fill="#6b4a2a" stroke="#4a3220" stroke-width="2" stroke-linejoin="round"/>`;
+  case "moon": return `<path d="M112 18 A24 24 0 1 0 116 64 A18 18 0 1 1 112 18Z" fill="#ffe066" stroke="#e8c030" stroke-width="2"/>`;
+  case "star": return star(100,36,20,9,"#ffc107",'stroke="#e0a000" stroke-width="2" stroke-linejoin="round"');
+  case "bigstar": return star(100,30,28,12,"#ffe36b",'stroke="#f5b400" stroke-width="2" stroke-linejoin="round"');
+  case "snow": return `<g stroke="#8fd3ff" stroke-width="3.5" stroke-linecap="round"><path d="M100 20 V56 M84 29 L116 47 M84 47 L116 29"/></g><circle cx="100" cy="38" r="4" fill="#bfe8ff"/>`;
+  case "sunflower": return Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<ellipse cx="${100+15*Math.cos(a)}" cy="${36+15*Math.sin(a)}" rx="8" ry="4" transform="rotate(${i*30} ${100+15*Math.cos(a)} ${36+15*Math.sin(a)})" fill="#ffc300"/>`}).join("")+`<circle cx="100" cy="36" r="10" fill="#7a4a1a"/>`;
+  case "gem": return `<path d="M86 40 L94 30 L106 30 L114 40 L100 60Z" fill="#7ef0ff" stroke="#2fb8d0" stroke-width="2" stroke-linejoin="round"/><path d="M86 40 H114 M94 30 L100 40 L106 30 M100 40 V60" stroke="#2fb8d0" stroke-width="1.5"/>`;
+  case "headband": return `<rect x="52" y="64" width="96" height="11" rx="4" fill="#e8203a"/><path d="M146 68 Q164 60 168 74 M146 72 Q160 80 166 88" stroke="#e8203a" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  case "topknot": return `<ellipse cx="100" cy="44" rx="10" ry="12" fill="#222"/><rect x="92" y="52" width="16" height="6" rx="2" fill="#e8203a"/>`;
+  case "crown": return `<path d="M72 60 L76 30 L88 46 L100 24 L112 46 L124 30 L128 60Z" fill="#ffd43b" stroke="#e0a800" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="48" r="4" fill="#ff4d4d"/><circle cx="84" cy="52" r="3" fill="#4dabf7"/><circle cx="116" cy="52" r="3" fill="#4dabf7"/>`;
+  case "devilcrown": return `<path d="M70 66 Q56 34 72 24 Q72 44 84 58Z M130 66 Q144 34 128 24 Q128 44 116 58Z" fill="#2a1a3a"/><path d="M80 58 L84 34 L94 48 L100 30 L106 48 L116 34 L120 58Z" fill="#c9a2ff" stroke="#7d5cff" stroke-width="2" stroke-linejoin="round"/>`;
+  case "wizard": return `<path d="M64 64 L104 4 L136 64Z" fill="#4834d4" stroke="#30229a" stroke-width="2" stroke-linejoin="round"/><path d="M56 64 Q100 54 144 64 Q100 74 56 64Z" fill="#30229a"/>`+star(104,36,8,3.5,"#ffd43b")+star(88,52,5,2,"#ffd43b");
+  case "halo": return `<ellipse cx="100" cy="34" rx="28" ry="8" fill="none" stroke="#ffd43b" stroke-width="6"><animate attributeName="cy" values="34;30;34" dur="2s" repeatCount="indefinite"/></ellipse>`;
+  case "icecrown": return `<path d="M70 52 L74 22 L84 40 L92 10 L100 36 L108 10 L116 40 L126 22 L130 52Z" fill="#e6f8ff" stroke="#6cc8f0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="44" r="4" fill="#6cc8f0"/>`;
+  case "lure": return `<path d="M100 56 Q100 24 128 22" stroke="#2a4a7a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="130" cy="24" r="8" fill="#fff96b"><animate attributeName="opacity" values="1;.4;1" dur="1.4s" repeatCount="indefinite"/></circle>`;
+  case "bud": return `<path d="M100 58 V44" stroke="#4c9a3a" stroke-width="4"/><path d="M100 22 C112 30 112 44 100 48 C88 44 88 30 100 22Z" fill="#ff7aa8"/><path d="M92 46 Q100 40 108 46" stroke="#5cbf4a" stroke-width="4" fill="none"/>`;
+  case "spiky": return `<path d="M64 74 L62 50 L76 60 L80 36 L92 54 L100 28 L108 54 L120 36 L124 60 L138 50 L136 74 Q100 58 64 74Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/>`;
+  case "cap": return `<path d="M60 74 C60 40 140 40 140 74 Z" fill="#3d8ef5" stroke="#2a6fd0" stroke-width="2"/><path d="M136 70 Q166 64 172 74 Q150 80 136 76Z" fill="#2a6fd0"/><circle cx="100" cy="46" r="4" fill="#2a6fd0"/><text x="92" y="68" font-size="16" font-weight="800" fill="#fff" font-family="sans-serif">T</text>`;
+  case "headphones": return `<path d="M54 104 C50 46 150 46 146 104" stroke="#333" stroke-width="7" fill="none"/><rect x="40" y="88" width="18" height="30" rx="8" fill="#ff5a5a"/><rect x="142" y="88" width="18" height="30" rx="8" fill="#ff5a5a"/>`;
+  case "dogears": return `<ellipse cx="60" cy="88" rx="12" ry="24" transform="rotate(20 60 88)" fill="#a0703a"/><ellipse cx="140" cy="88" rx="12" ry="24" transform="rotate(-20 140 88)" fill="#a0703a"/>`;
+  case "beetle": return `<path d="M100 60 L96 30 Q92 14 104 8 Q100 20 106 28 L104 60Z" fill="#5a3218" stroke="#3a1e0a" stroke-width="2"/><path d="M94 22 L84 18 M108 20 L118 14" stroke="#5a3218" stroke-width="5" stroke-linecap="round"/>`;
+  case "kuwagata": return `<path d="M86 60 Q70 30 82 14 Q84 28 92 34 L90 40 Q94 50 96 60Z M114 60 Q130 30 118 14 Q116 28 108 34 L110 40 Q106 50 104 60Z" fill="#2a2a30" stroke="#111" stroke-width="2"/>`;
+  case "fin": return `<path d="M86 58 Q104 20 124 14 Q114 36 118 60Z" fill="#5a98c8" stroke="#3a78a8" stroke-width="2"/>`;
+  case "plate": return `<path d="M64 70 L70 54 L80 64 L88 50 L100 62 L112 50 L120 64 L130 54 L136 70Z" fill="#3a8a3a"/><ellipse cx="100" cy="52" rx="24" ry="9" fill="#fffde8" stroke="#c8c098" stroke-width="2.5"/>`;
+  case "pompadour": return `<path d="M64 76 C58 50 80 36 112 36 C140 36 158 28 160 40 C150 44 146 56 136 72 Q100 62 64 76Z" fill="#1d1d24"/><path d="M80 50 Q110 40 140 44" stroke="#555" stroke-width="2" fill="none"/>`;
+  case "mohawk": return `<path d="M88 62 L84 40 L92 46 L94 22 L100 38 L106 16 L108 38 L116 28 L112 62Z" fill="#ff3b5c" stroke="#c81e40" stroke-width="2" stroke-linejoin="round"/>`;
+  case "crest": return `<path d="M88 58 Q80 40 90 36 Q92 22 102 28 Q110 18 116 30 Q126 32 118 46 L112 58Z" fill="#ff3b3b" stroke="#d02020" stroke-width="2"/>`;
+  case "helmet": return `<path d="M54 92 C52 44 148 44 146 92 L146 104 L54 104Z" fill="#aab4c0" stroke="#7a8490" stroke-width="2.5"/><path d="M100 46 V92" stroke="#7a8490" stroke-width="3"/><path d="M100 46 Q110 22 132 20 Q124 34 104 46" fill="#e8203a"/>`;
+  case "bandana": return `<path d="M56 78 C60 48 140 48 144 78 Q100 70 56 78Z" fill="#e8203a"/><circle cx="80" cy="66" r="3" fill="#fff"/><circle cx="104" cy="60" r="3" fill="#fff"/><circle cx="124" cy="68" r="3" fill="#fff"/><path d="M142 74 L162 66 L156 84Z" fill="#e8203a"/>`;
+  default: return "";
+  }
+}
+function meiSVG(m){
+  const id="c"+(UID++), g=GEO[m.shape]||GEO.r, ey=g.ey, L=100-g.ex, R=100+g.ex, my=ey+18, ex=new Set(m.ex);
+  const bodyP=BODY[m.shape]||BODY.r, sk='stroke="rgba(0,0,0,.13)" stroke-width="3"';
+  let back="", front="", clip="";
+  // うしろ
+  if(ex.has("galaxy")){ back+=`<circle cx="100" cy="104" r="96" fill="#1d1645"/>`+[[30,40],[160,30],[172,150],[36,160],[152,84],[22,100],[100,14],[70,186],[180,104]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?1.8:3}" fill="#fff"><animate attributeName="opacity" values="1;.2;1" dur="${1.1+i*.3}s" repeatCount="indefinite"/></circle>`).join(""); }
+  if(ex.has("rays")) back+=`<g opacity=".55">`+Array.from({length:12},(_,i)=>`<path d="M100 116 L${100+100*Math.cos((i*30-4)*Math.PI/180)} ${116+100*Math.sin((i*30-4)*Math.PI/180)} L${100+100*Math.cos((i*30+4)*Math.PI/180)} ${116+100*Math.sin((i*30+4)*Math.PI/180)}Z" fill="#ffd43b"/>`).join("")+`<animateTransform attributeName="transform" type="rotate" from="0 100 116" to="360 100 116" dur="16s" repeatCount="indefinite"/></g>`;
+  if(ex.has("rainbow")) back+=["#ff6b6b","#ffa94d","#ffe066","#69db7c","#4dabf7","#9775fa"].map((c,i)=>`<circle cx="100" cy="112" r="${92-i*7}" fill="none" stroke="${c}" stroke-width="7" opacity=".6"/>`).join("");
+  if(ex.has("aura")) back+=`<ellipse cx="100" cy="118" rx="80" ry="78" fill="${RARE[m.r].g}" opacity=".4"><animate attributeName="rx" values="74;84;74" dur="2s" repeatCount="indefinite"/></ellipse>`;
+  if(ex.has("angelwings")) back+=`<path d="M52 110 C10 90 6 52 30 58 C24 76 40 84 56 94Z M148 110 C190 90 194 52 170 58 C176 76 160 84 144 94Z" fill="#fff" stroke="#d8d8e8" stroke-width="2.5"/>`;
+  if(ex.has("darkwings")) back+=`<path d="M52 108 L8 60 L24 92 L6 96 L30 110 L20 124 L54 120Z M148 108 L192 60 L176 92 L194 96 L170 110 L180 124 L146 120Z" fill="#2a1a3a" stroke="#7d5cff" stroke-width="2"/>`;
+  if(ex.has("firewings")) back+=`<path d="M52 112 C16 100 8 64 26 56 C26 74 36 80 40 72 C42 88 50 92 56 98Z M148 112 C184 100 192 64 174 56 C174 74 164 80 160 72 C158 88 150 92 144 98Z" fill="#ff8a2e" stroke="#ff4d2e" stroke-width="2.5"/>`;
+  if(ex.has("wings")) back+=`<ellipse cx="44" cy="96" rx="22" ry="14" transform="rotate(-30 44 96)" fill="#fff" opacity=".85" stroke="#d0d8e8" stroke-width="2"/><ellipse cx="156" cy="96" rx="22" ry="14" transform="rotate(30 156 96)" fill="#fff" opacity=".85" stroke="#d0d8e8" stroke-width="2"/>`;
+  if(ex.has("tail")) back+=`<path d="M150 150 Q184 150 178 120 L188 114 L172 112 L176 124 Q176 140 150 140Z" fill="${m.body==="#2a2a36"?"#2a2a36":"#3a2a4a"}"/>`;
+  if(ex.has("spikes")) back+=Array.from({length:11},(_,i)=>{const a=(200+i*14)*Math.PI/180,x=100+66*Math.cos(a),y=118+66*Math.sin(a),x2=100+86*Math.cos(a),y2=118+86*Math.sin(a);return `<path d="M${x-6*Math.sin(a)} ${y+6*Math.cos(a)} L${x2} ${y2} L${x+6*Math.sin(a)} ${y-6*Math.cos(a)}Z" fill="#7a5a3a"/>`}).join("");
+  if(ex.has("fuzz")) back+=Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180;return `<circle cx="${100+56*Math.cos(a)}" cy="${118+62*Math.sin(a)}" r="12" fill="${m.body}"/>`}).join("");
+  let legsSVG="";
+  if(ex.has("legs")) legsSVG=`<path d="M82 172 L80 196 L70 198 M118 172 L120 196 L130 198" stroke="#ffa62b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 180 l-5 -2 M84 184 l5 -2 M78 188 l-5 -1 M116 180 l-5 -2 M124 184 l5 -2 M122 188 l5 -1" stroke="#3a2a1a" stroke-width="1.5" stroke-linecap="round"/>`;
+  if(ex.has("plates")) back+=[[56,82],[52,104],[52,128],[58,152]].map(([x,y],i)=>`<path d="M${x+6} ${y-10} L${x-18} ${y} L${x+6} ${y+10}Z" fill="#ff9f43" stroke="#e07f22" stroke-width="2" stroke-linejoin="round"/>`).join("");
+  if(ex.has("mane")) back+=Array.from({length:16},(_,i)=>{const a=i*22.5*Math.PI/180;return `<circle cx="${100+58*Math.cos(a)}" cy="${108+58*Math.sin(a)}" r="18" fill="#c8641e"/>`}).join("");
+  if(ex.has("cape")) back+=`<path d="M60 96 Q40 160 30 192 L170 192 Q160 160 140 96Z" fill="#e8203a" stroke="#b01a2e" stroke-width="2"/>`;
+  // からだ
+  clip=`<clipPath id="${id}"><path d="${bodyP}"/></clipPath>`;
+  let pat="";
+  if(ex.has("spots")) pat+=[[70,90,8],[128,104,10],[84,150,7],[134,150,6],[110,72,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(0,0,0,.12)"/>`).join("");
+  if(ex.has("dots")) pat+=[[66,84],[96,70],[130,82],[60,124],[140,124],[80,160],[120,162],[100,132]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="${m.r===3?"#ff6b9a":"#ff9ec7"}" opacity=".8"/>`).join("");
+  if(ex.has("stripes")) pat+=[70,92,114,136,158].map(y=>`<rect x="0" y="${y}" width="200" height="9" fill="#ff9f43" opacity=".7"/>`).join("");
+  if(ex.has("beestripes")) pat+=[124,148,172].map(y=>`<rect x="0" y="${y}" width="200" height="11" fill="#2a2a2a"/>`).join("");
+  if(ex.has("wraps")) pat+=[64,84,104,124,144,164].map((y,i)=>`<path d="M30 ${y} L170 ${y+(i%2?-8:8)}" stroke="#d8ccae" stroke-width="5"/>`).join("");
+  if(ex.has("tigerstripes")) pat+=[[44,84],[46,112],[48,140],[156,84],[154,112],[152,140]].map(([x,y])=>`<path d="M${x} ${y} l${x<100?22:-22} 5 l${x<100?-22:22} 5Z" fill="#2a2a2a"/>`).join("");
+  if(ex.has("stripes2")) pat+=[78,98,118,138,158].map(y=>`<rect x="0" y="${y}" width="200" height="4" fill="#5a6678"/>`).join("");
+  if(ex.has("ball")) pat+=[[100,92],[66,120],[134,120],[84,160],[118,160]].map(([x,y])=>`<path d="M${x} ${y-9} l9 6 l-3 10 h-12 l-3 -10z" fill="#2a2a2a"/>`).join("");
+  if(ex.has("shine")) pat+=`<ellipse cx="78" cy="78" rx="12" ry="6" transform="rotate(-30 78 78)" fill="#fff" opacity=".35"/>`;
+  const belly = (m.belly===m.body)?"":`<ellipse cx="100" cy="${m.shape==="w"?146:142}" rx="${m.shape==="w"?44:34}" ry="30" fill="${m.belly}"/>`;
+  let body=`<path d="${bodyP}" fill="${m.body}" ${sk}/><g clip-path="url(#${id})">${belly}${pat}</g>`;
+  // 手
+  const hy = m.shape==="w"?132:128, hx1=m.shape==="w"?32:(m.shape==="t"?54:44), hx2=200-hx1;
+  body+=`<ellipse cx="${hx1}" cy="${hy}" rx="9" ry="16" fill="${m.body}" stroke="rgba(0,0,0,.13)" stroke-width="2.5" transform="rotate(25 ${hx1} ${hy})"/><ellipse cx="${hx2}" cy="${hy}" rx="9" ry="16" fill="${m.body}" stroke="rgba(0,0,0,.13)" stroke-width="2.5" transform="rotate(-25 ${hx2} ${hy})"/>`;
+  // 卵のから
+  const tent=ex.has("tentacles");
+  if(m.shape!=="s" && !tent) body+=`<path d="M38 142 L52 128 L64 142 L78 128 L90 142 L104 128 L118 142 L132 128 L146 142 L162 130 C164 166 136 188 100 188 C64 188 36 168 38 142Z" fill="#fffaf0" stroke="#e8c896" stroke-width="3" stroke-linejoin="round"/>`;
+  if(tent) body+=[60,78,96,114,132].map((x,i)=>`<path d="M${x} 160 Q${x-8+(i%2)*16} 182 ${x+4} 196" stroke="${m.body}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M${x} 160 Q${x-8+(i%2)*16} 182 ${x+4} 196" stroke="rgba(0,0,0,.08)" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>`).join("");
+  body+=legsSVG;
+  // 顔
+  const dy=g.top-52;
+  front+=`<g transform="translate(0 ${dy})">${headSVG(m)}</g>`;
+  const blush = m.eyes==="panda"?"":`<circle cx="${L-10}" cy="${ey+14}" r="${ex.has("bigblush")?16:7}" fill="#ff8fa8" opacity="${ex.has("bigblush")||ex.has("blush")?.6:.35}"/><circle cx="${R+10}" cy="${ey+14}" r="${ex.has("bigblush")?16:7}" fill="#ff8fa8" opacity="${ex.has("bigblush")||ex.has("blush")?.6:.35}"/>`;
+  front+=blush+eyesSVG(m,ey,L,R)+mouthSVG(m.mouth,my,m);
+  if(ex.has("scar")) front+=`<path d="M128 ${ey-14} L118 ${ey+10} M120 ${ey-8} L128 ${ey-4} M118 ${ey} L126 ${ey+4}" stroke="#c0504a" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(ex.has("tongue")) front+=`<path d="M96 ${my+2} Q100 ${my+16} 104 ${my+2}Z" fill="#ff7a8a"/>`;
+  if(ex.has("flies")) front+=[[30,60],[166,52],[172,110]].map(([x,y],i)=>`<g><circle cx="${x}" cy="${y}" r="3" fill="#333"/><ellipse cx="${x-3}" cy="${y-4}" rx="3" ry="2" fill="#ccc"/><ellipse cx="${x+3}" cy="${y-4}" rx="3" ry="2" fill="#ccc"/><animateTransform attributeName="transform" type="translate" values="0 0;4 -3;-3 2;0 0" dur="${.6+i*.2}s" repeatCount="indefinite"/></g>`).join("")+`<path d="M60 40 q6 -8 0 -16 M140 36 q6 -8 0 -16" stroke="#9ab060" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if(ex.has("brows")) front+=`<path d="M${L-12} ${ey-14} Q${L} ${ey-24} ${L+12} ${ey-14}" stroke="#2a1a0a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${R-12} ${ey-14} Q${R} ${ey-24} ${R+12} ${ey-14}" stroke="#2a1a0a" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  if(ex.has("snot")) front+=`<path d="M96 ${my-8} q-3 12 1 18 q5 2 4 -6 q0 -8 -2 -12z" fill="#b8f0a0" stroke="#8ad070" stroke-width="1"/>`;
+  if(ex.has("burp")) front+=`<circle cx="128" cy="${my-2}" r="9" fill="#e0ffd0" stroke="#a8d890" stroke-width="2" opacity=".9"/><circle cx="142" cy="${my-14}" r="5" fill="#e0ffd0" stroke="#a8d890" stroke-width="2"/>`;
+  if(ex.has("stitches")) front+=`<path d="M60 76 L84 70 M64 70 L66 78 M72 68 L74 76 M80 67 L82 75" stroke="#3a2a1a" stroke-width="2"/><path d="M118 150 L142 144 M122 145 L124 152 M132 142 L134 150" stroke="#3a2a1a" stroke-width="2"/>`;
+  if(ex.has("bandage")) front+=`<g transform="rotate(-25 128 74)"><rect x="112" y="68" width="32" height="12" rx="5" fill="#ffd8b0" stroke="#d8a878" stroke-width="1.5"/><rect x="123" y="68" width="10" height="12" fill="#f5c090"/></g>`;
+  if(ex.has("bolts")) front+=`<circle cx="58" cy="${ey}" r="5" fill="#8a96a0"/><circle cx="142" cy="${ey}" r="5" fill="#8a96a0"/>`;
+  if(ex.has("bell")) front+=`<path d="M70 140 Q100 152 130 140" stroke="#e8203a" stroke-width="6" fill="none"/><circle cx="100" cy="150" r="8" fill="#ffd43b" stroke="#e0a800" stroke-width="2"/>`;
+  if(ex.has("zzz")) front+=`<text x="148" y="78" font-size="18" font-weight="800" fill="#8e7cc3" font-family="sans-serif">Z<animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></text><text x="166" y="60" font-size="12" font-weight="800" fill="#8e7cc3" font-family="sans-serif">z</text>`;
+  if(ex.has("notes")) front+=`<text x="148" y="70" font-size="22" fill="#2fb89a" font-family="sans-serif">♪</text><text x="30" y="92" font-size="18" fill="#2fb89a" font-family="sans-serif">♫</text>`;
+  if(ex.has("bubbles")) front+=[[34,80,6],[164,72,8],[170,100,4],[28,108,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#8fd3ff" stroke-width="2"/>`).join("");
+  if(ex.has("petals")) front+=[[30,50],[170,40],[160,160],[24,150],[60,24],[180,110]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="8" transform="rotate(${i*50} ${x} ${y})" fill="#ff9ec0"/>`).join("");
+  if(ex.has("ring")) front+=`<ellipse cx="100" cy="128" rx="84" ry="13" fill="none" stroke="#c9b8ff" stroke-width="4" opacity=".85" transform="rotate(-12 100 128)"/>`;
+  if(ex.has("sparkles")) front+=[[28,56,9],[172,48,7],[176,150,8],[24,150,6]].map(([x,y,s],i)=>star(x,y,s,s*.35,"#fff6a0",`opacity=".95"`).replace("/>",`><animate attributeName="opacity" values="1;.2;1" dur="${1+i*.35}s" repeatCount="indefinite"/></path>`)).join("");
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs>${clip}</defs>${back}<ellipse cx="100" cy="192" rx="50" ry="6" fill="#000" opacity=".08"/>${body}${front}</svg>`;
+}
+
+/* ================= 卵SVG ================= */
+const ZZ=Array.from({length:21},(_,i)=>[18+i*6,i%2?90:102]);
+function eggSVG(cracks,glow,peek){
+  const n=Math.min(cracks,20);
+  let c="";
+  if(n>0){ c=`<path d="M${ZZ.slice(0,n+1).map(p=>p.join(" ")).join(" L")}" stroke="#b07a48" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    [[4,-1],[8,1],[12,-1],[16,1],[19,-1]].forEach(([k,d])=>{ if(n>=k){const [x,y]=ZZ[k];c+=`<path d="M${x} ${y} l${3*d} ${d*-12} l${-4*d} ${d*-8}" stroke="#b07a48" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;} }); }
+  const g=glow?`<ellipse cx="78" cy="98" rx="74" ry="88" fill="${glow}" opacity=".35"><animate attributeName="opacity" values=".2;.5;.2" dur="1.5s" repeatCount="indefinite"/></ellipse>`:"";
+  const p=peek?`<path d="M48 102 L54 90 L60 102 L66 90 L72 102 L78 90 L84 102 L90 90 L96 102 L102 90 L108 102 L104 114 L96 120 L86 114 L76 122 L66 114 L56 120 L50 112Z" fill="#2a1a0a"/><g><circle cx="66" cy="108" r="4.2" fill="#fff"/><circle cx="90" cy="108" r="4.2" fill="#fff"/><circle cx="67" cy="109" r="2" fill="#2a1a0a"/><circle cx="91" cy="109" r="2" fill="#2a1a0a"/><animate attributeName="opacity" values="1;1;0;1" keyTimes="0;.9;.95;1" dur="3s" repeatCount="indefinite"/></g>`:"";
+  return `<svg viewBox="0 0 156 190" xmlns="http://www.w3.org/2000/svg"><ellipse cx="78" cy="182" rx="44" ry="6" fill="#000" opacity=".08"/>${g}
+  <path d="M78 12 C38 12 16 80 16 112 C16 152 44 176 78 176 C112 176 140 152 140 112 C140 80 118 12 78 12Z" fill="#fffaf0" stroke="#e8c896" stroke-width="4"/>
+  <circle cx="56" cy="66" r="9" fill="#ffd56b" opacity=".7"/><circle cx="104" cy="130" r="12" fill="#ffb3c7" opacity=".55"/><circle cx="100" cy="58" r="6" fill="#9fdcff" opacity=".6"/><circle cx="56" cy="144" r="7" fill="#b9e8a8" opacity=".7"/>
+  <path d="M46 40 Q56 28 66 26" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>${p}${c}</svg>`;
+}
+
+/* ================= サウンド ================= */
+const S=Object.assign({bgm:true,sfx:true,voice:false,song:"wakuwaku"},(()=>{try{return JSON.parse(localStorage.getItem("takeruSet")||"{}")}catch(e){return{}}})());
+function saveS(){try{localStorage.setItem("takeruSet",JSON.stringify(S))}catch(e){}}
+const TRACKS={
+ honobono:{t:"ほのぼの",bpm:100,wave:"triangle",mv:.16,bv:.14,
+  mel:[72,0,76,0,79,0,76,0,77,0,74,0,71,0,74,0,72,0,76,0,79,0,84,0,83,0,79,0,77,76,74,0],
+  bass:[48,0,0,0,55,0,0,0,53,0,0,0,55,0,0,0,48,0,0,0,57,0,0,0,53,0,0,0,55,0,0,0]},
+ wakuwaku:{t:"わくわく",bpm:136,wave:"square",mv:.05,bv:.14,hat:1,
+  mel:[76,79,84,79,76,79,84,86,84,81,77,81,84,81,77,74,76,79,84,79,76,79,88,86,84,83,81,79,77,79,76,0],
+  bass:[48,0,48,0,55,0,55,0,53,0,53,0,50,0,50,0,48,0,48,0,55,0,55,0,53,0,55,0,48,0,48,0]},
+ pikopiko:{t:"ぴこぴこ",bpm:150,wave:"square",mv:.045,bv:.13,hat:1,
+  mel:[69,0,72,76,0,72,69,0,71,0,74,77,0,74,71,0,72,0,76,79,0,76,72,0,74,76,77,76,74,72,71,0],
+  bass:[45,45,0,45,52,52,0,52,43,43,0,43,50,50,0,50,41,41,0,41,48,48,0,48,40,40,0,40,47,0,44,0]},
+ mattari:{t:"まったり",bpm:84,wave:"sine",mv:.2,bv:.15,
+  mel:[79,0,0,76,0,0,74,0,72,0,0,0,74,0,76,0,77,0,0,76,0,0,74,0,72,0,0,0,0,0,0,0],
+  bass:[48,0,0,0,52,0,0,0,53,0,0,0,55,0,0,0,50,0,0,0,55,0,0,0,48,0,0,0,43,0,0,0]}
+};
+const AU={ctx:null,bgm:null,sfx:null,noise:null,track:null,step:0,next:0};
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function audioInit(){
+  try{
+    if(!AU.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AU.ctx=new C();
+      AU.bgm=AU.ctx.createGain();AU.bgm.gain.value=.55;AU.bgm.connect(AU.ctx.destination);
+      AU.sfx=AU.ctx.createGain();AU.sfx.gain.value=.8;AU.sfx.connect(AU.ctx.destination);
+      const len=AU.ctx.sampleRate*.5,buf=AU.ctx.createBuffer(1,len,AU.ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;AU.noise=buf;
+      AU.next=AU.ctx.currentTime+.05;setInterval(tick,25);}
+    if(AU.ctx.state==="suspended")AU.ctx.resume();
+  }catch(e){}
+}
+function tone(f,t,dur,type,vol,dest,f2){
+  const o=AU.ctx.createOscillator(),g=AU.ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.03);
+}
+function noise(t,dur,vol,dest,hp){
+  const s=AU.ctx.createBufferSource(),f=AU.ctx.createBiquadFilter(),g=AU.ctx.createGain();s.buffer=AU.noise;f.type="highpass";f.frequency.value=hp||3000;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest);s.start(t);s.stop(t+dur+.02);
+}
+function tick(){
+  if(!AU.ctx)return; const now=AU.ctx.currentTime;
+  if(!AU.track||!S.bgm){AU.next=now+.05;return;}
+  const tr=TRACKS[AU.track],spb=60/tr.bpm/2;
+  if(AU.next<now-.2)AU.next=now+.05;
+  while(AU.next<now+.12){const i=AU.step%tr.mel.length,m=tr.mel[i],b=tr.bass[i];
+    if(m)tone(mtof(m),AU.next,spb*.95,tr.wave,tr.mv,AU.bgm);
+    if(b)tone(mtof(b),AU.next,spb*1.7,"triangle",tr.bv,AU.bgm);
+    if(tr.hat&&i%2===1)noise(AU.next,.03,.05,AU.bgm,7000);
+    AU.step++;AU.next+=spb;}
+}
+function bgm(name){ if(AU.track===name)return; AU.track=name;AU.step=0;if(AU.ctx)AU.next=AU.ctx.currentTime+.08; }
+function se(k){
+  if(!S.sfx||!AU.ctx)return; const t=AU.ctx.currentTime+.01, o=AU.sfx;
+  switch(k){
+  case "tap": tone(660,t,.06,"sine",.25,o);break;
+  case "ok": tone(988,t,.12,"triangle",.4,o);tone(1319,t+.08,.22,"triangle",.4,o);break;
+  case "combo": [1047,1319,1568,2093].forEach((f,i)=>tone(f,t+i*.06,.16,"triangle",.35,o));break;
+  case "ng": tone(220,t,.28,"square",.12,o,150);tone(165,t+.12,.3,"square",.1,o,110);break;
+  case "crack": noise(t,.08,.5,o,2500);tone(1800,t,.04,"square",.08,o);break;
+  case "start": [523,659,784,1047].forEach((f,i)=>tone(f,t+i*.07,.14,"square",.12,o));break;
+  case "shake": tone(300,t,.08,"triangle",.3,o,200);noise(t,.05,.3,o,1500);break;
+  case "hatch": [523,659,784,1047,1319].forEach((f,i)=>tone(f,t+i*.08,.3,"triangle",.35,o));break;
+  case "rare": [523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>tone(f,t+i*.09,.35,"square",.12,o));[1047,1319,1568,2093].forEach(f=>tone(f,t+.8,.9,"triangle",.18,o));break;
+  }
+}
+function speak(w){ try{ const u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){} }
+
+/* ================= 保存（図鑑） ================= */
+function loadZ(){try{return JSON.parse(localStorage.getItem("takeruZukan")||"{}")}catch(e){return{}}}
+function saveZ(z){try{localStorage.setItem("takeruZukan",JSON.stringify(z))}catch(e){}}
+let Z=loadZ();
+
+/* ================= ゲーム ================= */
+const $=id=>document.getElementById(id);
+let lv=5,qs=[],qi=0,score=0,combo=0,maxCombo=0,missed=[],locked=false,curScreen="s-title";
+function show(id){curScreen=id;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
+  if(id==="s-title"||id==="s-zukan")bgm("honobono"); else if(id==="s-quiz")bgm(S.song); else if(id==="s-result")bgm("mattari"); else bgm(null);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildSet(level){
+  const pool=level===0?[...WORDS[5],...WORDS[4],...WORDS[3]]:WORDS[level];
+  let picks;
+  if(level===0){picks=[...shuffle(WORDS[5]).slice(0,6),...shuffle(WORDS[4]).slice(0,7),...shuffle(WORDS[3]).slice(0,7)];picks=shuffle(picks);}
+  else picks=shuffle(pool).slice(0,20);
+  return picks.map(w=>{
+    const used=new Set([w.ja]),d=[];
+    for(const x of shuffle(pool.filter(x=>x.pos===w.pos))){ if(!used.has(x.ja)){used.add(x.ja);d.push(x.ja);} if(d.length===3)break; }
+    return {...w,choices:shuffle([w.ja,...d])};
+  });
+}
+function predict(){ if(qi===0)return null; const r=score/qi;
+  return r===1?"#ffd43b":r>=.85?"#ffe066":r>=.7?"#a8d4ff":r>=.5?"#b8f5c8":"#eeeeee"; }
+function start(l){ audioInit(); se("start"); lv=l;qs=buildSet(l);qi=0;score=0;combo=0;maxCombo=0;missed=[]; show("s-quiz"); render(); }
+function render(){
+  const q=qs[qi];
+  $("count").textContent=`${qi+1}/20`; $("bar").style.width=`${qi/20*100}%`;
+  $("qword").textContent=q.en; $("qlabel").textContent=lv===0?`英検${q.lv}級　この単語の意味は？`:"この単語の意味は？";
+  $("qEgg").innerHTML=eggSVG(score,predict(),score>=15);
+  const box=$("choices");box.innerHTML="";
+  q.choices.forEach(c=>{const b=document.createElement("button");b.className="ch";b.textContent=c;b.onclick=()=>answer(b,c);box.appendChild(b);});
+  locked=false; if(S.voice)speak(q.en);
+}
+const ACTS=["a-hop","a-spin","a-squash","a-flip","a-dance"];
+const CHEERS=["いいね！","ナイス！","その調子！","すごい！","やったね！","グッド！","パーフェクト！","ピキッ！"];
+const PARTS=["✨","⭐","💖","🎵","🌟","💫"];
+function act(cls){const e=$("qEgg");ACTS.concat(["a-big","a-ng"]).forEach(c=>e.classList.remove(c));void e.offsetWidth;e.classList.add(cls);}
+function burst(n,set){const a=$("eggArea");for(let i=0;i<n;i++){const s=document.createElement("span");s.className="pt";s.textContent=set[Math.floor(Math.random()*set.length)];
+  const ang=Math.random()*Math.PI*2,d=70+Math.random()*70;s.style.setProperty("--dx",Math.cos(ang)*d+"px");s.style.setProperty("--dy",Math.sin(ang)*d+"px");s.style.setProperty("--r",(Math.random()*360-180)+"deg");
+  a.appendChild(s);setTimeout(()=>s.remove(),950);}}
+function cheer(t){const c=$("cheer");c.textContent=t;c.classList.remove("show");void c.offsetWidth;c.classList.add("show");}
+function answer(btn,c){
+  if(locked)return;locked=true; const q=qs[qi],ok=c===q.ja;
+  document.querySelectorAll(".ch").forEach(b=>{b.disabled=true;if(b.textContent===q.ja)b.classList.add("ok");});
+  if(ok){
+    score++;combo++;maxCombo=Math.max(maxCombo,combo);
+    $("qEgg").innerHTML=eggSVG(score,predict(),score>=15);
+    if(combo>0&&combo%5===0){act("a-big");burst(16,PARTS);cheer(`${combo}コンボ！すごすぎ！`);se("combo");}
+    else{act(ACTS[Math.floor(Math.random()*ACTS.length)]);burst(7,PARTS);cheer(CHEERS[Math.floor(Math.random()*CHEERS.length)]);se("ok");}
+    setTimeout(()=>se("crack"),150);
+  }else{
+    combo=0;btn.classList.add("ng");missed.push(q);act("a-ng");burst(4,["💦","💧"]);cheer("おしい…");se("ng");
+  }
+  const cb=$("combo");cb.textContent=`${combo}コンボ`;cb.classList.toggle("on",combo>=2);
+  setTimeout(()=>{qi++;if(qi<20)render();else hatch();},ok?750:1400);
+}
+function rollRarity(){
+  const p=score+(lv===5?0:lv===4?1:2);
+  let w;
+  if(p<=5)w=[80,18,2,0,0,0];
+  else if(p<=9)w=[60,32,7,1,0,0];
+  else if(p<=13)w=[40,40,16,4,0,0];
+  else if(p<=16)w=[20,40,28,10,2,0];
+  else if(p<=19)w=[8,30,37,19,5,1];
+  else if(p<=21)w=[0,15,35,32,13,5];
+  else w=[0,5,25,35,25,10];
+  let r=Math.random()*100;for(let i=0;i<6;i++){if((r-=w[i])<0)return i+1;}return 1;
+}
+function hatch(){
+  $("bar").style.width="100%"; show("s-hatch");
+  const rar=rollRarity(), list=CHARS.filter(c=>c.r===rar), m=list[Math.floor(Math.random()*list.length)];
+  const e=$("hEgg"), msg=$("hMsg");
+  e.innerHTML=eggSVG(Math.max(score,6)+4,null,false); msg.textContent="あれ…？ 卵がうごいている！";
+  const sh=(cls)=>{e.classList.remove("shake","shake2");void e.offsetWidth;e.classList.add(cls);};
+  sh("shake"); [0,320,640,960].forEach(d=>setTimeout(()=>se("shake"),d));
+  setTimeout(()=>{ e.innerHTML=eggSVG(20,RARE[rar].g,false); msg.textContent=rar>=4?"な、なにかすごい光が…！？":rar>=3?"キラッと光った…！":"パリッ……！"; sh(rar>=4?"shake2":"shake"); [0,250,500,750,1000,1250].slice(0,rar>=4?6:4).forEach(d=>setTimeout(()=>se("shake"),d)); },1500);
+  const t=rar>=4?3400:2900;
+  setTimeout(()=>{const f=$("flash");f.style.background=rar>=4?RARE[rar].g:"#fff";f.classList.remove("go");void f.offsetWidth;f.classList.add("go");se(rar>=4?"rare":"hatch");},t);
+  setTimeout(()=>result(m),t+400);
+}
+function result(m){
+  const isNew=!Z[m.id]; Z[m.id]=(Z[m.id]||0)+1; saveZ(Z);
+  const R=RARE[m.r], lvName=lv===0?"ミックス":`英検${lv}級`;
+  const rev=missed.length?`<h3>📝 まちがえた単語（${missed.length}個）</h3><ul>${missed.map(q=>`<li><b>${q.en}</b><span>${q.ja}</span></li>`).join("")}</ul>`
+    :`<div class="perfect">🎉 全問正解！ パーフェクト！</div>`;
+  $("res").innerHTML=`
+   <div class="born">${lvName}の卵から生まれたのは…</div>
+   <div class="mei-card" style="background:linear-gradient(180deg,${m.belly===m.body?R.g:m.belly},#fff);border-color:${R.c}">
+     ${isNew?'<span class="new-badge">NEW!</span>':''}
+     <div class="art">${meiSVG(m)}</div>
+     <span class="rare-tag" style="background:${R.c}">${R.l}</span>
+     <div class="mei-name">${m.name}</div>
+     <div class="stars">${"★".repeat(m.r)}</div>
+     <div class="score">正解 <b>${score}</b> / 20　最大 ${maxCombo} コンボ</div>
+     <div class="mei-desc">${m.desc}</div>
+   </div>
+   <div class="review">${rev}</div>
+   <div class="btns"><button class="btn" id="again">もう一度</button><button class="btn ghost" id="toZ2">図鑑</button><button class="btn ghost" id="toTop">タイトル</button></div>`;
+  $("again").onclick=()=>start(lv); $("toTop").onclick=()=>{se("tap");goTitle();}; $("toZ2").onclick=()=>{se("tap");openZukan();};
+  show("s-result");
+}
+function goTitle(){ $("tCollect").textContent=`図鑑 ${Object.keys(Z).length} / ${CHARS.length}`; show("s-title"); }
+
+/* 図鑑 */
+let zFilter=0;
+function openZukan(){ renderTabs(); renderGrid(); show("s-zukan"); }
+function renderTabs(){
+  const tabs=[[0,"すべて"],[1,"N"],[2,"R"],[3,"SR"],[4,"SSR"],[5,"UR"],[6,"LR"]];
+  $("zTabs").innerHTML=tabs.map(([r,l])=>{const tot=r?CHARS.filter(c=>c.r===r).length:CHARS.length,got=(r?CHARS.filter(c=>c.r===r):CHARS).filter(c=>Z[c.id]).length;
+    return `<button class="z-tab ${zFilter===r?"on":""}" data-r="${r}">${l} ${got}/${tot}</button>`}).join("");
+  $("zTabs").querySelectorAll(".z-tab").forEach(b=>b.onclick=()=>{se("tap");zFilter=+b.dataset.r;renderTabs();renderGrid();});
+  $("zSum").textContent=`${Object.keys(Z).length}/${CHARS.length}`;
+}
+function renderGrid(){
+  const list=CHARS.filter(c=>!zFilter||c.r===zFilter);
+  $("grid").innerHTML=list.map(c=>{const got=!!Z[c.id];return `<div class="cell ${got?"":"locked"}" data-no="${c.no}" style="${got?`border-color:${RARE[c.r].c}`:""}"><span class="no">${c.no}</span>${meiSVG(c)}<div class="nm">${got?c.name:"？？？"}</div></div>`}).join("");
+  $("grid").querySelectorAll(".cell").forEach(el=>el.onclick=()=>{const c=CHARS[+el.dataset.no-1];se("tap");detail(c);});
+}
+function detail(c){
+  const got=!!Z[c.id],R=RARE[c.r];
+  $("detail").innerHTML=`<div class="d-art" style="${got?"":"filter:brightness(0) opacity(.15)"}">${meiSVG(c)}</div>
+   <span class="rare-tag" style="background:${R.c}">${R.l}</span>
+   <div class="mei-name">${got?c.name:"？？？のタケル"}</div><div class="stars">${"★".repeat(c.r)}</div>
+   <div class="mei-desc">${got?c.desc+`<br><b>生まれた回数：${Z[c.id]}回</b>`:"まだ生まれていないタケル。高い成績をとると出会えるかも…？"}</div>
+   <button class="btn" style="width:100%;margin-top:12px" data-close>とじる</button>`;
+  openModal("detail");
+}
+
+/* モーダル・設定 */
+function openModal(n){ $("m-"+n).classList.add("on"); if(n==="settings")renderSettings(); }
+function closeModals(){ document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on")); }
+function renderSettings(){
+  document.querySelectorAll("[data-sw]").forEach(b=>b.classList.toggle("on",!!S[b.dataset.sw]));
+  $("songs").innerHTML=Object.entries(TRACKS).map(([k,t])=>`<button class="song ${S.song===k?"on":""}" data-song="${k}">♪ ${t.t}</button>`).join("");
+  $("songs").querySelectorAll(".song").forEach(b=>b.onclick=()=>{S.song=b.dataset.song;saveS();se("tap");renderSettings();if(curScreen==="s-quiz"){AU.track=null;bgm(S.song);}});
+}
+document.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{const k=b.dataset.sw;S[k]=!S[k];saveS();audioInit();se("tap");renderSettings();});
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]"); if(o){audioInit();se("tap");openModal(o.dataset.open);return;}
+  if(e.target.closest("[data-close]")||e.target.classList.contains("modal")){se("tap");closeModals();}
+});
+document.addEventListener("pointerdown",audioInit,{once:true});
+
+/* イベント */
+$("tEgg").innerHTML=eggSVG(0,"#bfe0ff",false);
+$("tCollect").textContent=`図鑑 ${Object.keys(Z).length} / ${CHARS.length}`;
+document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>start(+b.dataset.lv));
+$("speak").onclick=()=>{audioInit();speak(qs[qi].en);};
+$("quitBtn").onclick=()=>{se("tap");openModal("quit");};
+$("quitYes").onclick=()=>{closeModals();goTitle();};
+$("toZukan").onclick=()=>{audioInit();se("tap");openZukan();};
+$("zBack").onclick=()=>{se("tap");goTitle();};
+document.addEventListener("visibilitychange",()=>{try{if(!AU.ctx)return;document.hidden?AU.ctx.suspend():AU.ctx.resume();}catch(e){}});
+</script>
+</body>
+</html>
