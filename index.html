@@ -147,25 +147,177 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 .rates{font-size:12px;color:var(--sub);text-align:left;line-height:1.7;margin-top:6px;font-weight:500}
 .d-art{width:min(60vw,220px);aspect-ratio:1;margin:0 auto}
 .d-art svg{width:100%;height:100%}
+
+/* ===== ver2 追加 ===== */
+.t-icons{display:flex;gap:6px}
+.t-main{gap:clamp(5px,1.2dvh,10px)}
+.logo{font-size:clamp(30px,9vw,46px)}
+.partner{width:100%;display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--line);border-radius:20px;padding:6px 12px;min-height:0}
+.partner .pa{height:clamp(70px,15dvh,120px);aspect-ratio:1;flex:0 0 auto}
+.partner .pa svg{width:100%;height:100%}
+.partner .pi{flex:1;text-align:left;min-width:0}
+.partner .pn{font-weight:800;font-size:clamp(15px,4.4vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.partner .ps{font-size:12px;color:var(--sub);font-weight:800}
+.xpbar{height:10px;background:#eef3f9;border-radius:6px;overflow:hidden;margin-top:4px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#7cc8ff,#2f86f0)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.chip{font-size:12px;font-weight:800;background:#fff;border:2px solid var(--line);border-radius:16px;padding:3px 10px}
+.chip.hot{background:#fff4cc;border-color:#ffc83d;color:#a06a00;animation:pulse 1.4s infinite}
+.modes{display:flex;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:3px;gap:3px}
+.modes button{flex:1;padding:8px 2px;border-radius:10px;font-weight:800;font-size:clamp(12px,3.6vw,14px);color:var(--sub)}
+.modes button.on{background:var(--accent);color:#fff}
+.t-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%}
+.sub{background:#fff;border:3px solid var(--line);border-radius:14px;padding:9px 2px;font-weight:800;font-size:clamp(12px,3.6vw,14px);box-shadow:0 3px 0 var(--line)}
+.sub b{color:var(--accent)}
+.sub:active{transform:translateY(2px);box-shadow:none}
+.timer{height:8px;background:#fff;border-radius:6px;overflow:hidden;margin-top:6px;visibility:hidden}
+.timer.on{visibility:visible}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff6b6b,#ffb84d)}
+.boss-area{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}
+.boss-area.on{display:flex}
+.boss-hp{font-size:clamp(16px,4.6vw,20px);letter-spacing:2px}
+.boss-svg{height:min(72%,170px);aspect-ratio:1}
+.boss-svg svg{width:100%;height:100%;filter:drop-shadow(0 0 10px rgba(255,60,60,.45))}
+.boss-name{font-size:12px;font-weight:800;color:#d03030}
+.boss-hit{animation:bhit .45s}
+@keyframes bhit{20%{transform:translateX(-10px) scale(.94);filter:brightness(2)}60%{transform:translateX(8px)}}
+.boss-down{animation:bdown 1s forwards}
+@keyframes bdown{100%{transform:scale(.2) rotate(40deg);opacity:0}}
+.banner{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:#d03030;color:#fff;font-weight:800;font-size:clamp(20px,6vw,26px);padding:8px 22px;border-radius:14px;opacity:0;pointer-events:none;white-space:nowrap;z-index:5}
+.banner.show{animation:banner 1.6s}
+@keyframes banner{0%{opacity:0;transform:translate(-50%,-50%) scale(2)}15%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+.pmini{position:absolute;left:0;bottom:0;width:clamp(56px,16vw,76px);aspect-ratio:1}
+.pmini svg{width:100%;height:100%}
+.shakeall{animation:ng .4s}
+.memo{min-height:1.4em;font-size:clamp(12px,3.6vw,14px);font-weight:800;color:var(--accent);margin-top:2px}
+.qword.small{font-size:clamp(24px,7.5vw,36px)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 60px);transform:translateX(-50%);background:rgba(30,40,60,.92);color:#fff;font-weight:800;font-size:14px;padding:10px 18px;border-radius:14px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:86vw;text-align:center}
+.toast.on{opacity:1}
+.res-info{font-size:12px;font-weight:800;line-height:1.6;margin-top:4px;color:var(--ink)}
+.res-info>span{display:block}
+.mei-card .art{height:clamp(84px,19dvh,170px)}
+.page{flex:1;min-height:0;overflow-y:auto;padding-bottom:8px}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.box h3{font-size:15px;margin-bottom:6px}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sumgrid div{background:#f4f8fd;border-radius:10px;padding:6px;text-align:center;font-size:12px;font-weight:800;color:var(--sub)}
+.sumgrid b{display:block;font-size:20px;color:var(--accent)}
+.lvbar{margin:6px 0}
+.lvbar .lb{display:flex;justify-content:space-between;font-size:13px;font-weight:800}
+.lvbar .xpbar{height:12px}
+.weak li{list-style:none;display:flex;justify-content:space-between;padding:5px 0;border-top:1px dashed var(--line);font-size:14px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.bd{border:2px solid var(--line);border-radius:12px;padding:6px 8px;display:flex;gap:6px;align-items:center}
+.bd .bi{font-size:26px}
+.bd .bn{font-weight:800;font-size:13px}
+.bd .bc{font-size:11px;color:var(--sub)}
+.bd.off{opacity:.38;filter:grayscale(1)}
+/* ガチャ */
+.g-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.coin{font-size:clamp(20px,6vw,26px);font-weight:800}
+.coin b{color:#e0a000}
+.machine{height:min(38dvh,250px);aspect-ratio:1}
+.machine svg{width:100%;height:100%}
+.machine.spin{animation:shake2 .2s 6}
+.g-result{height:min(36dvh,240px);aspect-ratio:1;display:none}
+.g-result svg{width:100%;height:100%}
+.g-result.on{display:block;animation:appear .8s cubic-bezier(.2,1.6,.4,1)}
+.g-name{font-size:clamp(20px,6.4vw,28px);font-weight:800;min-height:1.3em}
+.g-sub{font-size:13px;font-weight:800;color:var(--sub);min-height:1.3em}
+.g-rates{font-size:11px;color:var(--sub)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.namein{border:2px solid var(--line);border-radius:10px;padding:6px 8px;font-size:16px;font-family:inherit;width:9em}
+
+
+/* ===== ver3 追加 ===== */
+.story-btn{width:100%;background:linear-gradient(135deg,#2f86f0,#7d5cff);color:#fff;border-radius:18px;padding:clamp(10px,2dvh,16px) 10px;font-weight:800;font-size:clamp(19px,5.6vw,24px);box-shadow:0 5px 0 #2a4fb0;display:flex;flex-direction:column;align-items:center}
+.story-btn small{font-size:12px;font-weight:800;opacity:.9;margin-top:2px}
+.story-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #2a4fb0}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.t-grid .sub{padding:clamp(9px,1.8dvh,13px) 2px;font-size:clamp(14px,4vw,16px)}
+.pstats{display:grid;grid-template-columns:auto 1fr auto;gap:2px 6px;align-items:center;font-size:11px;font-weight:800;margin-top:4px}
+.pstats .sb{height:7px;background:#eef3f9;border-radius:5px;overflow:hidden}
+.pstats .sb i{display:block;height:100%}
+.ptype{font-size:11px;color:#7d5cff;font-weight:800;margin-top:2px}
+.free .levels{margin-top:2px}
+.hint{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.5}
+.ftag{position:absolute;right:4px;top:6px;font-weight:800;font-size:13px;color:#fff;border-radius:14px;padding:3px 10px}
+.area{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px}
+.area.lock{opacity:.5}
+.area h3{font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.area h3 small{font-size:12px;color:var(--sub)}
+.area p{font-size:12px;color:var(--sub);margin:2px 0 6px}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.st{background:#f2f7fd;border:2px solid var(--line);border-radius:12px;padding:5px 0 3px;font-weight:800;font-size:15px;line-height:1.1}
+.st small{display:block;font-size:10px;color:#f5b400;letter-spacing:-1px;min-height:12px}
+.st.now{border-color:var(--accent);background:#e3f0ff;animation:pulse 1.4s infinite}
+.st.boss{background:#fff0f0}
+.st.lock{color:#b8c4d4;background:#f7f7f7}
+.mock{width:100%;margin-top:4px}
+.wl{text-align:left;max-height:42dvh;overflow-y:auto;margin:8px 0}
+.wl li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 2px;border-top:1px dashed var(--line);font-size:14px}
+.wl .stp{font-size:13px;white-space:nowrap;letter-spacing:1px}
+.stp .off{filter:grayscale(1);opacity:.25}
+.story-box{text-align:left}
+.sp{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.sp .face{width:48px;height:48px;flex:0 0 auto;border-radius:50%;background:#eef5ff;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
+.sp .face svg{width:100%;height:100%}
+.sp .bub{background:#f4f8fd;border-radius:14px;padding:7px 10px;font-size:14px;line-height:1.55;flex:1}
+.sp .who{font-size:11px;font-weight:800;color:var(--sub);margin-bottom:2px}
+.story-title{font-size:18px;font-weight:800;text-align:center;margin-bottom:4px}
+.bal{display:flex;gap:6px;justify-content:center;margin:4px 0}
+.bal span{font-size:12px;font-weight:800;background:#f4f8fd;border-radius:10px;padding:3px 8px}
+.chtabs{display:flex;gap:6px;margin-bottom:8px}
+.chtabs .z-tab{flex:1;padding:8px 2px;font-size:13px}
+.chhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;font-size:15px}
+.chhead span{font-size:12px;color:var(--sub);font-weight:800}
+
 </style>
 </head>
 <body>
 <div id="app">
   <!-- タイトル -->
   <section class="screen on" id="s-title">
-    <div class="t-top"><span class="ver">ver 1.0</span><button class="ibtn" data-open="settings" aria-label="設定">⚙️</button></div>
+    <div class="t-top"><span class="ver">ver 3.2</span>
+      <div class="t-icons"><button class="ibtn" id="toBadges" aria-label="称号">🏅</button><button class="ibtn" id="toStats" aria-label="きろく">📊</button><button class="ibtn" data-open="settings" aria-label="設定">⚙️</button></div></div>
     <div class="t-main">
-      <div class="t-egg" id="tEgg"></div>
       <div class="logo">タケルくんの卵</div>
-      <div class="tagline">20問の英単語で卵をあたためよう。<br>成績がいいほど、レアなタケルが生まれるよ！</div>
-      <div class="collect" id="tCollect">図鑑 0 / 0</div>
-      <div class="levels">
-        <button class="lv" data-lv="5">英検5級<small>やさしい</small></button>
-        <button class="lv" data-lv="4">英検4級<small>ふつう</small></button>
-        <button class="lv" data-lv="3">英検3級<small>むずかしい・レア↑</small></button>
-        <button class="lv mix" data-lv="0">ミックス<small>5〜3級・レア↑</small></button>
+      <div class="partner" id="tPartner"></div>
+      <div class="chips" id="tChips"></div>
+      <button class="story-btn" id="toStory"><span>📜 ストーリー</span><small id="storySub">第1章 はじまりの寮（英検5級）</small></button>
+      <div class="t-grid">
+        <button class="sub" id="toFree">🎲 フリー</button>
+        <button class="sub" id="toNest">🪺 復習 <b id="nestN">0</b></button>
+        <button class="sub" id="toGacha">🎰 ガチャ</button>
+        <button class="sub" id="toZukan">📖 図鑑</button>
       </div>
-      <button class="link-btn" id="toZukan">📖 タケル図鑑</button>
+    </div>
+  </section>
+
+  <!-- ストーリーマップ -->
+  <section class="screen" id="s-map">
+    <div class="z-head"><button class="ibtn" data-back aria-label="もどる">←</button><h2 id="mapTitle">📜 第1章</h2><span class="z-sum" id="mapSum"></span></div>
+    <div class="page" id="map"></div>
+  </section>
+
+  <!-- フリープレイ -->
+  <section class="screen" id="s-free">
+    <div class="z-head"><button class="ibtn" data-back aria-label="もどる">←</button><h2>🎲 フリープレイ</h2></div>
+    <div class="page free">
+      <div class="box"><h3>出題のしかた</h3>
+        <div class="modes" id="modes">
+          <button data-mode="auto">おまかせ</button><button data-mode="ej">英→日</button><button data-mode="je">日→英</button><button data-mode="listen">🎧聞く</button>
+        </div>
+        <div class="hint" id="modeHint"></div>
+      </div>
+      <div class="box"><h3>レベル</h3>
+        <div class="levels">
+          <button class="lv" data-lv="5">英検5級<small>600語</small></button>
+          <button class="lv" data-lv="4">英検4級<small>700語</small></button>
+          <button class="lv" data-lv="3">英検3級<small>800語・レア↑</small></button>
+          <button class="lv mix" data-lv="0">ミックス<small>5〜3級・レア↑</small></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -177,14 +329,20 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
       <div class="count" id="count">1/20</div>
       <button class="ibtn" data-open="settings" aria-label="設定">⚙️</button>
     </div>
+    <div class="timer" id="timer"><i id="timerI"></i></div>
     <div class="egg-area" id="eggArea">
       <div class="combo" id="combo">2コンボ</div>
+      <div class="ftag" id="ftag">📖 読む</div>
       <div class="egg-wrap" id="qEgg"></div>
+      <div class="boss-area" id="bossArea"></div>
+      <div class="pmini" id="pMini"></div>
       <div class="cheer" id="cheer">いいね！</div>
+      <div class="banner" id="banner">ボス出現！</div>
     </div>
-    <div class="qcard">
+    <div class="qcard" id="qcard">
       <div class="qlabel" id="qlabel">この単語の意味は？</div>
       <div class="qword" id="qword">apple</div>
+      <div class="memo" id="memo"></div>
       <button class="speak" id="speak" aria-label="発音">🔊</button>
     </div>
     <div class="choices" id="choices"></div>
@@ -192,10 +350,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 
   <!-- 孵化 -->
   <section class="screen" id="s-hatch">
-    <div class="hatch">
-      <div class="h-egg" id="hEgg"></div>
-      <div class="h-msg" id="hMsg"></div>
-    </div>
+    <div class="hatch"><div class="h-egg" id="hEgg"></div><div class="h-msg" id="hMsg"></div></div>
   </section>
 
   <!-- 結果 -->
@@ -203,9 +358,29 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 
   <!-- 図鑑 -->
   <section class="screen" id="s-zukan">
-    <div class="z-head"><button class="ibtn" id="zBack" aria-label="もどる">←</button><h2>タケル図鑑</h2><span class="z-sum" id="zSum"></span></div>
+    <div class="z-head"><button class="ibtn" data-back aria-label="もどる">←</button><h2>タケル図鑑</h2><span class="z-sum" id="zSum"></span></div>
     <div class="z-tabs" id="zTabs"></div>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- きろく -->
+  <section class="screen" id="s-stats">
+    <div class="z-head"><button class="ibtn" data-back aria-label="もどる">←</button><h2>📊 きろく</h2></div>
+    <div class="page" id="stats"></div>
+  </section>
+
+  <!-- ガチャ -->
+  <section class="screen" id="s-gacha">
+    <div class="z-head"><button class="ibtn" data-back aria-label="もどる">←</button><h2>🎰 復習コインガチャ</h2></div>
+    <div class="g-main">
+      <div class="coin">🪙 復習コイン <b id="coinN">0</b> 枚</div>
+      <div class="machine" id="machine"></div>
+      <div class="g-result" id="gResult"></div>
+      <div class="g-name" id="gName"></div>
+      <div class="g-sub" id="gSub">1回 10枚で回せるよ</div>
+      <div class="btns" style="width:100%"><button class="btn" id="gSpin">10枚で回す</button><button class="btn ghost" id="gNest">🪺 復習してためる</button></div>
+      <div class="g-rates">出る確率　N 55%／R 28%／SR 12%／SSR 4%／UR 0.8%／LR 0.2%<br>コイン：復習の単語に正解で1枚、巣立ちで5枚。ダブったキャラは経験値+40</div>
+    </div>
   </section>
 </div>
 
@@ -215,32 +390,47 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
   <div class="row">BGM<button class="sw" data-sw="bgm"></button></div>
   <div class="row">効果音<button class="sw" data-sw="sfx"></button></div>
   <div class="row">単語を自動で読み上げ<button class="sw" data-sw="voice"></button></div>
+  <div class="row">なまえ（結果コピー用）<input class="namein" id="nameIn" maxlength="12" placeholder="例：タケル"></div>
   <div class="row" style="flex-direction:column;align-items:stretch">問題中のBGM<div class="songs" id="songs"></div></div>
-  <div class="row" style="flex-direction:column;align-items:stretch">レア度と出やすさ
-    <div class="rates">N ＜ R ＜ SR ＜ SSR ＜ UR ＜ LR の順にレア。<br>正解数が多いほどレアが出やすく、3級・ミックスはさらに少し出やすくなります。<br>LR（レジェンド）は全問正解でもめったに出ません。</div>
+  <div class="row" style="flex-direction:column;align-items:stretch">あそびかたのヒント
+    <div class="rates">・単語ごとに「📖読む（英→日）」「✍️書く（日→英）」「🎧聞く（リスニング）」の3つのスタンプがあり、3つそろうとマスター。<br>・ストーリーでは1回で「読む10問→書く5問・聞く5問」と、同じ単語を2つの形で出します。<br>・相棒は3つの力で成長し、さいしゅう形態は力のバランスで「賢者・勇者・音速・竜王」に分かれます。<br>・正解数・3級やミックス・ボス撃破・今日の卵・バランスボーナスでレアが出やすくなります。10回続けてSSR以上が出ないと次は必ずSSR以上。</div>
+  </div>
+  <div class="row" style="flex-direction:column;align-items:stretch">データのリセット
+    <div class="rates">別の生徒に使うときや、最初からやり直したいときに使います。消した記録はもどせません。</div>
+    <div class="btns" style="margin-top:6px"><button class="btn ghost" style="font-size:13px" id="rsLearn">学習記録だけ消す</button><button class="btn" style="font-size:13px;background:#e85050;box-shadow:0 4px 0 #b83030" id="rsAll">全部リセット</button></div>
   </div>
   <button class="btn" style="width:100%;margin-top:10px" data-close>とじる</button>
 </div></div>
 
-<!-- やめる確認 -->
+<div class="modal" id="m-reset"><div class="m-box">
+  <h3 id="rsTitle">本当にリセットしますか？</h3>
+  <p style="font-size:14px;line-height:1.6;text-align:left;margin-bottom:10px" id="rsText"></p>
+  <p style="font-size:13px;color:#e85050;font-weight:800;margin-bottom:12px">消した記録はもどせません。</p>
+  <div class="btns"><button class="btn ghost" data-close>やめる</button><button class="btn" style="background:#e85050;box-shadow:0 4px 0 #b83030" id="rsYes">リセットする</button></div>
+</div></div>
+
 <div class="modal" id="m-quit"><div class="m-box">
   <h3>卵をあたためるのをやめる？</h3>
-  <p style="font-size:14px;color:var(--sub);margin-bottom:14px">ここまでの成績は消えてしまいます。</p>
+  <p style="font-size:14px;color:var(--sub);margin-bottom:14px">ここまでのスタンプと復習の巣は残りますが、卵はかえりません。</p>
   <div class="btns"><button class="btn ghost" data-close>つづける</button><button class="btn" id="quitYes">やめる</button></div>
 </div></div>
 
-<!-- 図鑑詳細 -->
 <div class="modal" id="m-detail"><div class="m-box" id="detail"></div></div>
+<div class="modal" id="m-stage"><div class="m-box" id="stageBox"></div></div>
+<div class="modal" id="m-story"><div class="m-box story-box" id="storyBox"></div></div>
+<div class="modal" id="m-badges"><div class="m-box"><h3>🏅 称号</h3><div class="badges" id="badges"></div><button class="btn" style="width:100%;margin-top:12px" data-close>とじる</button></div></div>
+<div class="modal" id="m-copy"><div class="m-box"><h3>📋 結果をコピー</h3><p style="font-size:13px;color:var(--sub);margin-bottom:8px">下の文章を長押しして全部選び、コピーしてください。</p><textarea id="copyTxt" readonly style="width:100%;height:180px;font-size:14px;border:2px solid var(--line);border-radius:10px;padding:8px;font-family:inherit;user-select:text;-webkit-user-select:text"></textarea><button class="btn" style="width:100%;margin-top:10px" data-close>とじる</button></div></div>
 
 <div class="flash" id="flash"></div>
+<div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 /* ================= 単語データ（英語:意味:品詞 n名詞 v動詞 a形容詞） ================= */
 const RAW = {
-5:`apple:りんご:n|banana:バナナ:n|orange:オレンジ:n|dog:犬:n|cat:ねこ:n|bird:鳥:n|fish:魚:n|rabbit:うさぎ:n|horse:馬:n|book:本:n|desk:机:n|chair:いす:n|pen:ペン:n|notebook:ノート:n|bag:かばん:n|cap:(つばのある)帽子:n|water:水:n|milk:牛乳:n|juice:ジュース:n|tea:お茶:n|bread:パン:n|egg:卵:n|rice:ご飯・米:n|cake:ケーキ:n|school:学校:n|teacher:先生:n|student:生徒:n|friend:友だち:n|family:家族:n|mother:母:n|father:父:n|sister:姉・妹:n|brother:兄・弟:n|morning:朝:n|afternoon:午後:n|night:夜:n|today:今日:n|house:家:n|room:部屋:n|kitchen:台所:n|window:窓:n|door:ドア:n|flower:花:n|tree:木:n|river:川:n|park:公園:n|sea:海:n|mountain:山:n|sky:空:n|rain:雨:n|snow:雪:n|spring:春:n|summer:夏:n|winter:冬:n|color:色:n|music:音楽:n|song:歌:n|hand:手:n|eye:目:n|name:名前:n|week:週:n|year:年:n|birthday:誕生日:n|car:車:n|bike:自転車:n|train:電車:n|city:都市:n|game:試合・ゲーム:n|picture:絵・写真:n|lunch:昼食:n|run:走る:v|swim:泳ぐ:v|eat:食べる:v|drink:飲む:v|sing:歌う:v|read:読む:v|write:書く:v|cook:料理する:v|sleep:眠る:v|open:開ける:v|close:閉める:v|walk:歩く:v|listen:聞く:v|speak:話す:v|study:勉強する:v|like:好きである:v|want:ほしい:v|go:行く:v|come:来る:v|watch:(じっと)見る:v|make:作る:v|buy:買う:v|help:手伝う:v|know:知っている:v|live:住む:v|use:使う:v|wash:洗う:v|dance:踊る:v|jump:跳ぶ:v|sit:すわる:v|stand:立つ:v|big:大きい:a|small:小さい:a|new:新しい:a|old:古い:a|cold:寒い・冷たい:a|hot:暑い・熱い:a|happy:幸せな:a|tall:背が高い:a|fast:速い:a|long:長い:a|short:短い:a|good:よい:a|bad:悪い:a|beautiful:美しい:a|cute:かわいい:a|young:若い:a|nice:すてきな:a|sad:悲しい:a|many:たくさんの:a`,
-4:`library:図書館:n|museum:博物館:n|hospital:病院:n|station:駅:n|weather:天気:n|vacation:休暇:n|ticket:切符:n|money:お金:n|idea:考え:n|question:質問:n|answer:答え:n|problem:問題:n|airport:空港:n|uniform:制服:n|dictionary:辞書:n|restaurant:レストラン:n|bridge:橋:n|building:建物:n|village:村:n|country:国:n|world:世界:n|plane:飛行機:n|map:地図:n|letter:手紙:n|message:伝言:n|homework:宿題:n|concert:コンサート:n|hobby:趣味:n|job:仕事:n|dream:夢:n|life:生活・命:n|clothes:服:n|shoe:くつ:n|meat:肉:n|vegetable:野菜:n|fruit:果物:n|breakfast:朝食:n|dinner:夕食:n|minute:分:n|hour:1時間:n|month:(暦の)月:n|museum:博物館:n|borrow:借りる:v|visit:訪れる:v|arrive:到着する:v|forget:忘れる:v|remember:覚えている:v|begin:始める:v|finish:終える:v|carry:運ぶ:v|decide:決める:v|travel:旅行する:v|practice:練習する:v|invite:招待する:v|wait:待つ:v|catch:つかまえる:v|sell:売る:v|leave:出発する:v|return:戻る:v|send:送る:v|show:見せる:v|teach:教える:v|learn:学ぶ:v|lose:なくす:v|find:見つける:v|build:建てる:v|draw:(線で絵を)描く:v|change:変える:v|enjoy:楽しむ:v|hope:望む:v|move:動かす:v|call:電話する:v|clean:掃除する:v|plan:計画する:v|busy:忙しい:a|famous:有名な:a|interesting:おもしろい:a|easy:簡単な:a|difficult:難しい:a|sick:病気の:a|early:早い:a|popular:人気のある:a|quiet:静かな:a|hungry:おなかがすいた:a|tired:疲れた:a|free:ひまな:a|warm:暖かい:a|cool:すずしい:a|dark:暗い:a|strong:強い:a|weak:弱い:a|rich:金持ちの:a|poor:貧しい:a|heavy:重い:a|light:軽い:a|expensive:高価な:a|cheap:安い:a|favorite:お気に入りの:a|wonderful:すばらしい:a|sure:確信して:a`,
-3:`environment:環境:n|experience:経験:n|festival:祭り:n|information:情報:n|island:島:n|language:言語:n|nature:自然:n|culture:文化:n|future:未来:n|temperature:温度:n|accident:事故:n|advice:助言:n|history:歴史:n|population:人口:n|opinion:意見:n|earth:地球:n|pollution:汚染:n|technology:科学技術:n|scientist:科学者:n|government:政府:n|peace:平和:n|war:戦争:n|effort:努力:n|chance:機会:n|reason:理由:n|result:結果:n|goal:目標:n|event:行事・出来事:n|tradition:伝統:n|century:世紀:n|symbol:象徴:n|rule:規則:n|area:地域:n|explain:説明する:v|understand:理解する:v|protect:守る:v|solve:解決する:v|introduce:紹介する:v|believe:信じる:v|collect:集める:v|improve:改善する:v|receive:受け取る:v|share:共有する:v|worry:心配する:v|choose:選ぶ:v|continue:続ける:v|break:こわす:v|spend:(時間を)過ごす:v|save:救う・節約する:v|raise:育てる・上げる:v|reach:着く:v|produce:生産する:v|communicate:意思を伝え合う:v|discover:発見する:v|invent:発明する:v|develop:発達させる:v|prepare:準備する:v|agree:賛成する:v|waste:むだにする:v|increase:増える:v|decrease:減る:v|recycle:再利用する:v|respect:尊敬する:v|important:重要な:a|necessary:必要な:a|dangerous:危険な:a|different:異なる:a|special:特別な:a|careful:注意深い:a|useful:役に立つ:a|traditional:伝統的な:a|foreign:外国の:a|kind:親切な:a|excited:わくわくした:a|surprised:驚いた:a|glad:うれしい:a|afraid:こわがって:a|lucky:幸運な:a|possible:可能な:a|natural:自然の:a|international:国際的な:a|similar:似ている:a|simple:単純な:a|safe:安全な:a`
+5:``,
+4:``,
+3:``
 };
 const WORDS = {};
 for (const k in RAW){
@@ -551,6 +741,11 @@ function meiSVG(m){
   if(ex.has("scar")) front+=`<path d="M128 ${ey-14} L118 ${ey+10} M120 ${ey-8} L128 ${ey-4} M118 ${ey} L126 ${ey+4}" stroke="#c0504a" stroke-width="2.5" stroke-linecap="round"/>`;
   if(ex.has("tongue")) front+=`<path d="M96 ${my+2} Q100 ${my+16} 104 ${my+2}Z" fill="#ff7a8a"/>`;
   if(ex.has("flies")) front+=[[30,60],[166,52],[172,110]].map(([x,y],i)=>`<g><circle cx="${x}" cy="${y}" r="3" fill="#333"/><ellipse cx="${x-3}" cy="${y-4}" rx="3" ry="2" fill="#ccc"/><ellipse cx="${x+3}" cy="${y-4}" rx="3" ry="2" fill="#ccc"/><animateTransform attributeName="transform" type="translate" values="0 0;4 -3;-3 2;0 0" dur="${.6+i*.2}s" repeatCount="indefinite"/></g>`).join("")+`<path d="M60 40 q6 -8 0 -16 M140 36 q6 -8 0 -16" stroke="#9ab060" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if(ex.has("glasses")) front+=`<circle cx="${L}" cy="${ey}" r="12" fill="#fff" fill-opacity=".15" stroke="#3a3a3a" stroke-width="2.6"/><circle cx="${R}" cy="${ey}" r="12" fill="#fff" fill-opacity=".15" stroke="#3a3a3a" stroke-width="2.6"/><path d="M${L+12} ${ey} H${R-12}" stroke="#3a3a3a" stroke-width="2.6"/>`;
+  if(ex.has("book")) front+=`<g transform="translate(14 146) rotate(-14)"><rect width="38" height="28" rx="3" fill="#6c5ce7"/><rect x="3" y="3" width="15" height="22" fill="#fff"/><rect x="20" y="3" width="15" height="22" fill="#fff"/><path d="M6 9 H15 M6 14 H15 M23 9 H32 M23 14 H32" stroke="#b0a8e8" stroke-width="1.5"/></g>`;
+  if(ex.has("sword")) front+=`<g transform="rotate(28 166 122)"><rect x="162" y="62" width="9" height="64" rx="2" fill="#e6edf5" stroke="#8a96a0" stroke-width="2"/><rect x="152" y="124" width="29" height="7" rx="3" fill="#ffd43b" stroke="#e0a000" stroke-width="1.5"/><rect x="163" y="131" width="7" height="16" rx="2" fill="#8a5a3a"/></g>`;
+  if(ex.has("speed")) front+=`<path d="M6 92 H40 M12 112 H46 M4 132 H36 M160 150 H194 M166 170 H196" stroke="#7d5cff" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M176 40 L164 62 L174 62 L168 80 L186 54 L176 54Z" fill="#ffd400" stroke="#e0a800" stroke-width="1.5"/>`;
+  if(ex.has("crowno")) front+=`<g transform="translate(0 ${dy-24})"><path d="M74 62 L78 34 L90 50 L100 28 L110 50 L122 34 L126 62Z" fill="#ffd43b" stroke="#e0a000" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="52" r="4" fill="#ff4d4d"/></g>`;
   if(ex.has("brows")) front+=`<path d="M${L-12} ${ey-14} Q${L} ${ey-24} ${L+12} ${ey-14}" stroke="#2a1a0a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${R-12} ${ey-14} Q${R} ${ey-24} ${R+12} ${ey-14}" stroke="#2a1a0a" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   if(ex.has("snot")) front+=`<path d="M96 ${my-8} q-3 12 1 18 q5 2 4 -6 q0 -8 -2 -12z" fill="#b8f0a0" stroke="#8ad070" stroke-width="1"/>`;
   if(ex.has("burp")) front+=`<circle cx="128" cy="${my-2}" r="9" fill="#e0ffd0" stroke="#a8d890" stroke-width="2" opacity=".9"/><circle cx="142" cy="${my-14}" r="5" fill="#e0ffd0" stroke="#a8d890" stroke-width="2"/>`;
@@ -595,6 +790,9 @@ const TRACKS={
  pikopiko:{t:"ぴこぴこ",bpm:150,wave:"square",mv:.045,bv:.13,hat:1,
   mel:[69,0,72,76,0,72,69,0,71,0,74,77,0,74,71,0,72,0,76,79,0,76,72,0,74,76,77,76,74,72,71,0],
   bass:[45,45,0,45,52,52,0,52,43,43,0,43,50,50,0,50,41,41,0,41,48,48,0,48,40,40,0,40,47,0,44,0]},
+ boss:{t:"ボス",bpm:172,wave:"square",mv:.05,bv:.15,hat:1,
+  mel:[69,72,69,75,74,72,69,0,69,72,69,75,77,75,74,72,67,70,67,74,72,70,67,0,68,71,74,77,76,74,71,68],
+  bass:[45,45,45,45,45,45,45,45,43,43,43,43,43,43,43,43,41,41,41,41,41,41,41,41,40,40,40,40,40,40,40,40]},
  mattari:{t:"まったり",bpm:84,wave:"sine",mv:.2,bv:.15,
   mel:[79,0,0,76,0,0,74,0,72,0,0,0,74,0,76,0,77,0,0,76,0,0,74,0,72,0,0,0,0,0,0,0],
   bass:[48,0,0,0,52,0,0,0,53,0,0,0,55,0,0,0,50,0,0,0,55,0,0,0,48,0,0,0,43,0,0,0]}
@@ -634,6 +832,7 @@ function bgm(name){ if(AU.track===name)return; AU.track=name;AU.step=0;if(AU.ctx
 function se(k){
   if(!S.sfx||!AU.ctx)return; const t=AU.ctx.currentTime+.01, o=AU.sfx;
   switch(k){
+  case "boss": tone(110,t,.6,"sawtooth",.18,o,55);tone(165,t+.15,.6,"square",.08,o,80);noise(t,.4,.25,o,400);break;
   case "tap": tone(660,t,.06,"sine",.25,o);break;
   case "ok": tone(988,t,.12,"triangle",.4,o);tone(1319,t+.08,.22,"triangle",.4,o);break;
   case "combo": [1047,1319,1568,2093].forEach((f,i)=>tone(f,t+i*.06,.16,"triangle",.35,o));break;
@@ -647,81 +846,634 @@ function se(k){
 }
 function speak(w){ try{ const u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){} }
 
-/* ================= 保存（図鑑） ================= */
-function loadZ(){try{return JSON.parse(localStorage.getItem("takeruZukan")||"{}")}catch(e){return{}}}
-function saveZ(z){try{localStorage.setItem("takeruZukan",JSON.stringify(z))}catch(e){}}
-let Z=loadZ();
 
-/* ================= ゲーム ================= */
+/* ================= 例文（答えたあとに表示） ================= */
+const EX_RAW=`apple=eat an apple|banana=a big banana|orange=orange juice|dog=walk my dog|cat=a black cat|bird=a bird sings|fish=catch a fish|rabbit=a white rabbit|horse=ride a horse|book=read a book|desk=on the desk|chair=sit on a chair|pen=a red pen|notebook=open your notebook|bag=a school bag|cap=wear a cap|water=a glass of water|milk=drink milk|juice=apple juice|tea=a cup of tea|bread=eat bread|egg=boil an egg|rice=cook rice|cake=a birthday cake|school=go to school|teacher=my English teacher|student=a new student|friend=my best friend|family=my family|mother=my mother|father=my father|sister=my little sister|brother=my big brother|morning=in the morning|afternoon=in the afternoon|night=at night|today=today is Monday|house=a big house|room=clean my room|kitchen=in the kitchen|window=open the window|door=close the door|flower=a pretty flower|tree=a tall tree|river=swim in the river|park=play in the park|sea=swim in the sea|mountain=climb a mountain|sky=a blue sky|rain=in the rain|snow=play in the snow|spring=in spring|summer=summer vacation|winter=in winter|color=my favorite color|music=listen to music|song=sing a song|hand=wash your hands|eye=close your eyes|name=my name is Ken|week=every week|year=this year|birthday=happy birthday|car=a red car|bike=ride a bike|train=take a train|city=a big city|game=a soccer game|picture=take a picture|lunch=eat lunch|run=run fast|swim=swim in the pool|eat=eat breakfast|drink=drink water|sing=sing well|read=read a comic|write=write a letter|cook=cook dinner|sleep=sleep well|open=open the box|close=close the window|walk=walk to school|listen=listen to me|speak=speak English|study=study math|like=I like dogs|want=want a new bag|go=go home|come=come here|watch=watch TV|make=make a cake|buy=buy a pen|help=help my mother|know=know the answer|live=live in Tokyo|use=use a computer|wash=wash the dishes|dance=dance together|jump=jump high|sit=sit down|stand=stand up|big=a big dog|small=a small cat|new=a new car|old=an old house|cold=a cold day|hot=a hot day|happy=I am happy|tall=a tall boy|fast=a fast car|long=long hair|short=a short story|good=a good idea|bad=bad news|beautiful=a beautiful flower|cute=a cute dog|young=a young man|nice=a nice day|sad=a sad story|many=many books|library=study in the library|museum=visit a museum|hospital=go to the hospital|station=at the station|weather=nice weather|vacation=a long vacation|ticket=a train ticket|money=save money|idea=a good idea|question=ask a question|answer=the right answer|problem=no problem|airport=at the airport|uniform=a school uniform|dictionary=use a dictionary|restaurant=eat at a restaurant|bridge=cross the bridge|building=a tall building|village=a small village|country=a big country|world=around the world|plane=by plane|map=look at the map|letter=write a letter|message=leave a message|homework=do my homework|concert=go to a concert|hobby=my hobby is reading|job=a part-time job|dream=my dream|life=school life|clothes=new clothes|shoe=a pair of shoes|meat=eat meat|vegetable=fresh vegetables|fruit=eat fruit|breakfast=have breakfast|dinner=have dinner|minute=five minutes|hour=an hour later|month=next month|borrow=borrow a book|visit=visit Kyoto|arrive=arrive at the station|forget=forget my homework|remember=remember his name|begin=begin the class|finish=finish my homework|carry=carry a bag|decide=decide to go|travel=travel abroad|practice=practice the piano|invite=invite friends|wait=wait for me|catch=catch a ball|sell=sell books|leave=leave home|return=return home|send=send an e-mail|show=show me the picture|teach=teach English|learn=learn Japanese|lose=lose my key|find=find my key|build=build a house|draw=draw a picture|change=change trains|enjoy=enjoy the party|hope=hope to see you|move=move the desk|call=call me later|clean=clean my room|plan=plan a trip|busy=I am busy|famous=a famous singer|interesting=an interesting book|easy=an easy question|difficult=a difficult test|sick=sick in bed|early=get up early|popular=a popular song|quiet=be quiet|hungry=I am hungry|tired=I am tired|free=free time|warm=a warm day|cool=a cool morning|dark=a dark night|strong=a strong wind|weak=a weak team|rich=a rich man|poor=a poor family|heavy=a heavy bag|light=a light box|expensive=an expensive watch|cheap=a cheap pen|favorite=my favorite food|wonderful=a wonderful time|sure=I'm sure|environment=protect the environment|experience=a good experience|festival=a summer festival|information=useful information|island=a small island|language=a foreign language|nature=enjoy nature|culture=Japanese culture|future=in the future|temperature=high temperature|accident=a car accident|advice=give advice|history=Japanese history|population=a large population|opinion=in my opinion|earth=save the earth|pollution=air pollution|technology=new technology|scientist=a famous scientist|government=the Japanese government|peace=world peace|war=stop the war|effort=make an effort|chance=a good chance|reason=the reason why|result=the test result|goal=my goal|event=a school event|tradition=an old tradition|century=the 21st century|symbol=a symbol of peace|rule=follow the rules|area=this area|explain=explain the rule|understand=understand English|protect=protect nature|solve=solve the problem|introduce=introduce myself|believe=believe in yourself|collect=collect stamps|improve=improve my English|receive=receive a letter|share=share ideas|worry=don't worry|choose=choose a book|continue=continue to study|break=break the window|spend=spend time|save=save money|raise=raise your hand|reach=reach the top|produce=produce rice|communicate=communicate with others|discover=discover a new star|invent=invent a machine|develop=develop a new idea|prepare=prepare for the test|agree=agree with you|waste=waste food|increase=increase in number|decrease=decrease in number|recycle=recycle cans|respect=respect others|important=an important meeting|necessary=necessary for life|dangerous=a dangerous place|different=a different idea|special=a special day|careful=be careful|useful=a useful tool|traditional=traditional food|foreign=a foreign country|kind=be kind to others|excited=I'm excited|surprised=I was surprised|glad=glad to meet you|afraid=afraid of dogs|lucky=a lucky day|possible=if possible|natural=natural resources|international=an international school|similar=similar to mine|simple=a simple question|safe=a safe place`;
+const EX={}; EX_RAW.split("|").forEach(s=>{const i=s.indexOf("=");EX[s.slice(0,i)]=s.slice(i+1);});
+const STAGE5_RAW=`家族#family:家族:n|mother:母:n|father:父:n|sister:姉・妹:n|brother:兄・弟:n|grandmother:祖母:n|grandfather:祖父:n|baby:赤ちゃん:n|uncle:おじ:n|aunt:おば:n
+人#boy:男の子:n|girl:女の子:n|man:男の人:n|woman:女の人:n|friend:友だち:n|teacher:先生:n|student:生徒:n|child:子ども:n|people:人々:n|classmate:クラスメート:n
+体#head:頭:n|face:顔:n|eye:目:n|ear:耳:n|nose:鼻:n|mouth:口:n|hand:手:n|foot:足:n|hair:髪の毛:n|arm:腕:n
+果物#apple:りんご:n|banana:バナナ:n|orange:オレンジ:n|lemon:レモン:n|strawberry:いちご:n|peach:もも:n|grape:ぶどう:n|melon:メロン:n|cherry:さくらんぼ:n|fruit:果物:n
+食べ物#bread:パン:n|rice:ご飯・米:n|egg:卵:n|cake:ケーキ:n|cookie:クッキー:n|pizza:ピザ:n|sandwich:サンドイッチ:n|salad:サラダ:n|soup:スープ:n|hamburger:ハンバーガー:n
+飲み物・食事#water:水:n|milk:牛乳:n|juice:ジュース:n|tea:お茶:n|coffee:コーヒー:n|breakfast:朝食:n|lunch:昼食:n|dinner:夕食:n|food:食べ物:n|ice cream:アイスクリーム:n
+動物①#dog:犬:n|cat:ねこ:n|bird:鳥:n|fish:魚:n|rabbit:うさぎ:n|horse:馬:n|cow:牛:n|pig:ぶた:n|mouse:ねずみ:n|animal:動物:n
+動物②#lion:ライオン:n|tiger:トラ:n|bear:クマ:n|elephant:ゾウ:n|monkey:サル:n|panda:パンダ:n|koala:コアラ:n|penguin:ペンギン:n|dolphin:イルカ:n|zoo:動物園:n
+色#color:色:n|red:赤い:a|blue:青い:a|green:緑の:a|yellow:黄色い:a|white:白い:a|black:黒い:a|pink:ピンクの:a|brown:茶色の:a|purple:むらさきの:a
+数①#one:1:num|two:2:num|three:3:num|four:4:num|five:5:num|six:6:num|seven:7:num|eight:8:num|nine:9:num|ten:10:num
+数②#eleven:11:num|twelve:12:num|thirteen:13:num|fifteen:15:num|twenty:20:num|thirty:30:num|fifty:50:num|hundred:100:num|first:1番目の:num|second:2番目の:num
+曜日#Sunday:日曜日:n|Monday:月曜日:n|Tuesday:火曜日:n|Wednesday:水曜日:n|Thursday:木曜日:n|Friday:金曜日:n|Saturday:土曜日:n|week:週:n|weekend:週末:n|today:今日:n
+月①#January:1月:n|February:2月:n|March:3月:n|April:4月:n|May:5月:n|June:6月:n|month:(暦の)月:n|year:年:n|date:日付:n|calendar:カレンダー:n
+月②・季節#July:7月:n|August:8月:n|September:9月:n|October:10月:n|November:11月:n|December:12月:n|spring:春:n|summer:夏:n|fall:秋:n|winter:冬:n
+時間#morning:朝:n|afternoon:午後:n|evening:夕方:n|night:夜:n|time:時間・時刻:n|hour:1時間:n|minute:分:n|o'clock:〜時（ちょうど）:n|tomorrow:明日:n|yesterday:昨日:n
+学校#school:学校:n|class:授業・クラス:n|classroom:教室:n|homework:宿題:n|test:テスト:n|library:図書館:n|gym:体育館:n|lesson:レッスン・けいこ:n|club:クラブ・部:n|music room:音楽室:n
+教科#English:英語:n|Japanese:日本語・国語:n|math:数学:n|science:理科:n|music:音楽:n|art:美術:n|P.E.:体育:n|history:歴史:n|subject:教科:n|social studies:社会科:n
+文房具#pen:ペン:n|pencil:えんぴつ:n|eraser:消しゴム:n|ruler:定規:n|notebook:ノート:n|book:本:n|bag:かばん:n|desk:机:n|chair:いす:n|dictionary:辞書:n
+家#house:家（建物）:n|home:家庭・自宅:n|room:部屋:n|kitchen:台所:n|bedroom:寝室:n|bathroom:浴室:n|garden:庭:n|door:ドア:n|window:窓:n|table:テーブル:n
+家の物#bed:ベッド:n|clock:時計（置き時計）:n|chopsticks:はし:n|cup:カップ:n|dish:皿:n|box:箱:n|picture:絵・写真:n|phone:電話:n|computer:コンピューター:n|TV:テレビ:n
+町#town:町:n|city:都市:n|park:公園:n|station:駅:n|hospital:病院:n|shop:店:n|church:教会:n|restaurant:レストラン:n|museum:博物館:n|bank:銀行:n
+乗り物#car:車:n|bike:自転車:n|bus:バス:n|train:電車:n|plane:飛行機:n|ship:船:n|taxi:タクシー:n|boat:ボート:n|road:道路:n|street:通り:n
+自然#tree:木:n|flower:花:n|river:川:n|sea:海:n|mountain:山:n|lake:湖:n|sky:空:n|sun:太陽:n|moon:月（天体）:n|star:星:n
+天気#weather:天気:n|rain:雨:n|snow:雪:n|wind:風:n|cloud:雲:n|sunny:晴れた:a|rainy:雨の:a|cloudy:くもりの:a|snowy:雪の降る:a|windy:風の強い:a
+服#clothes:服:n|shirt:シャツ:n|T-shirt:Tシャツ:n|skirt:スカート:n|pants:ズボン:n|jacket:上着:n|cap:（つばのある）帽子:n|hat:（ふちのある）帽子:n|shoe:くつ:n|sock:くつ下:n
+スポーツ#sport:スポーツ:n|soccer:サッカー:n|baseball:野球:n|basketball:バスケットボール:n|tennis:テニス:n|volleyball:バレーボール:n|team:チーム:n|game:試合・ゲーム:n|ball:ボール:n|player:選手:n
+趣味#piano:ピアノ:n|guitar:ギター:n|violin:バイオリン:n|song:歌:n|movie:映画:n|comic:マンガ:n|camera:カメラ:n|hobby:趣味:n|party:パーティー:n|concert:コンサート:n
+仕事#doctor:医者:n|nurse:看護師:n|pilot:パイロット:n|singer:歌手:n|police officer:警察官:n|farmer:農家の人:n|artist:芸術家:n|dentist:歯医者:n|firefighter:消防士:n|job:仕事:n
+国・世界#Japan:日本:n|America:アメリカ:n|Canada:カナダ:n|Australia:オーストラリア:n|China:中国:n|Korea:韓国:n|France:フランス:n|country:国:n|world:世界:n|language:言語:n
+いろいろ①#name:名前:n|birthday:誕生日:n|present:プレゼント:n|money:お金:n|letter:手紙:n|card:カード:n|idea:考え:n|question:質問:n|answer:答え:n|problem:問題:n
+動作①#go:行く:v|come:来る:v|run:走る:v|walk:歩く:v|swim:泳ぐ:v|jump:跳ぶ:v|sit:すわる:v|stand:立つ:v|sleep:眠る:v|move:動く:v
+動作②#eat:食べる:v|drink:飲む:v|cook:料理する:v|make:作る:v|wash:洗う:v|clean:そうじする:v|open:開ける:v|close:閉める:v|use:使う:v|help:手伝う:v
+学ぶ・話す#read:読む:v|write:書く:v|study:勉強する:v|learn:学ぶ:v|teach:教える:v|speak:（言語を）話す:v|talk:おしゃべりする:v|listen:聞く（耳をかたむける）:v|hear:聞こえる:v|see:見える・会う:v
+気持ち・状態#look:見る（目を向ける）:v|watch:（テレビなどを）見る:v|like:好きである:v|love:大好きである:v|want:ほしい:v|need:必要とする:v|have:持っている:v|know:知っている:v|live:住む:v|think:思う:v
+楽しむ#play:遊ぶ・（スポーツを）する:v|sing:歌う:v|dance:踊る:v|draw:（線で）描く:v|paint:（絵の具で）描く:v|ride:乗る:v|enjoy:楽しむ:v|practice:練習する:v|visit:訪れる:v|buy:買う:v
+やりとり#give:あたえる:v|take:取る・持っていく:v|get:手に入れる:v|put:置く:v|show:見せる:v|say:言う:v|ask:たずねる:v|call:電話する・呼ぶ:v|start:始める:v|stop:止める:v
+いろいろな動作#wait:待つ:v|ski:スキーをする:v|skate:スケートをする:v|jog:ジョギングする:v|climb:登る:v|fly:飛ぶ:v|cry:泣く:v|laugh:（声を出して）笑う:v|smile:ほほえむ:v|work:働く:v
+ようす①#big:大きい:a|small:小さい:a|long:長い:a|short:短い:a|tall:背が高い:a|new:新しい:a|old:古い・年をとった:a|young:若い:a|hot:暑い・熱い:a|cold:寒い・冷たい:a
+ようす②#good:よい:a|bad:悪い:a|happy:幸せな:a|sad:悲しい:a|fine:元気な:a|busy:忙しい:a|hungry:おなかがすいた:a|sleepy:眠い:a|tired:疲れた:a|kind:親切な:a
+ようす③#beautiful:美しい:a|pretty:きれいな:a|cute:かわいい:a|cool:かっこいい・すずしい:a|nice:すてきな:a|great:すばらしい:a|fun:楽しいこと:n|interesting:おもしろい:a|easy:簡単な:a|difficult:難しい:a
+ようす④#fast:速い:a|slow:おそい（速度）:a|early:早い（時刻）:a|late:遅れた・遅い（時刻）:a|many:たくさんの（数）:a|much:たくさんの（量）:a|every:毎〜・どの〜も:a|favorite:お気に入りの:a|popular:人気のある:a|famous:有名な:a
+副詞①#very:とても:d|too:〜も（文の終わりで）:d|well:上手に:d|often:よく・しばしば:d|always:いつも:d|usually:ふつうは:d|sometimes:ときどき:d|again:もう一度:d|here:ここに:d|there:そこに:d
+副詞②#now:今:d|soon:すぐに:d|together:いっしょに:d|outside:外で:d|inside:中で:d|really:本当に:d|only:ただ〜だけ:d|not:〜ない:d|then:そのとき・それから:d|back:戻って:d
+疑問詞#what:何:q|who:だれ:q|where:どこ:q|when:いつ:q|why:なぜ:q|how:どのように:q|which:どちら:q|whose:だれの:q|how many:いくつ（数）:q|how much:いくら（値段）:q
+前置詞①#in:〜の中に:pr|on:〜の上に:pr|under:〜の下に:pr|by:〜のそばに・〜で:pr|near:〜の近くに:pr|with:〜といっしょに:pr|for:〜のために:pr|from:〜から:pr|to:〜へ:pr|about:〜について:pr
+前置詞②#at:〜で（場所・時刻）:pr|after:〜のあとで:pr|before:〜の前に（時間）:pr|of:〜の:pr|around:〜のまわりに:pr|behind:〜のうしろに:pr|next to:〜のとなりに:pr|in front of:〜の前に（場所）:pr|up:上へ:pr|down:下へ:pr
+熟語①#get up:起きる:p|go to bed:寝る:p|go home:家に帰る:p|have breakfast:朝食を食べる:p|take a bath:ふろに入る:p|do my homework:宿題をする:p|watch TV:テレビを見る:p|play the piano:ピアノをひく:p|listen to:〜を聞く:p|look at:〜を見る:p
+熟語②#at home:家で:p|after school:放課後:p|every day:毎日:p|all day:一日中:p|a lot of:たくさんの〜（数・量）:p|a little:少し:p|of course:もちろん:p|at night:夜に:p|by bus:バスで:p|over there:向こうに:p
+熟語③#be from:〜出身だ:p|be good at:〜が得意だ:p|want to:〜したい:p|like to:〜するのが好きだ:p|talk with:〜と話す:p|wait for:〜を待つ:p|look for:〜をさがす:p|take a picture:写真をとる:p|thank you for:〜をありがとう:p|how about:〜はどう？:p
+会話表現#Nice to meet you.:はじめまして。:k|See you later.:またあとでね。:k|Excuse me.:すみません。:k|I'm sorry.:ごめんなさい。:k|You're welcome.:どういたしまして。:k|Good luck.:がんばってね。:k|Here you are.:はい、どうぞ。:k|Let's go.:行こう。:k|Me, too.:私もです。:k|That's right.:そのとおり。:k
+場所#place:場所:n|beach:浜辺:n|pool:プール:n|farm:農場:n|supermarket:スーパーマーケット:n|bookstore:書店:n|post office:郵便局:n|airport:空港:n|hotel:ホテル:n|castle:城:n
+野菜・おやつ#vegetable:野菜:n|tomato:トマト:n|potato:じゃがいも:n|carrot:にんじん:n|onion:玉ねぎ:n|meat:肉:n|chicken:とり肉:n|curry:カレー:n|chocolate:チョコレート:n|candy:キャンディー:n
+くらし#bath:ふろ:n|shower:シャワー:n|towel:タオル:n|umbrella:かさ:n|key:かぎ:n|ticket:切符:n|map:地図:n|glass:コップ・グラス:n|bottle:びん:n|spoon:スプーン:n
+行事#festival:祭り:n|Christmas:クリスマス:n|New Year:新年:n|holiday:休日:n|vacation:休暇:n|trip:旅行:n|picnic:ピクニック:n|camp:キャンプ:n|race:競走:n|contest:コンテスト:n
+いろいろ②#story:物語:n|newspaper:新聞:n|magazine:雑誌:n|e-mail:Eメール:n|message:伝言:n|word:単語:n|page:ページ:n|number:数・番号:n|speech:スピーチ:n|stamp:切手:n
+ようす⑤#right:正しい:a|wrong:間違った:a|same:同じ:a|warm:暖かい:a|dark:暗い:a|heavy:重い:a|high:高い:a|low:低い:a|dear:親愛なる:a|ready:準備ができた:a
+動作③#touch:さわる:v|push:押す:v|pull:引く:v|turn:曲がる:v|hurry:急ぐ:v|hope:望む:v|feel:感じる:v|grow:育つ:v|drive:運転する:v|build:建てる:v
+生き物#insect:昆虫:n|butterfly:チョウ:n|bee:ハチ:n|frog:カエル:n|duck:アヒル:n|sheep:ヒツジ:n|snake:ヘビ:n|turtle:カメ:n|whale:クジラ:n|giraffe:キリン:n
+代名詞①#I:私は:pn|you:あなたは:pn|he:彼は:pn|she:彼女は:pn|we:私たちは:pn|they:彼らは:pn|it:それは:pn|my:私の:pn|your:あなたの:pn|our:私たちの:pn
+代名詞②#his:彼の:pn|her:彼女の:pn|their:彼らの:pn|me:私を:pn|him:彼を:pn|them:彼らを:pn|mine:私のもの:pn|yours:あなたのもの:pn|this:これ:pn|that:あれ:pn`;
+const STAGE4_RAW=`時の言葉#noon:正午:n|midnight:真夜中:n|half:半分:n|quarter:4分の1・15分:n|past:過去:n|moment:ちょっとの間:n|tonight:今夜:d|ago:〜前に:d|later:あとで:d|someday:いつか:d
+頻度・程度#never:一度も〜ない:d|once:一度・かつて:d|twice:2度:d|ever:今までに:d|almost:ほとんど:d|enough:十分に:d|still:まだ（今も）:d|already:すでに:d|yet:まだ（〜ない）:d|quite:かなり:d
+家族・人#son:息子:n|daughter:娘:n|husband:夫:n|wife:妻:n|cousin:いとこ:n|grandparent:祖父母:n|neighbor:近所の人:n|guest:客（招かれた）:n|adult:大人:n|member:メンバー:n
+仕事#chef:シェフ:n|waiter:ウェイター:n|clerk:店員:n|driver:運転手:n|writer:作家:n|engineer:技術者:n|actor:俳優:n|musician:音楽家:n|vet:獣医:n|staff:スタッフ:n
+体・健康#body:体:n|tooth:歯:n|finger:指:n|leg:脚:n|shoulder:肩:n|heart:心臓・心:n|stomach:胃・おなか:n|fever:熱:n|headache:頭痛:n|medicine:薬:n
+食事#menu:メニュー:n|dessert:デザート:n|steak:ステーキ:n|noodle:めん:n|sugar:砂糖:n|salt:塩:n|butter:バター:n|cheese:チーズ:n|jam:ジャム:n|pie:パイ:n
+台所#knife:ナイフ:n|fork:フォーク:n|plate:取り皿:n|bowl:どんぶり・ボウル:n|pot:なべ:n|oven:オーブン:n|fridge:冷蔵庫:n|recipe:レシピ:n|meal:食事:n|snack:おやつ:n
+家のつくり#wall:かべ:n|floor:床・階:n|roof:屋根:n|stairs:階段:n|gate:門:n|yard:庭（中庭）:n|sofa:ソファ:n|shelf:たな:n|light:明かり:n|curtain:カーテン:n
+学校#grade:学年・成績:n|exam:試験:n|report:レポート:n|textbook:教科書:n|uniform:制服:n|teammate:チームメイト:n|principal:校長:n|hall:ホール・会館:n|cafeteria:カフェテリア:n|blackboard:黒板:n
+学校行事#school trip:修学旅行:n|sports day:運動会:n|chorus:合唱:n|speech contest:スピーチコンテスト:n|graduation:卒業:n|ceremony:式:n|activity:活動:n|volunteer:ボランティア:n|presentation:発表:n|tournament:トーナメント:n
+町#building:建物:n|bridge:橋:n|village:村:n|tower:塔:n|temple:寺:n|shrine:神社:n|stadium:スタジアム:n|theater:劇場:n|aquarium:水族館:n|amusement park:遊園地:n
+買い物#department store:デパート:n|convenience store:コンビニ:n|market:市場:n|price:値段:n|coin:硬貨:n|cash:現金:n|customer:客（店の）:n|sale:特売:n|size:サイズ:n|gift:贈り物:n
+交通#subway:地下鉄:n|corner:角:n|traffic light:信号:n|sign:標識・看板:n|way:道・方法:n|flight:飛行便:n|seat:座席:n|passenger:乗客:n|parking:駐車場:n|line:列・線:n
+自然#forest:森:n|field:野原・畑:n|hill:丘:n|island:島:n|ocean:大洋:n|rock:岩:n|sand:砂:n|grass:草・芝生:n|leaf:葉:n|stone:石:n
+天気・空#season:季節:n|storm:嵐:n|typhoon:台風:n|rainbow:にじ:n|fog:霧:n|degree:度:n|air:空気:n|sunshine:日光:n|thunder:雷:n|ice:氷:n
+動物#wolf:オオカミ:n|fox:キツネ:n|deer:シカ:n|owl:フクロウ:n|eagle:ワシ:n|shark:サメ:n|ant:アリ:n|spider:クモ:n|goat:ヤギ:n|camel:ラクダ:n
+生き物・植物#bush:しげみ:n|seed:種:n|root:根:n|branch:枝:n|wing:つばさ:n|tail:しっぽ:n|nest:巣:n|pet:ペット:n|kitten:子ねこ:n|puppy:子犬:n
+スポーツ#match:試合（対戦）:n|goal:ゴール・目標:n|score:得点:n|coach:コーチ:n|champion:チャンピオン:n|medal:メダル:n|marathon:マラソン:n|badminton:バドミントン:n|table tennis:卓球:n|swimming:水泳:n
+趣味・芸術#drama:ドラマ・劇:n|novel:小説:n|poem:詩:n|photo:写真:n|painting:絵画:n|band:バンド:n|instrument:楽器:n|video game:テレビゲーム:n|fan:ファン:n|magic:手品・魔法:n
+通信#internet:インターネット:n|website:ウェブサイト:n|smartphone:スマートフォン:n|screen:画面:n|program:番組・プログラム:n|news:ニュース:n|radio:ラジオ:n|post:郵便・投稿:n|address:住所:n|journey:旅:n
+旅行#tour:ツアー:n|guide:ガイド・案内人:n|passport:パスポート:n|suitcase:スーツケース:n|souvenir:おみやげ:n|sightseeing:観光:n|view:ながめ:n|abroad:海外に:d|foreigner:外国人:n|ticket office:切符売り場:n
+気持ち#dream:夢:n|feeling:気持ち:n|tear:涙:n|interest:興味:n|luck:運:n|mind:精神・考え:n|secret:秘密:n|joy:喜び:n|trouble:困ったこと:n|mistake:間違い:n
+いろいろ①#thing:もの・こと:n|part:部分:n|kind:種類:n|example:例:n|plan:計画:n|side:側:n|end:終わり:n|top:頂上:n|bottom:底:n|center:中心:n
+数と単位#thousand:千:num|million:100万:num|third:3番目の:num|fourth:4番目の:num|fifth:5番目の:num|tenth:10番目の:num|twentieth:20番目の:num|meter:メートル:n|kilogram:キログラム:n|dollar:ドル:n
+国と人#capital:首都:n|nation:国家:n|flag:旗:n|king:王:n|queen:女王:n|prince:王子:n|princess:王女:n|god:神:n|hero:英雄・ヒーロー:n|president:大統領・社長:n
+くらし#housework:家事:n|laundry:洗濯物:n|garbage:ごみ:n|mail:郵便物:n|bill:請求書・お札:n|pocket:ポケット:n|wallet:財布:n|glove:手袋:n|button:ボタン:n|ring:指輪:n
+道具#tool:道具:n|machine:機械:n|robot:ロボット:n|battery:電池:n|basket:かご:n|rope:ロープ:n|paper:紙:n|tape:テープ:n|scissors:はさみ:n|mirror:鏡:n
+五感・力#exercise:運動:n|health:健康:n|breath:息:n|voice:声:n|sound:音:n|noise:騒音:n|smell:におい:n|taste:味:n|energy:エネルギー:n|power:力:n
+行事#Halloween:ハロウィーン:n|Valentine's Day:バレンタインデー:n|anniversary:記念日:n|wedding:結婚式:n|Golden Week:ゴールデンウィーク:n|summer vacation:夏休み:n|winter vacation:冬休み:n|spring vacation:春休み:n|New Year's Day:元日:n|Children's Day:こどもの日:n
+方角・位置#east:東:n|west:西:n|south:南:n|north:北:n|left:左:n|middle:真ん中:n|front:前の部分:n|direction:方向:n|space:宇宙・空間:n|ground:地面:n
+移動する#arrive:到着する:v|leave:出発する:v|return:戻る:v|travel:旅行する:v|enter:入る:v|cross:横切る:v|follow:ついていく:v|drop:落とす:v|fall:落ちる:v|pass:通り過ぎる・手渡す:v
+決める・挑む#begin:始める:v|finish:終える:v|try:試す:v|decide:決める:v|join:参加する:v|change:変える:v|keep:保つ:v|miss:乗りそこなう・いなくてさびしい:v|win:勝つ:v|lose:負ける・なくす:v
+考える#remember:覚えている:v|forget:忘れる:v|guess:推測する:v|mean:意味する:v|wonder:〜かしらと思う:v|check:確かめる:v|review:復習する:v|imagine:想像する:v|notice:気づく:v|repeat:くり返す:v
+伝える#tell:伝える・話す:v|send:送る:v|invite:招待する:v|thank:感謝する:v|shout:さけぶ:v|reply:返事をする:v|borrow:借りる:v|lend:貸す:v|promise:約束する:v|order:注文する:v
+手を使う#carry:運ぶ:v|catch:つかまえる:v|throw:投げる:v|hit:打つ:v|hold:持つ・開催する:v|pick:摘む・選ぶ:v|cut:切る:v|fix:修理する:v|cover:おおう:v|fill:満たす:v
+くらしの動作#wake:目を覚ます:v|brush:みがく:v|wear:着ている:v|sell:売る:v|pay:払う:v|cost:（費用が）かかる:v|rent:賃借りする:v|bake:（オーブンで）焼く:v|boil:ゆでる:v|fry:油で揚げる・いためる:v
+気持ちの動作#wish:願う:v|hate:ひどくきらう:v|prefer:〜のほうを好む:v|surprise:驚かせる:v|excite:わくわくさせる:v|seem:〜のように思える:v|relax:くつろぐ:v|care:気にかける:v|welcome:歓迎する:v|worry:心配する:v
+ようすの動作#stay:滞在する:v|die:死ぬ:v|happen:起こる:v|appear:現れる:v|disappear:消える:v|rest:休む:v|lie:横になる:v|shake:ふる:v|sail:航海する:v|float:浮かぶ:v
+作る・育てる#create:作り出す:v|design:設計する:v|print:印刷する:v|record:記録する:v|plant:植える:v|water:水をやる:v|feed:えさをやる:v|pack:荷造りする:v|wrap:包む:v|mix:混ぜる:v
+人とかかわる#chat:おしゃべりする:v|discuss:話し合う:v|apologize:謝る:v|greet:あいさつする:v|cheer:応援する:v|support:支える:v|meet:会う:v|marry:結婚する:v|trust:信頼する:v|forgive:許す:v
+さがす・調べる#find:見つける:v|search:さがす:v|hide:かくす・かくれる:v|point:指さす:v|count:数える:v|measure:測る:v|compare:比べる:v|select:選び出す:v|explore:探検する:v|guard:守る・見張る:v
+気持ちのようす#angry:怒った:a|sorry:すまなく思って:a|lonely:さびしい:a|nervous:緊張して:a|proud:誇りに思って:a|worried:心配して:a|bored:退屈して:a|sick:病気の:a|thirsty:のどがかわいた:a|full:満腹の・いっぱいの:a
+もののようす#quiet:静かな:a|loud:（声・音が）大きい:a|noisy:うるさい:a|bright:明るい:a|dirty:よごれた:a|empty:空の:a|wet:ぬれた:a|dry:かわいた:a|soft:やわらかい:a|hard:かたい・難しい:a
+ねだん・強さ#wonderful:すばらしい:a|amazing:驚くべき:a|perfect:完ぺきな:a|free:ひまな・無料の:a|expensive:高価な:a|cheap:安い:a|rich:金持ちの:a|poor:貧しい・かわいそうな:a|strong:強い:a|weak:弱い:a
+人のせいかく#friendly:親しみやすい:a|honest:正直な:a|polite:礼儀正しい:a|brave:勇敢な:a|smart:かしこい:a|funny:おかしい:a|serious:まじめな・深刻な:a|lazy:なまけた:a|gentle:やさしい:a|shy:はずかしがりの:a
+数量・ほか#few:少数の:a|whole:全体の:a|own:自分自身の:a|each:それぞれの:a|both:両方の:a|other:ほかの:a|another:もう一つの:a|last:最後の・この前の:a|next:次の:a|alone:ひとりで:a
+形・味#far:遠い:a|deep:深い:a|wide:広い:a|narrow:せまい:a|thick:厚い:a|thin:うすい・やせた:a|round:丸い:a|sweet:あまい:a|bitter:苦い:a|sour:すっぱい:a
+副詞①#also:〜もまた:d|maybe:たぶん:d|probably:おそらく:d|perhaps:もしかすると:d|instead:代わりに:d|anyway:とにかく:d|finally:ついに:d|suddenly:突然:d|easily:簡単に:d|slowly:ゆっくりと:d
+副詞②#quickly:すばやく:d|carefully:注意深く:d|loudly:大声で:d|quietly:静かに:d|clearly:はっきりと:d|exactly:正確に:d|especially:特に:d|actually:実は:d|even:〜でさえ:d|everywhere:どこでも:d
+前置詞#during:〜の間（ずっと）:pr|until:〜まで（ずっと）:pr|since:〜以来:pr|without:〜なしで:pr|through:〜を通って:pr|along:〜に沿って:pr|across:〜を横切って:pr|among:（3つ以上）の間に:pr|between:（2つ）の間に:pr|against:〜に反対して:pr
+接続詞#because:なぜなら:c|if:もし〜なら:c|while:〜する間に:c|though:〜だけれども:c|than:〜よりも:c|or:または:c|but:しかし:c|so:だから:c|and:そして:c|that:〜ということ:c
+熟語①#get on:乗る:p|get off:降りる:p|look after:〜の面倒を見る:p|take care of:〜を大事にする:p|pick up:拾い上げる・車で迎えに行く:p|put on:身につける:p|take off:脱ぐ・離陸する:p|turn on:（電気などを）つける:p|turn off:（電気などを）消す:p|give up:あきらめる:p
+熟語②#be late for:〜に遅れる:p|be interested in:〜に興味がある:p|be famous for:〜で有名だ:p|be afraid of:〜をこわがる:p|be proud of:〜を誇りに思う:p|be ready for:〜の準備ができている:p|be able to:〜することができる:p|be going to:〜するつもりだ:p|be full of:〜でいっぱいだ:p|be different from:〜とちがう:p
+熟語③#have to:〜しなければならない:p|need to:〜する必要がある:p|try to:〜しようとする:p|begin to:〜し始める:p|decide to:〜することに決める:p|hope to:〜することを望む:p|forget to:〜し忘れる:p|enjoy ~ing:〜するのを楽しむ:p|would like to:〜したい（ていねい）:p|had better:〜したほうがよい:p
+熟語④#a cup of:カップ1杯の:p|a glass of:コップ1杯の:p|a piece of:1切れの・1枚の:p|a pair of:1組の:p|a kind of:一種の:p|each other:おたがい:p|one day:ある日:p|for example:たとえば:p|at first:最初は:p|right now:今すぐ:p
+熟語⑤#on time:時間通りに:p|in time:間に合って:p|all over:〜中で:p|around the world:世界中で:p|for a long time:長い間:p|after a while:しばらくして:p|these days:近ごろ:p|the other day:先日:p|next time:今度:p|at once:すぐに:p
+熟語⑥#grow up:成長する:p|come true:実現する:p|go out:外出する:p|stay home:家にいる:p|wake up:目を覚ます:p|hurry up:急ぐ:p|look forward to:〜を楽しみに待つ:p|be born:生まれる:p|get to know:知り合いになる:p|run away:逃げる:p
+熟語⑦#think of:〜のことを考える:p|hear from:〜から便りがある:p|arrive at:〜に着く:p|belong to:〜に所属する:p|depend on:〜しだいである:p|ask for:〜を求める:p|laugh at:〜を笑う:p|speak to:〜に話しかける:p|write to:〜に手紙を書く:p|agree with:〜に賛成する:p
+会話表現①#Sounds good.:いいね。:k|Why not?:もちろん、いいよ。:k|No problem.:問題ないよ。:k|I see.:なるほど。:k|Me neither.:私も〜ない。:k|Take care.:気をつけてね。:k|Have a nice day.:よい一日を。:k|Just a minute.:ちょっと待って。:k|What's wrong?:どうしたの？:k|Here it is.:はい、ここにあります。:k
+会話表現②#May I help you?:いらっしゃいませ。:k|How much is it?:それはいくらですか。:k|Can I try it on?:試着してもいいですか。:k|I'll take it.:それにします。:k|Shall we go?:行きましょうか。:k|Would you like some tea?:お茶はいかがですか。:k|Could you help me?:手伝っていただけますか。:k|Speaking.:（電話で）私です。:k|Hold on, please.:（電話で）お待ちください。:k|This is Ken speaking.:（電話で）こちらはケンです。:k
+変わる・光る#become:〜になる:v|bring:持ってくる:v|let:〜させる:v|set:置く・設定する:v|hang:かける・つるす:v|steal:盗む:v|shine:輝く:v|burn:燃える:v|freeze:こおる:v|melt:とける:v
+知る・まなぶ#knowledge:知識:n|skill:技能:n|meaning:意味:n|reason:理由:n|result:結果:n|fact:事実:n|note:メモ:n|diary:日記:n|title:題名:n|topic:話題:n
+食材#bean:豆:n|corn:とうもろこし:n|cabbage:キャベツ:n|mushroom:きのこ:n|pumpkin:かぼちゃ:n|watermelon:すいか:n|pineapple:パイナップル:n|beef:牛肉:n|pork:豚肉:n|seafood:シーフード:n
+ようす⑦#different:ちがう:a|special:特別な:a|usual:いつもの:a|common:ふつうの・共通の:a|modern:現代的な:a|local:地元の:a|public:公共の:a|national:国の:a|international:国際的な:a|foreign:外国の:a
+ようす⑧#careful:注意深い:a|dangerous:危険な:a|safe:安全な:a|possible:可能な:a|impossible:不可能な:a|true:本当の:a|real:現実の:a|clear:はっきりした:a|simple:簡単な・単純な:a|healthy:健康な:a
+時を表す熟語#every morning:毎朝:p|last week:先週:p|next year:来年:p|this weekend:今週末:p|the day after tomorrow:あさって:p|the day before yesterday:おととい:p|in the future:将来:p|a few days ago:数日前:p|all year round:一年中:p|at that time:そのとき:p
+生き物②#dinosaur:恐竜:n|mosquito:蚊:n|squirrel:リス:n|bat:コウモリ:n|parrot:オウム:n|octopus:タコ:n|crab:カニ:n|shell:貝がら:n|jellyfish:クラゲ:n|lizard:トカゲ:n
+身につける物#coat:コート:n|sweater:セーター:n|dress:ドレス:n|boot:ブーツ:n|scarf:マフラー:n|belt:ベルト:n|jeans:ジーンズ:n|pajamas:パジャマ:n|necklace:ネックレス:n|glasses:めがね:n
+体の動き#kick:ける:v|roll:転がる:v|knock:ノックする:v|wave:手をふる:v|nod:うなずく:v|bite:かむ:v|hug:だきしめる:v|blow:（風が）ふく:v|pour:注ぐ:v|fight:戦う:v
+大切な言葉#life:生活・命:n|nature:自然:n|earth:地球:n|human:人間:n|friendship:友情:n|peace:平和:n|future:未来:n|memory:思い出・記憶:n|experience:経験:n|chance:機会:n`;
+const STAGE3_RAW=`環境#environment:環境:n|pollution:汚染:n|plastic:プラスチック:n|waste:むだにする:v|trash:ごみ（くず）:n|resource:資源:n|electricity:電気:n|climate:気候:n|global warming:地球温暖化:n|protect:守る:v
+社会#society:社会:n|government:政府:n|law:法律:n|rule:規則:n|right:権利:n|citizen:市民:n|population:人口:n|community:地域社会:n|system:制度・仕組み:n|service:サービス:n
+科学技術#technology:科学技術:n|scientist:科学者:n|invention:発明:n|research:研究:n|experiment:実験:n|data:データ:n|software:ソフトウェア:n|device:装置:n|AI:人工知能:n|rocket:ロケット:n
+文化#culture:文化:n|tradition:伝統:n|custom:慣習・しきたり:n|kimono:着物:n|origami:折り紙:n|statue:像:n|exhibition:展示会:n|style:様式・スタイル:n|fashion:流行:n|design:デザイン:n
+会社#company:会社:n|office:事務所:n|business:商売・仕事:n|meeting:会議:n|boss:上司:n|worker:労働者:n|factory:工場:n|product:製品:n|industry:産業:n|career:職業・経歴:n
+医療#patient:患者:n|disease:病気（病名）:n|injury:けが:n|pain:痛み:n|blood:血:n|brain:脳:n|bone:骨:n|skin:皮膚:n|treatment:治療:n|operation:手術:n
+心の言葉#happiness:幸福:n|sadness:悲しみ:n|anger:怒り:n|fear:恐怖:n|courage:勇気:n|pride:誇り:n|kindness:親切:n|patience:忍耐:n|thanks:感謝:n|honor:名誉:n
+考え・意見#opinion:意見:n|decision:決定:n|choice:選択:n|purpose:目的:n|solution:解決策:n|effort:努力:n|advice:助言:n|suggestion:提案:n|belief:信念:n|attention:注意:n
+ことば#conversation:会話:n|discussion:話し合い:n|communication:コミュニケーション:n|expression:表現:n|vocabulary:語い:n|grammar:文法:n|pronunciation:発音:n|translation:翻訳:n|gesture:身ぶり:n|dialect:方言:n
+旅#destination:目的地:n|schedule:予定:n|reservation:予約:n|luggage:手荷物:n|airline:航空会社:n|tourist:観光客:n|border:国境:n|route:道筋・ルート:n|distance:距離:n|traffic:交通:n
+大地#volcano:火山:n|desert:砂漠:n|valley:谷:n|coast:海岸:n|wave:波:n|earthquake:地震:n|flood:洪水:n|disaster:災害:n|jungle:ジャングル:n|pond:池:n
+宇宙#planet:惑星:n|universe:宇宙（全体）:n|galaxy:銀河:n|astronaut:宇宙飛行士:n|satellite:人工衛星:n|gravity:重力:n|Mars:火星:n|oxygen:酸素:n|surface:表面:n|atmosphere:大気:n
+生き物#species:（生物の）種:n|creature:生き物:n|mammal:ほ乳類:n|habitat:生息地:n|wildlife:野生生物:n|hunter:ハンター:n|zookeeper:飼育員:n|bamboo:竹:n|beetle:カブトムシ:n|cherry blossom:桜の花:n
+学ぶ場所#education:教育:n|university:大学:n|college:単科大学:n|lecture:講義:n|scholarship:奨学金:n|semester:学期:n|campus:キャンパス:n|entrance exam:入学試験:n|certificate:証明書:n|achievement:達成:n
+くらし#habit:くせ・習慣:n|routine:日課:n|chore:雑用:n|neighborhood:近所:n|apartment:アパート:n|furniture:家具:n|heater:暖房器具:n|gas:ガス:n|budget:予算:n|tax:税金:n
+メディア#media:メディア:n|article:記事:n|headline:見出し:n|reporter:記者:n|interview:インタビュー:n|advertisement:広告:n|channel:チャンネル:n|broadcast:放送:n|blog:ブログ:n|online:オンラインで:d
+動詞①#explain:説明する:v|understand:理解する:v|solve:解決する:v|introduce:紹介する:v|believe:信じる:v|collect:集める:v|improve:改善する:v|receive:受け取る:v|share:共有する:v|require:必要とする:v
+動詞②#choose:選ぶ:v|continue:続ける:v|break:こわす:v|spend:（時間・お金を）使う:v|save:救う・節約する:v|raise:上げる・育てる:v|reach:着く・届く:v|produce:生産する:v|communicate:意思を伝え合う:v|discover:発見する:v
+動詞③#invent:発明する:v|develop:発達させる:v|prepare:準備する:v|agree:賛成する:v|increase:増える:v|decrease:減る:v|respect:尊敬する:v|allow:許す（許可する）:v|accept:受け入れる:v|refuse:断る:v
+動詞④#describe:描写する:v|express:表現する:v|suggest:提案する:v|mention:言及する:v|announce:発表する:v|report:報告する:v|admit:認める:v|warn:警告する:v|complain:不平を言う:v|persuade:説得する:v
+動詞⑤#belong:所属する:v|contain:含んでいる:v|include:含める:v|exist:存在する:v|remain:残る:v|depend:頼る:v|lead:導く:v|manage:管理する:v|control:制御する:v|own:所有する:v
+動詞⑥#attend:出席する:v|participate:参加する:v|achieve:達成する:v|succeed:成功する:v|fail:失敗する:v|graduate:卒業する:v|compete:競争する:v|train:訓練する:v|perform:演じる:v|gather:集まる:v
+動詞⑦#destroy:破壊する:v|damage:損害を与える:v|pollute:汚染する:v|reduce:減らす:v|reuse:再使用する:v|prevent:防ぐ:v|rescue:救助する:v|survive:生き残る:v|cause:引き起こす:v|affect:影響する:v
+動詞⑧#realize:気づく・実現する:v|recognize:見分ける:v|consider:よく考える:v|expect:期待する:v|doubt:疑う:v|suppose:思う・仮定する:v|judge:判断する:v|predict:予測する:v|focus:焦点を合わせる:v|memorize:暗記する:v
+動詞⑨#deliver:配達する:v|provide:提供する:v|supply:供給する:v|offer:申し出る:v|exchange:交換する:v|donate:寄付する:v|serve:（料理を）出す・仕える:v|earn:かせぐ:v|export:輸出する:v|import:輸入する:v
+動詞⑩#flow:流れる:v|spread:広がる:v|rise:上がる:v|sink:しずむ:v|escape:逃げる:v|chase:追いかける:v|land:着陸する:v|hunt:狩りをする:v|bend:曲げる:v|slide:すべる:v
+形容詞①#important:重要な:a|necessary:必要な:a|useful:役に立つ:a|helpful:助けになる:a|excellent:優秀な:a|terrible:ひどい:a|awful:ひどく悪い:a|fantastic:すばらしい:a|boring:退屈な:a|exciting:わくわくさせる:a
+形容詞②#excited:わくわくした:a|surprised:驚いた:a|glad:うれしい:a|afraid:こわがって:a|lucky:幸運な:a|unlucky:不運な:a|disappointed:がっかりした:a|satisfied:満足した:a|embarrassed:恥ずかしい思いをした:a|confused:混乱した:a
+形容詞③#natural:自然の:a|similar:似ている:a|average:平均の:a|major:主要な:a|main:主な:a|basic:基本的な:a|general:一般的な:a|personal:個人的な:a|private:私的な:a|official:公式の:a
+形容詞④#ancient:古代の:a|recent:最近の:a|current:現在の:a|former:前の・元の:a|daily:毎日の:a|weekly:毎週の:a|monthly:毎月の:a|annual:毎年の:a|final:最終の:a|original:元の・独創的な:a
+形容詞⑤#electric:電気の:a|digital:デジタルの:a|scientific:科学的な:a|environmental:環境の:a|cultural:文化の:a|social:社会の:a|medical:医療の:a|political:政治の:a|economic:経済の:a|physical:身体の:a
+形容詞⑥#rapid:急速な:a|sudden:突然の:a|gradual:徐々の:a|huge:巨大な:a|tiny:とても小さい:a|enormous:ばく大な:a|extra:余分の:a|equal:等しい:a|crowded:混雑した:a|available:利用できる:a
+形容詞⑦#generous:気前のよい:a|curious:好奇心の強い:a|creative:創造的な:a|active:活動的な:a|positive:前向きな:a|negative:否定的な:a|independent:独立した:a|responsible:責任のある:a|confident:自信のある:a|calm:落ち着いた:a
+副詞①#recently:最近:d|nowadays:近ごろ:d|immediately:すぐに:d|gradually:だんだんと:d|certainly:確かに:d|definitely:間違いなく:d|nearly:ほぼ:d|hardly:ほとんど〜ない（程度）:d|rather:むしろ:d|though:〜だけどね（文末）:d
+副詞②#overseas:海外へ:d|forward:前へ:d|away:離れて:d|upstairs:上の階へ:d|downstairs:下の階へ:d|anywhere:どこへでも:d|somewhere:どこかに:d|nowhere:どこにも〜ない:d|aloud:声に出して:d|otherwise:さもないと:d
+接続詞・前置詞#although:〜だけれども:c|unless:〜しない限り:c|whether:〜かどうか:c|however:しかしながら:c|therefore:それゆえ:c|besides:そのうえ:c|beyond:〜を越えて:pr|toward:〜のほうへ:pr|except:〜を除いて:pr|within:〜以内に:pr
+熟語①#be used to:〜に慣れている:p|used to:以前はよく〜した:p|be covered with:〜でおおわれている:p|be made of:〜でできている（材料）:p|be made from:〜から作られる（原料）:p|be known as:〜として知られている:p|be satisfied with:〜に満足している:p|be worried about:〜を心配している:p|be surprised at:〜に驚く:p|be filled with:〜で満たされている:p
+熟語②#take part in:〜に参加する:p|take place:行われる:p|make friends with:〜と友だちになる:p|make a mistake:間違える:p|make a speech:スピーチをする:p|make up one's mind:決心する:p|pay attention to:〜に注意を払う:p|keep in touch:連絡を取り合う:p|get along with:〜と仲良くやる:p|catch a cold:かぜをひく:p
+熟語③#as soon as:〜するとすぐに:p|as soon as possible:できるだけ早く:p|so that:〜するように:p|not only ~ but also:〜だけでなく…も:p|either ~ or:〜か…のどちらか:p|neither ~ nor:〜も…もない:p|both ~ and:〜と…の両方:p|too ~ to:あまりに〜で…できない:p|enough to:〜するのに十分:p|so ~ that:とても〜なので…:p
+熟語④#in fact:実際は:p|in the end:最後には:p|by the way:ところで:p|as usual:いつものように:p|by mistake:間違って:p|on purpose:わざと:p|in order to:〜するために:p|according to:〜によれば:p|because of:〜のために（理由）:p|instead of:〜の代わりに:p
+熟語⑤#a number of:多くの:p|a couple of:2,3の:p|plenty of:たっぷりの:p|most of:〜の大部分:p|some of:〜のいくつか:p|one of:〜のうちの1つ:p|the rest of:〜の残り:p|thousands of:何千もの:p|a variety of:さまざまな:p|lots of:たくさんの:p
+熟語⑥#find out:わかる・見つけ出す:p|put off:延期する:p|carry out:実行する:p|set up:設立する・準備する:p|bring up:育てる:p|look up:（辞書で）調べる:p|turn down:断る・音を小さくする:p|come up with:思いつく:p|run out of:〜を使い果たす:p|give away:ただであげる:p
+熟語⑦#deal with:〜に対処する:p|get rid of:〜を取り除く:p|take over:引き継ぐ:p|look into:調査する:p|look up to:尊敬する:p|look down on:見下す:p|go through:経験する・通り抜ける:p|stand for:〜を表す:p|fill in:記入する:p|be in trouble:困っている:p
+熟語⑧#at least:少なくとも:p|at most:多くても:p|at the same time:同時に:p|for the first time:初めて:p|little by little:少しずつ:p|one by one:1つずつ:p|side by side:並んで:p|more and more:ますます:p|sooner or later:遅かれ早かれ:p|over and over:何度も:p
+会話表現①#I'm afraid not.:残念ながらちがいます。:k|That sounds great.:それはいいですね。:k|It's up to you.:あなたしだいです。:k|Go ahead.:どうぞ。:k|Not at all.:どういたしまして（全然かまいません）。:k|I'd love to.:ぜひそうしたいです。:k|Help yourself.:自由に取って食べてね。:k|Long time no see.:久しぶり。:k|What do you mean?:どういう意味？:k|Never mind.:気にしないで。:k
+会話表現②#Can I leave a message?:伝言をお願いできますか。:k|You have the wrong number.:番号をおまちがえです。:k|I'll call back later.:あとでかけ直します。:k|Do you mind if I open the window?:窓を開けてもかまいませんか。:k|Why don't we go?:行きませんか。:k|How was your trip?:旅行はどうだった？:k|What happened?:何があったの？:k|Good for you.:よかったね。:k|I hope so.:そうだといいね。:k|That's too bad.:それは残念だね。:k
+世界の課題#charity:慈善:n|donation:寄付:n|poverty:貧困:n|hunger:飢え:n|refugee:難民:n|war:戦争:n|battle:戦い:n|weapon:武器:n|safety:安全:n|crime:犯罪:n
+量と状態#situation:状況:n|condition:状態:n|quality:質:n|quantity:量:n|amount:総計:n|level:水準:n|rate:割合:n|percent:パーセント:n|total:合計:n|variety:種類の多さ:n
+よい点・役割#advantage:利点:n|disadvantage:不利な点:n|benefit:利益・恩恵:n|effect:効果:n|influence:影響:n|impact:強い影響:n|role:役割:n|responsibility:責任:n|ability:能力:n|talent:才能:n
+素材#material:材料・素材:n|metal:金属:n|wood:木材:n|cotton:綿:n|silk:絹:n|leather:革:n|gold:金:n|silver:銀:n|diamond:ダイヤモンド:n|iron:鉄:n
+時代#century:世紀:n|period:期間・時代:n|decade:10年間:n|generation:世代:n|age:年齢・時代:n|childhood:子ども時代:n|youth:青春時代:n|event:出来事:n|origin:起源:n|beginning:始まり:n
+もの・形#symbol:象徴:n|shape:形:n|pattern:模様・型:n|image:印象・像:n|figure:姿・数字:n|object:物体:n|item:品目:n|goods:商品:n|equipment:装備:n|model:模型・手本:n
+いろいろな人#stranger:見知らぬ人:n|partner:相手・仲間:n|leader:リーダー:n|expert:専門家:n|beginner:初心者:n|audience:観客:n|crowd:群衆:n|owner:持ち主:n|resident:住民:n|ancestor:先祖:n
+町のつくり#downtown:繁華街:n|suburb:郊外:n|port:港:n|tunnel:トンネル:n|highway:幹線道路:n|sidewalk:歩道:n|block:区画:n|entrance:入口:n|exit:出口:n|gallery:画廊:n
+食と農業#agriculture:農業:n|crop:作物:n|wheat:小麦:n|grain:穀物:n|harvest:収穫:n|ingredient:（料理の）材料:n|flavor:風味:n|diet:食事・ダイエット:n|nutrition:栄養:n|protein:たんぱく質:n
+人生#success:成功:n|failure:失敗:n|victory:勝利:n|challenge:挑戦:n|opportunity:好機:n|adventure:冒険:n|wish:願い:n|hope:希望:n|promise:約束:n|mystery:なぞ:n
+心を動かす#appreciate:感謝する:v|admire:感心する:v|envy:うらやむ:v|regret:後悔する:v|bother:悩ませる:v|scare:こわがらせる:v|disappoint:がっかりさせる:v|satisfy:満足させる:v|encourage:はげます:v|inspire:奮い立たせる:v
+変化させる#expand:広げる:v|shrink:縮む:v|transform:変形させる:v|replace:取り替える:v|remove:取り除く:v|add:加える:v|combine:組み合わせる:v|separate:分ける:v|divide:分割する:v|connect:つなぐ:v
+仕事の動詞#hire:雇う:v|employ:雇用する:v|retire:引退する:v|organize:組織する・計画する:v|operate:操作する・手術する:v|analyze:分析する:v|publish:出版する:v|advertise:広告する:v|sign:署名する:v|apply:申しこむ:v
+台所の動詞#arrange:並べる・手配する:v|decorate:飾る:v|tidy:片づける:v|repair:修理する:v|grill:網焼きにする:v|peel:皮をむく:v|stir:かき混ぜる:v|chop:きざむ:v|taste:味がする・味見する:v|smell:においがする:v
+人のようす#rude:失礼な:a|strict:厳しい:a|cruel:残酷な:a|wise:賢明な:a|foolish:ばかげた:a|clever:利口な:a|silly:ばかな:a|humble:謙虚な:a|selfish:わがままな:a|jealous:しっと深い:a
+くらしのようす#comfortable:快適な:a|convenient:便利な:a|inconvenient:不便な:a|familiar:なじみのある:a|strange:奇妙な:a|unusual:ふつうでない:a|ordinary:ふつうの:a|typical:典型的な:a|unique:独特の:a|various:さまざまな:a
+見た目#attractive:魅力的な:a|colorful:色あざやかな:a|elegant:上品な:a|ugly:みにくい:a|dull:にぶい・どんよりした:a|shiny:ぴかぴかの:a|pale:青白い:a|fresh:新鮮な:a|rotten:くさった:a|raw:生の:a
+体のようす#alive:生きている:a|dead:死んでいる:a|asleep:眠っている:a|awake:目が覚めている:a|ill:病気で:a|injured:けがをした:a|exhausted:へとへとの:a|sore:ひりひり痛い:a|fit:健康な・ぴったりの:a|unhealthy:不健康な:a
+病院で#symptom:症状:n|cough:せき:n|sneeze:くしゃみ:n|allergy:アレルギー:n|virus:ウイルス:n|vaccine:ワクチン:n|clinic:診療所:n|ambulance:救急車:n|emergency:緊急事態:n|pharmacy:薬局:n
+世界と政治#continent:大陸:n|region:地方:n|state:州:n|city hall:市役所:n|embassy:大使館:n|election:選挙:n|vote:投票:n|politician:政治家:n|minister:大臣:n|mayor:市長:n
+歴史#empire:帝国:n|emperor:皇帝・天皇:n|samurai:武士:n|kingdom:王国:n|revolution:革命:n|independence:独立:n|freedom:自由:n|army:軍隊:n|treasure:宝物:n|legend:伝説:n
+芸術#masterpiece:傑作:n|sculpture:彫刻:n|orchestra:オーケストラ:n|composer:作曲家:n|performance:演技・演奏:n|stage:舞台:n|script:台本:n|character:登場人物・性格:n|scene:場面:n|author:著者:n
+スポーツ#athlete:運動選手:n|competition:競技会:n|record:記録:n|opponent:対戦相手:n|referee:審判:n|trophy:トロフィー:n|muscle:筋肉:n|strength:強さ:n|training:トレーニング:n|Olympics:オリンピック:n
+情報#information:情報:n|detail:詳細:n|evidence:証拠:n|survey:調査:n|chart:図表:n|graph:グラフ:n|list:一覧表:n|source:源:n|password:パスワード:n|account:口座・アカウント:n
+学びの動詞#investigate:調査する:v|examine:調べる:v|observe:観察する:v|calculate:計算する:v|translate:翻訳する:v|summarize:要約する:v|define:定義する:v|prove:証明する:v|concentrate:集中する:v|master:習得する:v
+手の動き#stretch:のばす:v|lift:持ち上げる:v|grab:つかむ:v|press:押す:v|squeeze:しぼる:v|tie:結ぶ:v|fold:折りたたむ:v|spill:こぼす:v|scratch:ひっかく:v|wipe:ふく（ぬぐう）:v
+移動と場所#vanish:消えうせる:v|depart:出発する:v|approach:近づく:v|wander:歩き回る:v|settle:定住する:v|migrate:移住する:v|scatter:ばらまく:v|attach:取りつける:v|locate:位置する:v|surround:囲む:v
+お金#license:免許:n|receipt:レシート:n|coupon:クーポン:n|discount:割引:n|refund:払い戻し:n|deposit:預金:n|loan:ローン・貸付:n|income:収入:n|debt:借金:n|insurance:保険:n
+大事さ#essential:不可欠な:a|severe:深刻な:a|urgent:緊急の:a|efficient:効率のよい:a|effective:効果的な:a|valuable:価値のある:a|precious:貴重な:a|reasonable:手ごろな・筋の通った:a|proper:適切な:a|correct:正しい:a
+副詞③#fortunately:幸運にも:d|unfortunately:不運にも:d|surprisingly:驚いたことに:d|luckily:運よく:d|obviously:明らかに:d|naturally:当然:d|honestly:正直に言うと:d|seriously:真剣に:d|completely:完全に:d|simply:単に:d
+副詞④#frequently:しばしば:d|rarely:めったに〜ない:d|seldom:まれにしか〜ない:d|occasionally:時折:d|constantly:絶えず:d|regularly:定期的に:d|eventually:結局:d|previously:以前に:d|afterward:その後:d|meanwhile:その間に:d
+エネルギー#carbon dioxide:二酸化炭素:n|fuel:燃料:n|solar power:太陽光発電:n|wind power:風力発電:n|oil:石油・油:n|coal:石炭:n|smoke:けむり:n|drought:干ばつ:n|shortage:不足:n|temperature:温度:n
+心と考え#thought:考え:n|attitude:態度:n|behavior:ふるまい:n|manners:行儀:n|personality:個性:n|spirit:精神:n|soul:魂:n|imagination:想像力:n|curiosity:好奇心:n|confidence:自信:n
+会話表現③#Congratulations!:おめでとう！:k|Cheer up!:元気を出して！:k|Take it easy.:気楽にね。:k|Watch out!:危ない！:k|Be careful.:気をつけて。:k|Make yourself at home.:くつろいでね。:k|After you.:お先にどうぞ。:k|Same to you.:あなたもね。:k|Let me see.:ええと。:k|You can say that again.:まったくそのとおり。:k`;
+
+/* ================= 3つの章（5級600語・4級700語・3級800語） ================= */
+const CHD={
+ 5:{no:1,lv:5,title:"第1章 はじまりの寮",short:"第1章",raw:STAGE5_RAW,mockBoss:"竜王",bonus:0,areas:[
+  {name:"はじまりの寮",sub:"家族・体・食べ物・動物・色・数",boss:"ドラゴン"},
+  {name:"学びの塔",sub:"数・曜日・月・時間・学校・家",boss:"ロボット"},
+  {name:"にぎわいの町",sub:"町・乗り物・自然・服・スポーツ・仕事",boss:"かいぞく"},
+  {name:"動きの森",sub:"動詞・ようすを表す言葉",boss:"ティラノ"},
+  {name:"ことばの洞窟",sub:"副詞・疑問詞・前置詞・熟語・会話表現",boss:"まほうつかい"},
+  {name:"ひろがる草原",sub:"場所・くらし・行事・代名詞",boss:"黒竜"}]},
+ 4:{no:2,lv:4,title:"第2章 炎の谷",short:"第2章",raw:STAGE4_RAW,mockBoss:"黒竜",bonus:1,areas:[
+  {name:"炎の谷の入口",sub:"時・家族・仕事・体・食事・家・学校",boss:"炎"},
+  {name:"にぎやかな火山町",sub:"町・買い物・交通・自然・天気・動物・通信",boss:"サメ"},
+  {name:"けむりの峠",sub:"旅行・気持ち・数・国・くらし・道具・行事・方角",boss:"オオカミ"},
+  {name:"マグマの洞くつ",sub:"動詞（移動・考える・伝える・作る・人とかかわる）",boss:"クワガタ"},
+  {name:"灼熱の岩場",sub:"動詞・形容詞・副詞・前置詞",boss:"ゴリラ"},
+  {name:"溶岩の川",sub:"接続詞・熟語・会話表現",boss:"ふしちょう"},
+  {name:"炎の神殿",sub:"動詞・知識・食材・ようす・時の熟語・身につける物",boss:"雷竜"}]},
+ 3:{no:3,lv:3,title:"第3章 空の城",short:"第3章",raw:STAGE3_RAW,mockBoss:"銀河竜",bonus:2,areas:[
+  {name:"雲の階段",sub:"環境・社会・科学・文化・仕事・医療・心・ことば・旅",boss:"きし"},
+  {name:"風の回廊",sub:"大地・宇宙・生き物・学校・くらし・メディア・動詞",boss:"ロボット"},
+  {name:"星の図書館",sub:"動詞・形容詞",boss:"にんじゃ"},
+  {name:"光の庭園",sub:"形容詞・副詞・接続詞・熟語",boss:"さむらい"},
+  {name:"鏡の間",sub:"熟語・会話表現・世界の課題・量・素材",boss:"エイリアン"},
+  {name:"時の塔",sub:"時代・もの・人・町・食・人生・動詞",boss:"氷竜"},
+  {name:"雷の橋",sub:"人や物のようす・病院・政治・歴史・芸術・スポーツ",boss:"まおう"},
+  {name:"竜王の玉座",sub:"動詞・お金・副詞・エネルギー・心・会話表現",boss:"虹竜"}]}
+};
+const CH_ORDER=[5,4,3];
+for(const lv of CH_ORDER){ const C=CHD[lv]; C.stages=[]; WORDS[lv]=[];
+  C.raw.trim().split("\n").forEach((l,i)=>{ const [th,rest]=l.split("#");
+    const ws=rest.split("|").map(x=>{const a=x.split(":");return {en:a[0],ja:a[1],pos:a[2],lv,stage:i};});
+    C.stages.push({no:i,lv,area:Math.floor(i/10),idx:i%10,theme:th,words:ws}); WORDS[lv].push(...ws); });
+  C.n=C.stages.length; }
+let curCh=5;
+const SG=()=>CHD[curCh].stages, AR=()=>CHD[curCh].areas;
+const POSN={n:"名詞",v:"動詞",a:"形容詞",d:"副詞",num:"数",q:"疑問詞",pr:"前置詞",p:"熟語",k:"会話表現",pn:"代名詞",c:"接続詞"};
+const WMAP={}; for(const k in WORDS) WORDS[k].forEach(w=>{w.key=w.lv+":"+w.en;WMAP[w.key]=w;});
+const canListen=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+
+/* 形式 */
+const FORMS=["ej","je","listen"];
+const FM={ej:{t:"📖 読む",s:"読む",c:"#2f86f0",k:"e",stat:"r",ask:"この英語の意味は？"},
+          je:{t:"✍️ 書く",s:"書く",c:"#ff8a3d",k:"j",stat:"w",ask:"この意味の英語は？"},
+          listen:{t:"🎧 聞く",s:"聞く",c:"#7d5cff",k:"l",stat:"l",ask:"聞こえた英語の意味は？"}};
+
+/* ================= 保存 ================= */
+function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let Z=ld("takeruZukan",{});
+let NEST=ld("takeruNest",{});
+let ST=ld("takeruStats",{});
+let P=Object.assign({partner:null,xp:{},pity:0,daily:"",last:"",streak:0,plays:0,boss:0,grad:0,maxCombo:0,coins:0,gacha:0,
+  pw:{},evo:{},st:{},seen:{},fa:{ej:{c:0,w:0},je:{c:0,w:0},listen:{c:0,w:0}},bal:0,ch1:false},ld("takeruPlayer",{}));
+["pw","evo","st","seen"].forEach(k=>{if(!P[k]||typeof P[k]!=="object")P[k]={};});
+if(!P.fa||!P.fa.ej)P.fa={ej:{c:0,w:0},je:{c:0,w:0},listen:{c:0,w:0}};
+let BD=ld("takeruBadges",{});
+if(!P.chc)P.chc={}; if(P.ch1)P.chc[5]=true;
+for(const k of Object.keys(P.st)){ if(/^\d+$/.test(k)){ P.st["5-"+k]=P.st[k]; delete P.st[k]; } }
+for(const k of Object.keys(P.seen)){ if(!k.includes(":")){ P.seen["5:"+k]=P.seen[k]; delete P.seen[k]; } }
+for(const k in NEST){ if(!WMAP[k]) delete NEST[k]; else if(!NEST[k].f) NEST[k].f="ej"; }
+S.fmode=S.fmode||"auto"; S.name=S.name||"";
+function saveAll(){sv("takeruZukan",Z);sv("takeruNest",NEST);sv("takeruStats",ST);sv("takeruPlayer",P);sv("takeruBadges",BD);}
+const today=()=>new Date().toLocaleDateString("sv-SE");
+const yesterday=()=>new Date(Date.now()-864e5).toLocaleDateString("sv-SE");
+const CBY=id=>CHARS.find(c=>c.id===id);
+const stOf=w=>ST[w.key]||(ST[w.key]={c:0,w:0,f:{}});
+const stamps=w=>(ST[w.key]&&ST[w.key].f)||{};
+const mastered=w=>{const f=stamps(w);return !!(f.e&&f.j&&f.l);};
+const masteredCount=lv=>WORDS[lv].filter(mastered).length;
+
+/* ================= 相棒 ================= */
+const XPL=100;
+const lvOf=xp=>Math.floor((xp||0)/XPL)+1;
+const stageOf=lv=>lv>=12?3:lv>=5?2:1;
+const STAGE={1:"ベビー",2:"せいちょう期",3:"さいしゅう形態"};
+const TYPES={sage:{n:"賢者",ex:["book","glasses","sparkles","aura"],d:"読む力が強い"},brave:{n:"勇者",ex:["cape","sword","sparkles"],d:"書く力が強い"},
+  speed:{n:"音速",ex:["speed","sparkles","aura"],d:"聞く力が強い"},king:{n:"竜王",ex:["crowno","firewings","rays","sparkles"],d:"3つの力がそろっている"}};
+function pwOf(id){return P.pw[id]||(P.pw[id]={r:0,w:0,l:0});}
+function typeOf(id){ if(P.evo[id])return P.evo[id]; const p=pwOf(id),v=[p.r,p.w,p.l],mx=Math.max(...v),mn=Math.min(...v);
+  if(mx===0)return null; if(mn/mx>=0.75)return "king"; return ["sage","brave","speed"][v.indexOf(mx)]; }
+function partnerSVG(m,st,type){
+  const m2={...m,ex:[...m.ex]};
+  if(st>=2&&!m2.ex.includes("sparkles"))m2.ex.push("sparkles");
+  if(st>=3&&type) TYPES[type].ex.forEach(e=>{if(!m2.ex.includes(e))m2.ex.push(e);});
+  let s=meiSVG(m2);
+  if(st===1) s=s.replace(/(<svg[^>]*>)/,'$1<g transform="translate(24 44) scale(.76)">').replace(/<\/svg>$/,'</g></svg>');
+  return s;
+}
+function pName(m,st){ const t=P.evo[m.id]; return st===3&&t?`【${TYPES[t].n}】${m.name}`:m.name; }
+function partnerInfo(){ if(!P.partner)return null; const m=CBY(P.partner); if(!m)return null; const xp=P.xp[m.id]||0, lv=lvOf(xp), st=stageOf(lv); return {m,xp,lv,st,type:st===3?P.evo[m.id]:typeOf(m.id)}; }
+function addXP(id,g){ const b=lvOf(P.xp[id]||0); P.xp[id]=(P.xp[id]||0)+g; const a=lvOf(P.xp[id]); let evoT=null;
+  if(stageOf(a)===3&&!P.evo[id]){ P.evo[id]=typeOf(id)||"king"; evoT=P.evo[id]; }
+  return {b,a,evo:stageOf(a)>stageOf(b),evoT}; }
+function statBars(id){ const p=pwOf(id),mx=Math.max(10,p.r,p.w,p.l);
+  return `<div class="pstats">${[["📖読む",p.r,FM.ej.c],["✍️書く",p.w,FM.je.c],["🎧聞く",p.l,FM.listen.c]].map(([n,v,c])=>`<span>${n}</span><div class="sb"><i style="width:${v/mx*100}%;background:${c}"></i></div><span>${v}</span>`).join("")}</div>`; }
+
+/* ================= 称号 ================= */
+const isKimo=c=>c.desc.includes("キモ");
+const BADGES=[
+ ["first","🥚","はじめての誕生","はじめて卵をかえす",c=>P.plays>=1],
+ ["area1","🏠","寮の卒業生","エリア1「はじまりの寮」をクリア",c=>!!(P.st["5-9"]&&P.st["5-9"].clear)],
+ ["area3","🏙️","町の人気者","エリア3「にぎわいの町」をクリア",c=>!!(P.st["5-29"]&&P.st["5-29"].clear)],
+ ["ch1","📜","第1章クリア","5級ミニ模試に合格",c=>!!P.chc[5]],
+ ["ch2","🔥","第2章クリア","4級ミニ模試に合格",c=>!!P.chc[4]],
+ ["ch3","🏰","第3章クリア","3級ミニ模試に合格（全章クリア）",c=>!!P.chc[3]],
+ ["m4","📗","4級300語マスター","4級の単語を300語マスター",c=>masteredCount(4)>=300],
+ ["m3","📘","3級300語マスター","3級の単語を300語マスター",c=>masteredCount(3)>=300],
+ ["m100","⭐","100語マスター","5級の単語を100語マスター（スタンプ3つ）",c=>masteredCount(5)>=100],
+ ["m300","🌠","300語マスター","5級の単語を300語マスター",c=>masteredCount(5)>=300],
+ ["m600","🌟","5級完全マスター","5級600語をすべてマスター",c=>masteredCount(5)>=600],
+ ["bal","⚖️","バランス名人","バランスボーナスを5回もらう",c=>P.bal>=5],
+ ["c10","🔥","10コンボ","10問連続で正解",c=>P.maxCombo>=10],
+ ["c20","💥","20コンボ","20問連続で正解",c=>P.maxCombo>=20],
+ ["boss1","⚔️","ボスハンター","ボスを倒す",c=>P.boss>=1],
+ ["boss10","🐉","ドラゴンスレイヤー","ボスを10回倒す",c=>P.boss>=10],
+ ["je","✍️","英語の達人","フリー「日→英」で20問全問正解",c=>c&&c.kind==="free"&&c.fmode==="je"&&c.perfect],
+ ["ls","🎧","地獄耳","フリー「リスニング」で18問以上正解",c=>c&&c.kind==="free"&&c.fmode==="listen"&&c.score>=18],
+ ["p3","🥇","3級チャレンジャー","フリー英検3級で全問正解",c=>c&&c.kind==="free"&&c.lv===3&&c.perfect],
+ ["z10","📖","コレクター","10種類あつめる",c=>Object.keys(Z).length>=10],
+ ["z30","📚","大コレクター","30種類あつめる",c=>Object.keys(Z).length>=30],
+ ["z60","🏛️","はかせ","60種類あつめる",c=>Object.keys(Z).length>=60],
+ ["z113","👑","コンプリート","全113種類あつめる",c=>Object.keys(Z).length>=CHARS.length],
+ ["kimo","🤢","キモカワ好き","キモカワを10種類あつめる",c=>CHARS.filter(x=>Z[x.id]&&isKimo(x)).length>=10],
+ ["ssr","✨","SSRゲット","SSR以上を手に入れる",c=>CHARS.some(x=>Z[x.id]&&x.r>=4)],
+ ["lr","🌌","伝説の目撃者","LRを手に入れる",c=>CHARS.some(x=>Z[x.id]&&x.r===6)],
+ ["g10","🪺","巣立ち10","復習の巣から10語卒業",c=>P.grad>=10],
+ ["g50","🦅","巣立ち50","復習の巣から50語卒業",c=>P.grad>=50],
+ ["gacha","🎰","ガチャデビュー","ガチャを回す",c=>P.gacha>=1],
+ ["gacha30","💰","ガチャ王","ガチャを30回回す",c=>P.gacha>=30],
+ ["s3","📅","3日連続","3日続けて遊ぶ",c=>P.streak>=3],
+ ["s7","🗓️","7日連続","7日続けて遊ぶ",c=>P.streak>=7],
+ ["evo","🌱","育ての親","相棒をさいしゅう形態に育てる",c=>Object.keys(P.evo).length>=1],
+ ["king","🐲","竜王の育ての親","相棒を竜王タイプに進化させる",c=>Object.values(P.evo).includes("king")],
+ ["play50","🏆","がんばりや","50回遊ぶ",c=>P.plays>=50]
+];
+function checkBadges(ctx){ const got=[]; BADGES.forEach(([id,ic,nm,cd,f])=>{ if(!BD[id]&&f(ctx)){BD[id]=today();got.push(ic+" "+nm);} }); return got; }
+
+/* ================= ストーリー ================= */
+const MEI={body:"#ffc2dc",belly:"#ffeef6",shape:"r",eyes:"n",mouth:"smile",head:"bow",ex:["blush"],r:1};
+const DORA=()=>CBY("竜王");
+function face(who){
+  if(who==="dora")return meiSVG(DORA()); if(who==="mei")return meiSVG(MEI); if(who==="kai")return meiSVG(KAI);
+  if(who==="me"){const pi=partnerInfo();return pi?partnerSVG(pi.m,pi.st,pi.type):eggSVG(0,null,false);} return "📜";
+}
+const WHO={dora:"ドラコ学園長",mei:"メイ",me:"相棒",nar:""};
+const KAI={body:"#ff7a45",belly:"#ffd0b0",shape:"r",eyes:"angry",mouth:"grin",head:"spiky",ex:["bandage"],r:1};
+WHO.kai="カイ";
+const SCENES={
+ 5:{
+ intro:{t:"第1章 はじまりの寮",l:[["nar","ここは、ドラゴンの卵を育てる『竜のたまご学園』。"],["dora","ようこそ、タケルくん！ わしは学園長のドラコじゃ。"],["dora","この学園では、英語の言葉で卵をあたためる。言葉は、卵を育てる魔法なのじゃ。"],["mei","わたしはメイ！ 同じクラスだよ。いっしょにがんばろうね！"],["dora","読む・書く・聞く。3つの力をバランスよくきたえれば、相棒はいちばん強い『竜王』タイプに進化するぞ。"]]},
+ a0:{t:"エリア1 はじまりの寮",l:[["dora","まずは『はじまりの寮』じゃ。家族や食べ物など、身近な言葉からはじめよう。"],["mei","1回のステージで、同じ単語が2回出てくるよ。2回目は『書く』か『聞く』問題になるんだって！"]]},
+ a1:{t:"エリア2 学びの塔",l:[["mei","ここは『学びの塔』。数や曜日、月の言葉がたくさん！"],["dora","英検5級では、日付や時刻を聞く問題がよく出る。しっかり覚えるのじゃ。"]]},
+ a2:{t:"エリア3 にぎわいの町",l:[["mei","町に出てきたよ！ 乗り物やスポーツの言葉もあるね。"],["nar","相棒がうれしそうに、ぴょんぴょん跳ねている。"],["dora","町の看板を読むつもりで、どんどん覚えるのじゃ。"]]},
+ a3:{t:"エリア4 動きの森",l:[["dora","『動きの森』では、動作やようすを表す言葉を学ぶ。文を作るための大事な力じゃ。"],["mei","go、come、eat…。動きの言葉は『書く』問題でもよく出るよ！"]]},
+ a4:{t:"エリア5 ことばの洞窟",l:[["mei","なんだか暗い洞窟…。疑問詞や前置詞、熟語がかくれてるみたい。"],["dora","会話表現は、英検の会話問題でそのまま出る。耳でもしっかり覚えるのじゃ。"]]},
+ a5:{t:"エリア6 ひろがる草原",l:[["dora","ここが第1章さいごのエリア『ひろがる草原』じゃ。"],["mei","ここをクリアしたら、いよいよ5級ミニ模試だね！"]]},
+ mock:{t:"英検5級ミニ模試",l:[["dora","よくぞここまで来た！ 第1章の最後は『5級ミニ模試』じゃ。"],["dora","30問のうち24問正解で合格。最後の5問は、試験官ドラゴンとの勝負じゃ！"],["mei","ファイト、タケルくん！"]]},
+ clear:{t:"第1章 クリア！",l:[["dora","合格じゃ！ 見事じゃった、タケル。"],["mei","やったね！ 相棒もすごくうれしそう！"],["dora","次は第2章『炎の谷』、英検4級の修行じゃ。マップの上で第2章を選ぶのじゃぞ。"]]},
+ fail:{t:"ミニ模試の結果",l:[["dora","おしい！ 30問中24問正解で合格じゃ。"],["mei","復習の巣にたまった単語を練習してから、もう一度いこう！"]]}},
+ 4:{
+ intro:{t:"第2章 炎の谷",l:[["nar","竜のたまご学園・第2章。舞台は、炎がうずまく『炎の谷』。"],["dora","ここからは英検4級の修行じゃ。覚える言葉は700語。"],["kai","おまえがタケルか。オレはカイ。どっちの相棒が強いか、勝負だ！"],["mei","もう、カイくんったら…。タケルくん、気にしないでがんばろう！"]]},
+ a0:{t:"エリア1 炎の谷の入口",l:[["kai","4級は時間や回数を表す言葉がカギだ。never、already、yet…わかるか？"],["mei","「まだ〜ない」は yet だよね！"]]},
+ a1:{t:"エリア2 にぎやかな火山町",l:[["mei","火山のふもとの町だよ。買い物や交通の言葉がいっぱい！"],["dora","店員とお客の会話は、英検4級の定番じゃ。"]]},
+ a2:{t:"エリア3 けむりの峠",l:[["kai","けむりで前が見えないぜ…。でも単語ならバッチリ見えてるぞ！"],["nar","旅行や気持ち、方角の言葉が待っている。"]]},
+ a3:{t:"エリア4 マグマの洞くつ",l:[["dora","動詞は文の心臓じゃ。過去形もいっしょに思い出せるとよいぞ。"],["mei","borrow は「借りる」、lend は「貸す」。まぎらわしいね！"]]},
+ a4:{t:"エリア5 灼熱の岩場",l:[["kai","ようすを表す言葉で勝負だ！"],["mei","副詞や前置詞もあるよ。during と while、まちがえないでね。"]]},
+ a5:{t:"エリア6 溶岩の川",l:[["dora","熟語は、まとめて覚えると強い武器になる。"],["mei","会話表現は、聞いてすぐ意味がわかるようにしよう！"]]},
+ a6:{t:"エリア7 炎の神殿",l:[["kai","ここが谷のいちばん奥だ。…おまえ、けっこうやるじゃないか。"],["dora","最後のエリアじゃ。これを越えれば4級ミニ模試が待っておる。"]]},
+ mock:{t:"英検4級ミニ模試",l:[["dora","4級ミニ模試じゃ。30問中24問で合格。試験官は黒竜じゃ！"],["kai","負けるなよ、タケル。…オレのライバルなんだからな。"]]},
+ clear:{t:"第2章 クリア！",l:[["dora","合格じゃ！ 炎の谷を見事に越えたな。"],["kai","ちっ、やるじゃないか。次は空の城で勝負だ！"],["mei","第3章は英検3級だよ。いっしょに行こう！"]]},
+ fail:{t:"ミニ模試の結果",l:[["dora","おしい！ 24問正解で合格じゃ。"],["kai","復習してから、もう一回だ。待ってるぞ。"]]}},
+ 3:{
+ intro:{t:"第3章 空の城",l:[["nar","第3章。雲の上にうかぶ『空の城』。竜王がすむという伝説の城だ。"],["dora","ここでは英検3級、800語の修行じゃ。社会や環境、気持ちを表す言葉も増えるぞ。"],["kai","ここまで来たら、あとは竜王に認めてもらうだけだ！"],["mei","3人でいっしょに、てっぺんを目指そう！"]]},
+ a0:{t:"エリア1 雲の階段",l:[["mei","環境や社会の言葉がたくさん。英検3級の長文によく出るよ。"]]},
+ a1:{t:"エリア2 風の回廊",l:[["kai","宇宙に生き物にメディア…なんでもありだな！"],["dora","動詞が増えてくる。意味を思いうかべながら、声に出してみるのじゃ。"]]},
+ a2:{t:"エリア3 星の図書館",l:[["mei","静かな図書館。形容詞は -ed と -ing の形に注意だね。"],["nar","excited は「わくわくした」、exciting は「わくわくさせる」。"]]},
+ a3:{t:"エリア4 光の庭園",l:[["dora","熟語の庭じゃ。be used to と used to、まちがえるでないぞ。"]]},
+ a4:{t:"エリア5 鏡の間",l:[["kai","鏡にうつった自分に負けるかよ！"],["mei","会話表現は、場面を思いうかべると覚えやすいよ。"]]},
+ a5:{t:"エリア6 時の塔",l:[["dora","時代や人生を表す言葉じゃ。英作文でも使えるぞ。"]]},
+ a6:{t:"エリア7 雷の橋",l:[["kai","雷がこわいなんて言ってられねえ！"],["mei","人のようすや病院、政治の言葉もあるよ。"]]},
+ a7:{t:"エリア8 竜王の玉座",l:[["nar","ついに、玉座の間にたどり着いた。"],["dora","…実はな、わしこそが竜王じゃ。最後の修行、受けてみよ！"],["mei","えええっ、学園長が竜王だったの！？"]]},
+ mock:{t:"英検3級ミニ模試",l:[["dora","3級ミニ模試。試験官は銀河竜じゃ。30問中24問で合格じゃ！"],["kai","タケル、いけーっ！"]]},
+ clear:{t:"全章クリア！",l:[["dora","見事じゃ、タケル！ おぬしと相棒を『竜王の弟子』と認めよう。"],["mei","やったね、タケルくん！ 英検3級レベルまで、ぜんぶ読みきったね！"],["kai","…おめでとう。でも次はオレが勝つからな！"],["nar","これからも復習とフリープレイで、2100語すべてのマスターを目指そう！"]]},
+ fail:{t:"ミニ模試の結果",l:[["dora","おしい！ 24問正解で合格じゃ。"],["mei","苦手な単語を復習してから、もう一度！"]]}}
+};
+function showScene(id,btn,cb,ch){
+  ch=ch||curCh; const sc=SCENES[ch][id]; P.seen[ch+":"+id]=1; saveAll();
+  $("storyBox").innerHTML=`<div class="story-title">${sc.t}</div>`+sc.l.map(([w,t])=>w==="nar"?`<div class="sp"><div class="bub" style="background:#fff8e0">${t}</div></div>`:`<div class="sp"><div class="face">${face(w)}</div><div class="bub"><div class="who">${WHO[w]}</div>${t}</div></div>`).join("")+
+   `<button class="btn" style="width:100%;margin-top:8px" id="sceneOk">${btn||"OK"}</button>`;
+  $("sceneOk").onclick=()=>{se("tap");closeModals();if(cb)cb();};
+  openModal("story");
+}
+const seen=id=>!!P.seen[curCh+":"+id];
+const isClear=i=>{const s=P.st[curCh+"-"+i];return !!(s&&s.clear);};
+const unlocked=i=>i===0||isClear(i-1);
+const allClear=()=>SG().every(s=>isClear(s.no));
+function starsOf(i){ const s=P.st[curCh+"-"+i]; if(!s||!s.clear)return 0; let n=1; if(s.best>=18)n++; if(SG()[i].words.every(mastered))n++; return n; }
+function goStage(i){ const s=SG()[i], sid="a"+s.area;
+  if(s.idx===0&&!seen(sid)) showScene(sid,"はじめる",()=>start({kind:"story",stage:i})); else start({kind:"story",stage:i}); }
+function openMap(ch){
+  if(ch)curCh=ch;
+  renderMap(); show("s-map");
+  if(!seen("intro")) showScene("intro","はじめる",renderMap);
+}
+function renderMap(){
+  const C=CHD[curCh], cur=SG().findIndex(s=>!isClear(s.no));
+  const cleared=SG().filter(s=>isClear(s.no)).length;
+  $("mapTitle").textContent="📜 "+C.short;
+  $("mapSum").textContent=`${cleared}/${C.n}`;
+  let h=`<div class="chtabs">${CH_ORDER.map(l=>`<button class="z-tab ${l===curCh?"on":""}" data-ch="${l}">${CHD[l].short}・${l}級${P.chc[l]?" ✅":""}</button>`).join("")}</div>
+   <div class="chhead"><b>${C.title}</b><span>英検${curCh}級　${C.n*10}語</span></div>`;
+  h+=C.areas.map((a,ai)=>{
+    const st=SG().filter(s=>s.area===ai), open=unlocked(ai*10);
+    const done=st.filter(s=>isClear(s.no)).length;
+    return `<div class="area ${open?"":"lock"}"><h3><span>エリア${ai+1} ${a.name}</span><small>${done}/10</small></h3><p>${a.sub}</p><div class="sgrid">${st.map(s=>{
+      const u=unlocked(s.no), n=starsOf(s.no);
+      return `<button class="st ${u?"":"lock"} ${s.no===cur?"now":""} ${s.idx===9?"boss":""}" data-st="${s.no}">${u?(s.idx===9?"⚔️":ai+1+"-"+(s.idx+1)):"🔒"}<small>${"★".repeat(n)}</small></button>`;}).join("")}</div></div>`;
+  }).join("");
+  const mk=allClear();
+  h+=`<div class="area ${mk?"":"lock"}"><h3><span>🎓 英検${curCh}級ミニ模試</span><small>${P.chc[curCh]?"合格":"30問・24問で合格"}</small></h3><p>${mk?`${C.n*10}語からランダムに30問。読む・書く・聞くが10問ずつ。`:`${C.n}ステージをすべてクリアすると挑戦できます。`}</p><button class="btn mock" id="mockBtn" ${mk?"":"disabled"}>${P.chc[curCh]?"もう一度受ける":"ミニ模試に挑戦"}</button></div>`;
+  $("map").innerHTML=h;
+  $("map").querySelectorAll(".chtabs .z-tab").forEach(b=>b.onclick=()=>{se("tap");curCh=+b.dataset.ch;renderMap();$("map").scrollTop=0;if(!seen("intro"))showScene("intro","はじめる",renderMap);});
+  $("map").querySelectorAll(".st").forEach(b=>b.onclick=()=>{const i=+b.dataset.st;se("tap");if(!unlocked(i)){toast("前のステージをクリアすると開くよ");return;}stageModal(i);});
+  const mb=$("mockBtn"); if(mb) mb.onclick=()=>{ if(!allClear())return; se("tap"); showScene("mock","挑戦する",()=>start({kind:"mock"})); };
+  const nowEl=$("map").querySelector(".st.now"); if(nowEl) setTimeout(()=>nowEl.scrollIntoView({block:"center"}),60);
+}
+function stampHTML(w){const f=stamps(w);return `<span class="stp"><span class="${f.e?"":"off"}">📖</span><span class="${f.j?"":"off"}">✍️</span><span class="${f.l?"":"off"}">🎧</span></span>`;}
+function stageModal(i){
+  const s=SG()[i], a=AR()[s.area], n=starsOf(i);
+  $("stageBox").innerHTML=`<h3>${s.idx===9?"⚔️ ":""}${CHD[curCh].short} ${s.area+1}-${s.idx+1}「${s.theme}」</h3>
+   <div style="font-size:13px;color:var(--sub)">${a.name}　${"★".repeat(n)}${"☆".repeat(3-n)}　${s.idx===9?"エリアボス："+CBY(a.boss).name:""}</div>
+   <ul class="wl">${s.words.map(w=>`<li><span><b>${w.en}</b>　${w.ja}</span>${stampHTML(w)}</li>`).join("")}</ul>
+   <div style="font-size:12px;color:var(--sub);margin-bottom:8px">★1 クリア（14問以上）　★2 18問以上　★3 10語すべてスタンプ3つ</div>
+   <div class="btns"><button class="btn ghost" data-close>もどる</button><button class="btn" id="stGo">はじめる</button></div>`;
+  $("stGo").onclick=()=>{ se("tap"); closeModals(); goStage(i); };
+  openModal("stage");
+}
+
+/* ================= 共通 ================= */
 const $=id=>document.getElementById(id);
-let lv=5,qs=[],qi=0,score=0,combo=0,maxCombo=0,missed=[],locked=false,curScreen="s-title";
+let G=null, curScreen="s-title";
 function show(id){curScreen=id;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
-  if(id==="s-title"||id==="s-zukan")bgm("honobono"); else if(id==="s-quiz")bgm(S.song); else if(id==="s-result")bgm("mattari"); else bgm(null);}
+  if(["s-title","s-zukan","s-stats","s-gacha","s-map","s-free"].includes(id))bgm("honobono"); else if(id==="s-quiz")bgm(S.song); else if(id==="s-result")bgm("mattari"); else bgm(null);}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function buildSet(level){
-  const pool=level===0?[...WORDS[5],...WORDS[4],...WORDS[3]]:WORDS[level];
-  let picks;
-  if(level===0){picks=[...shuffle(WORDS[5]).slice(0,6),...shuffle(WORDS[4]).slice(0,7),...shuffle(WORDS[3]).slice(0,7)];picks=shuffle(picks);}
-  else picks=shuffle(pool).slice(0,20);
-  return picks.map(w=>{
-    const used=new Set([w.ja]),d=[];
-    for(const x of shuffle(pool.filter(x=>x.pos===w.pos))){ if(!used.has(x.ja)){used.add(x.ja);d.push(x.ja);} if(d.length===3)break; }
-    return {...w,choices:shuffle([w.ja,...d])};
+let toastT; function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2400);}
+function cheer(t){const c=$("cheer");c.textContent=t;c.classList.remove("show");void c.offsetWidth;c.classList.add("show");}
+function banner(t){const c=$("banner");c.textContent=t;c.classList.remove("show");void c.offsetWidth;c.classList.add("show");}
+function anim(el,cls,all){ if(!el)return; (all||[]).forEach(c=>el.classList.remove(c)); el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* ================= 出題 ================= */
+function okForm(f){ return f==="listen"&&!canListen?"je":f; }
+function acc(f){ const a=P.fa[f]; const n=a.c+a.w; return n<10?.7:a.c/n; }
+function stepForm(w){ const f=stamps(w); if(!f.e)return "ej"; if(!f.j)return "je"; if(!f.l)return okForm("listen");
+  const ws=FORMS.map(x=>(1.2-acc(x))); let r=Math.random()*ws.reduce((a,b)=>a+b,0); for(let i=0;i<3;i++){if((r-=ws[i])<0)return okForm(FORMS[i]);} return "ej"; }
+function makeQ(w,form){
+  form=okForm(form);
+  const pool=WORDS[w.lv], fld=form==="je"?"en":"ja", used=new Set([w[fld]]), d=[];
+  const mates=CHD[w.lv]?shuffle(CHD[w.lv].stages[w.stage].words.filter(x=>x.pos===w.pos&&x.key!==w.key)).slice(0,2):[];
+  for(const x of [...mates,...shuffle(pool.filter(x=>x.pos===w.pos))]){ if(!used.has(x[fld])){used.add(x[fld]);d.push(x[fld]);} if(d.length===3)break; }
+  for(const x of shuffle(pool)){ if(d.length>=3)break; if(!used.has(x[fld])){used.add(x[fld]);d.push(x[fld]);} }
+  return {...w,form,ans:w[fld],choices:shuffle([w[fld],...d]),nest:!!NEST[w.key]};
+}
+function storySet(i){
+  const ws=SG()[i].words, A=ws.map(w=>({w,f:stepForm(w)})), cnt={ej:0,je:0,listen:0};
+  const B=shuffle(ws.map((w,k)=>({w,a:A[k].f}))).map(({w,a})=>{
+    const st=stamps(w); let opts=FORMS.filter(x=>x!==a&&(x!=="listen"||canListen));
+    const miss=opts.filter(x=>!st[FM[x].k]); const pool=miss.length?miss:opts;
+    pool.sort((x,y)=>cnt[x]-cnt[y]||Math.random()-.5); const f=pool[0]; cnt[f]++; return {w,f};
   });
+  return [...shuffle(A),...B].map(x=>makeQ(x.w,x.f));
 }
-function predict(){ if(qi===0)return null; const r=score/qi;
+function freeSet(level,mode){
+  const pool=level===0?null:WORDS[level];
+  const nestW=shuffle(Object.keys(NEST).map(k=>WMAP[k]).filter(w=>w&&(level===0||w.lv===level))).slice(0,5);
+  const picks=nestW.slice(), keys=new Set(picks.map(w=>w.key));
+  const rest=level===0?shuffle([...shuffle(WORDS[5]).slice(0,8),...shuffle(WORDS[4]).slice(0,8),...shuffle(WORDS[3]).slice(0,8)]):shuffle(pool);
+  for(const w of rest){ if(picks.length>=20)break; if(!keys.has(w.key)){keys.add(w.key);picks.push(w);} }
+  if(mode!=="auto") return shuffle(picks).map(w=>makeQ(w,mode));
+  const tg={ej:8,je:6,listen:canListen?6:0}; if(!canListen){tg.ej=10;tg.je=10;}
+  const order=FORMS.filter(f=>tg[f]>0).sort((a,b)=>acc(a)-acc(b));
+  if(order.length===3&&acc(order[2])-acc(order[0])>=.1){tg[order[0]]+=2;tg[order[2]]-=2;}
+  const cnt={ej:0,je:0,listen:0};
+  return shuffle(picks).map(w=>{ let f=stepForm(w);
+    if(cnt[f]>=tg[f]){ const st=stamps(w); const c=FORMS.filter(x=>cnt[x]<tg[x]); c.sort((x,y)=>(!!st[FM[x].k])-(!!st[FM[y].k])||(cnt[x]-tg[x])-(cnt[y]-tg[y])); f=c[0]||f; }
+    cnt[f]++; return makeQ(w,f); });
+}
+function reviewSet(){ return shuffle(Object.keys(NEST).filter(k=>WMAP[k]).sort((a,b)=>NEST[a].s-NEST[b].s).slice(0,20).map(k=>makeQ(WMAP[k],NEST[k].f||"ej"))); }
+function mockSet(){ const ws=shuffle(WORDS[curCh]).slice(0,30); return shuffle(ws.map((w,i)=>makeQ(w,FORMS[i%3]))); }
+const BOSSES=["氷竜","雷竜","黒竜","竜王","虹竜","銀河竜","まおう","キメラ","ふしちょう"];
+const MIDBOSS=CHARS.filter(c=>c.r>=2&&c.r<=3);
+
+function start(opt){
+  audioInit();
+  let qs=[];
+  if(opt.kind==="story")qs=storySet(opt.stage);
+  else if(opt.kind==="free")qs=freeSet(opt.lv,S.fmode);
+  else if(opt.kind==="review")qs=reviewSet();
+  else if(opt.kind==="mock")qs=mockSet();
+  if(!qs.length){ toast("復習の巣はからっぽ！ 間違えた単語がここにたまるよ"); return; }
+  se("start");
+  const n=qs.length;
+  G={...opt,ch:curCh,lv:opt.kind==="free"?opt.lv:opt.kind==="review"?0:curCh,fmode:S.fmode,qs,qi:0,n,score:0,combo:0,maxCombo:0,missed:[],grad:0,coins:0,
+     daily:P.daily!==today(),bossWin:false,locked:false,nextT:null,timerT:null,fc:{ej:{c:0,n:0},je:{c:0,n:0},listen:{c:0,n:0}}};
+  G.bossStart=n>=10?n-5:n; G.bossMax=n-G.bossStart; G.bossHP=G.bossMax;
+  if(opt.kind==="story"){ const s=SG()[opt.stage]; G.boss=s.idx===9?CBY(AR()[s.area].boss):MIDBOSS[Math.floor(Math.random()*MIDBOSS.length)]; }
+  else if(opt.kind==="mock") G.boss=CBY(CHD[curCh].mockBoss);
+  else G.boss=CBY(BOSSES[Math.floor(Math.random()*BOSSES.length)]);
+  $("bossArea").classList.remove("on"); $("qEgg").style.display="";
+  show("s-quiz"); render();
+}
+function label(){ if(!G)return""; if(G.kind==="story"){const s=CHD[G.ch].stages[G.stage];return `${CHD[G.ch].short} ${s.area+1}-${s.idx+1}「${s.theme}」`;}
+  if(G.kind==="mock")return `英検${G.ch}級ミニ模試`; if(G.kind==="review")return "復習の巣";
+  return (G.lv===0?"ミックス":`英検${G.lv}級`)+"・"+({auto:"おまかせ",ej:"英→日",je:"日→英",listen:"リスニング"}[G.fmode]); }
+function predict(){ if(G.qi===0)return G.daily?"#ffd43b":null; const r=G.score/G.qi;
   return r===1?"#ffd43b":r>=.85?"#ffe066":r>=.7?"#a8d4ff":r>=.5?"#b8f5c8":"#eeeeee"; }
-function start(l){ audioInit(); se("start"); lv=l;qs=buildSet(l);qi=0;score=0;combo=0;maxCombo=0;missed=[]; show("s-quiz"); render(); }
-function render(){
-  const q=qs[qi];
-  $("count").textContent=`${qi+1}/20`; $("bar").style.width=`${qi/20*100}%`;
-  $("qword").textContent=q.en; $("qlabel").textContent=lv===0?`英検${q.lv}級　この単語の意味は？`:"この単語の意味は？";
-  $("qEgg").innerHTML=eggSVG(score,predict(),score>=15);
-  const box=$("choices");box.innerHTML="";
-  q.choices.forEach(c=>{const b=document.createElement("button");b.className="ch";b.textContent=c;b.onclick=()=>answer(b,c);box.appendChild(b);});
-  locked=false; if(S.voice)speak(q.en);
+function renderPartnerMini(){ const pi=partnerInfo(); $("pMini").innerHTML=pi?partnerSVG(pi.m,pi.st,pi.type):""; }
+function renderBoss(){
+  $("bossArea").innerHTML=`<div class="boss-hp">${"❤️".repeat(Math.max(0,G.bossHP))}${"🖤".repeat(G.bossMax-Math.max(0,G.bossHP))}</div><div class="boss-svg" id="bossSvg">${meiSVG(G.boss)}</div><div class="boss-name">ボス：${G.boss.name}</div>`;
 }
-const ACTS=["a-hop","a-spin","a-squash","a-flip","a-dance"];
+function startTimer(){
+  const tm=$("timer"),ti=$("timerI");
+  if(G.qi>=G.bossStart&&!G.locked){ tm.classList.add("on"); ti.style.transition="none"; ti.style.width="100%"; void ti.offsetWidth; ti.style.transition="width 8s linear"; ti.style.width="0%"; clearTimeout(G.timerT); G.timerT=setTimeout(()=>answer(null,null),8000); }
+  else tm.classList.remove("on");
+}
+function pauseTimer(){ if(G&&G.timerT&&!G.locked&&curScreen==="s-quiz"){ clearTimeout(G.timerT); G.timerT=null; G.paused=true; const ti=$("timerI"); ti.style.transition="none"; ti.style.width="100%"; } }
+function resumeTimer(){ if(G&&G.paused&&!G.locked&&curScreen==="s-quiz"){ G.paused=false; startTimer(); } }
+function render(){
+  const q=G.qs[G.qi], inBoss=G.qi>=G.bossStart, fm=FM[q.form];
+  $("count").textContent=`${G.qi+1}/${G.n}`; $("bar").style.width=`${G.qi/G.n*100}%`;
+  const tag=[(G.kind==="free"&&G.lv===0)||G.kind==="review"?`英検${q.lv}級`:"", q.nest?"🪺復習":""].filter(Boolean).join("・");
+  $("qlabel").textContent=(tag?tag+"　":"")+fm.ask;
+  const ft=$("ftag"); ft.textContent=fm.t; ft.style.background=fm.c;
+  const qw=$("qword"); qw.classList.toggle("small",q.form==="je"||q.en.length>12);
+  qw.textContent=q.form==="je"?q.ja:q.form==="listen"?"🎧 ？？？":q.en;
+  $("memo").textContent=q.form==="listen"?"🔊を押すと何度でも聞けるよ":"";
+  if(inBoss){
+    if(G.qi===G.bossStart){ $("qEgg").style.display="none"; renderBoss(); $("bossArea").classList.add("on"); banner(G.kind==="mock"?"試験官ドラゴン登場！":"ボス出現！"); se("boss"); AU.track=null; bgm("boss"); }
+  } else $("qEgg").innerHTML=eggSVG(Math.round(G.score*20/G.n),predict(),G.score/G.n>=.75&&G.qi>=G.n*.6);
+  renderPartnerMini();
+  const box=$("choices"); box.innerHTML="";
+  q.choices.forEach(c=>{const b=document.createElement("button");b.className="ch";b.textContent=c;b.onclick=e=>{e.stopPropagation();answer(b,c);};box.appendChild(b);});
+  G.locked=false; G.paused=false;
+  if(q.form==="listen"||(S.voice&&q.form==="ej")) speak(q.en);
+  startTimer();
+}
+const ACTS=["a-hop","a-spin","a-squash","a-flip","a-dance"], ALLA=[...ACTS,"a-big","a-ng"];
 const CHEERS=["いいね！","ナイス！","その調子！","すごい！","やったね！","グッド！","パーフェクト！","ピキッ！"];
-const PARTS=["✨","⭐","💖","🎵","🌟","💫"];
-function act(cls){const e=$("qEgg");ACTS.concat(["a-big","a-ng"]).forEach(c=>e.classList.remove(c));void e.offsetWidth;e.classList.add(cls);}
+const PARTS=["✨","⭐","💙","🎵","🌟","💫"];
 function burst(n,set){const a=$("eggArea");for(let i=0;i<n;i++){const s=document.createElement("span");s.className="pt";s.textContent=set[Math.floor(Math.random()*set.length)];
   const ang=Math.random()*Math.PI*2,d=70+Math.random()*70;s.style.setProperty("--dx",Math.cos(ang)*d+"px");s.style.setProperty("--dy",Math.sin(ang)*d+"px");s.style.setProperty("--r",(Math.random()*360-180)+"deg");
   a.appendChild(s);setTimeout(()=>s.remove(),950);}}
-function cheer(t){const c=$("cheer");c.textContent=t;c.classList.remove("show");void c.offsetWidth;c.classList.add("show");}
 function answer(btn,c){
-  if(locked)return;locked=true; const q=qs[qi],ok=c===q.ja;
-  document.querySelectorAll(".ch").forEach(b=>{b.disabled=true;if(b.textContent===q.ja)b.classList.add("ok");});
+  if(!G||G.locked)return; G.locked=true; clearTimeout(G.timerT); G.timerT=null; $("timerI").style.transition="none";
+  const q=G.qs[G.qi], ok=c===q.ans, inBoss=G.qi>=G.bossStart, timeout=c===null, k=FM[q.form].k;
+  document.querySelectorAll(".ch").forEach(b=>{b.disabled=true;if(b.textContent===q.ans)b.classList.add("ok");});
+  const st=stOf(q); if(!st.f)st.f={};
+  G.fc[q.form].n++; P.fa[q.form][ok?"c":"w"]++;
+  const wasNest=!!NEST[q.key];
   if(ok){
-    score++;combo++;maxCombo=Math.max(maxCombo,combo);
-    $("qEgg").innerHTML=eggSVG(score,predict(),score>=15);
-    if(combo>0&&combo%5===0){act("a-big");burst(16,PARTS);cheer(`${combo}コンボ！すごすぎ！`);se("combo");}
-    else{act(ACTS[Math.floor(Math.random()*ACTS.length)]);burst(7,PARTS);cheer(CHEERS[Math.floor(Math.random()*CHEERS.length)]);se("ok");}
-    setTimeout(()=>se("crack"),150);
-  }else{
-    combo=0;btn.classList.add("ng");missed.push(q);act("a-ng");burst(4,["💦","💧"]);cheer("おしい…");se("ng");
+    st.c++; st.f[k]=1; G.fc[q.form].c++; G.score++; G.combo++; G.maxCombo=Math.max(G.maxCombo,G.combo);
+    if(wasNest){ G.coins+=1; NEST[q.key].s++; if(NEST[q.key].s>=3){ delete NEST[q.key]; G.grad++; G.coins+=5; toast("🪺 巣立った！ 復習コイン+6"); } }
+    anim($("pMini"),ACTS[Math.floor(Math.random()*ACTS.length)],ALLA);
+    if(inBoss){
+      G.bossHP--; renderBoss(); anim($("bossSvg"),"boss-hit"); burst(8,["💥","🔥","⚡"]);
+      if(G.bossHP<=0){ G.bossWin=true; setTimeout(()=>anim($("bossSvg"),"boss-down"),300); cheer("ボス撃破！"); se("combo"); }
+      else { cheer(["ヒット！","こうかばつぐん！","ナイス攻撃！"][Math.floor(Math.random()*3)]); se("ok"); }
+    } else {
+      $("qEgg").innerHTML=eggSVG(Math.round(G.score*20/G.n),predict(),false);
+      if(G.combo%5===0){anim($("qEgg"),"a-big",ALLA);burst(16,PARTS);cheer(`${G.combo}コンボ！すごすぎ！`);se("combo");}
+      else{anim($("qEgg"),ACTS[Math.floor(Math.random()*ACTS.length)],ALLA);burst(7,PARTS);cheer(CHEERS[Math.floor(Math.random()*CHEERS.length)]);se("ok");}
+      setTimeout(()=>se("crack"),150);
+    }
+  } else {
+    st.w++; st.f[k]=0; G.combo=0; if(btn)btn.classList.add("ng"); G.missed.push(q);
+    NEST[q.key]={s:0,f:q.form};
+    if(inBoss){ anim($("app"),"shakeall"); cheer(timeout?"時間切れ！ボスの攻撃！":"ボスの攻撃！"); burst(5,["💢","💦"]); }
+    else { anim($("qEgg"),"a-ng",ALLA); cheer("おしい…"); burst(4,["💦","💧"]); }
+    se("ng");
   }
-  const cb=$("combo");cb.textContent=`${combo}コンボ`;cb.classList.toggle("on",combo>=2);
-  setTimeout(()=>{qi++;if(qi<20)render();else hatch();},ok?750:1400);
+  if(q.form!=="ej"){ $("qword").textContent=q.en; $("qword").classList.toggle("small",q.en.length>12); }
+  $("memo").textContent=`${POSN[q.pos]}｜${q.en} = ${q.ja}${EX[q.en]&&q.lv===5?"　例："+EX[q.en]:EX[q.en]&&q.lv!==5?"　例："+EX[q.en]:""}`;
+  if(q.form!=="listen"&&!ok) speak(q.en);
+  const cb=$("combo");cb.textContent=`${G.combo}コンボ`;cb.classList.toggle("on",G.combo>=2);
+  G.nextT=setTimeout(next, ok?1300:2200);
 }
+function next(){ if(!G||G.locked!==true||curScreen!=="s-quiz")return; clearTimeout(G.nextT); G.locked="done"; G.qi++; if(G.qi<G.n)render(); else hatch(); }
+$("choices").addEventListener("click",()=>{ if(G&&G.locked===true) next(); });
+$("qcard").addEventListener("click",e=>{ if(e.target.id==="speak")return; if(G&&G.locked===true) next(); });
+
+/* ================= 孵化 ================= */
+function balanceOK(){ return FORMS.every(f=>G.fc[f].c>=3); }
 function rollRarity(){
-  const p=score+(lv===5?0:lv===4?1:2);
+  let p=Math.round(G.score*20/G.n); if(G.n<10)p=Math.min(p,13);
+  p+=G.kind==="review"?1:G.kind==="mock"?2:G.kind==="story"?CHD[G.ch].bonus:(G.lv===5?0:G.lv===4?1:2);
+  if(G.bossWin)p+=1; if(G.daily)p+=2; if(G.balance)p+=1;
   let w;
-  if(p<=5)w=[80,18,2,0,0,0];
-  else if(p<=9)w=[60,32,7,1,0,0];
-  else if(p<=13)w=[40,40,16,4,0,0];
-  else if(p<=16)w=[20,40,28,10,2,0];
-  else if(p<=19)w=[8,30,37,19,5,1];
-  else if(p<=21)w=[0,15,35,32,13,5];
-  else w=[0,5,25,35,25,10];
-  let r=Math.random()*100;for(let i=0;i<6;i++){if((r-=w[i])<0)return i+1;}return 1;
+  if(p<=5)w=[80,18,2,0,0,0]; else if(p<=9)w=[60,32,7,1,0,0]; else if(p<=13)w=[40,40,16,4,0,0];
+  else if(p<=16)w=[20,40,28,10,2,0]; else if(p<=19)w=[8,30,37,19,5,1]; else if(p<=21)w=[0,15,35,32,13,5]; else w=[0,5,25,35,25,10];
+  let r=Math.random()*100,rar=1;for(let i=0;i<6;i++){if((r-=w[i])<0){rar=i+1;break;}}
+  G.pityHit=false; if(P.pity>=9&&rar<4){rar=4;G.pityHit=true;}
+  if(rar>=4)P.pity=0; else P.pity++;
+  return rar;
 }
 function hatch(){
-  $("bar").style.width="100%"; show("s-hatch");
+  clearTimeout(G.timerT); $("timer").classList.remove("on"); $("bar").style.width="100%"; show("s-hatch");
+  G.balance=balanceOK(); if(G.balance)P.bal++;
+  if(G.daily)P.daily=today();
+  const t0=today(); if(P.last!==t0){ P.streak=(P.last===yesterday())?P.streak+1:1; P.last=t0; }
+  P.plays++;
   const rar=rollRarity(), list=CHARS.filter(c=>c.r===rar), m=list[Math.floor(Math.random()*list.length)];
   const e=$("hEgg"), msg=$("hMsg");
-  e.innerHTML=eggSVG(Math.max(score,6)+4,null,false); msg.textContent="あれ…？ 卵がうごいている！";
-  const sh=(cls)=>{e.classList.remove("shake","shake2");void e.offsetWidth;e.classList.add(cls);};
+  e.innerHTML=eggSVG(12,null,false); msg.textContent=G.pityHit?"天井発動！ 卵が金色に…！":"あれ…？ 卵がうごいている！";
+  const sh=cls=>{e.classList.remove("shake","shake2");void e.offsetWidth;e.classList.add(cls);};
   sh("shake"); [0,320,640,960].forEach(d=>setTimeout(()=>se("shake"),d));
   setTimeout(()=>{ e.innerHTML=eggSVG(20,RARE[rar].g,false); msg.textContent=rar>=4?"な、なにかすごい光が…！？":rar>=3?"キラッと光った…！":"パリッ……！"; sh(rar>=4?"shake2":"shake"); [0,250,500,750,1000,1250].slice(0,rar>=4?6:4).forEach(d=>setTimeout(()=>se("shake"),d)); },1500);
   const t=rar>=4?3400:2900;
@@ -729,78 +1481,230 @@ function hatch(){
   setTimeout(()=>result(m),t+400);
 }
 function result(m){
-  const isNew=!Z[m.id]; Z[m.id]=(Z[m.id]||0)+1; saveZ(Z);
-  const R=RARE[m.r], lvName=lv===0?"ミックス":`英検${lv}級`;
-  const rev=missed.length?`<h3>📝 まちがえた単語（${missed.length}個）</h3><ul>${missed.map(q=>`<li><b>${q.en}</b><span>${q.ja}</span></li>`).join("")}</ul>`
+  const isNew=!Z[m.id]; Z[m.id]=(Z[m.id]||0)+1;
+  if(!P.partner)P.partner=m.id;
+  const pi=partnerInfo(), perfect=G.score===G.n&&G.n>=20, rate=G.score/G.n;
+  const gain=G.score*10+(G.bossWin?50:0)+(perfect?30:0);
+  const pw=pwOf(pi.m.id), sg={};
+  FORMS.forEach(f=>{ sg[f]=Math.round(10*G.fc[f].c/Math.max(G.fc[f].n,5)); pw[FM[f].stat]+=sg[f]; });
+  const xr=addXP(pi.m.id,gain);
+  P.maxCombo=Math.max(P.maxCombo,G.maxCombo); if(G.bossWin)P.boss++; P.grad+=G.grad; P.coins+=G.coins;
+  let stageMsg="", firstClear=false, mockPass=false;
+  curCh=G.ch; const sk=G.ch+"-"+G.stage;
+  if(G.kind==="story"){ const s=P.st[sk]||(P.st[sk]={best:0,clear:false}); const was=s.clear;
+    s.best=Math.max(s.best,G.score); if(rate>=.7)s.clear=true; firstClear=s.clear&&!was;
+    stageMsg=s.clear?(firstClear?"🎉 ステージクリア！ 次のステージが開いた！":"✅ ステージクリア"):"もう少し！ 14問以上でクリア"; }
+  if(G.kind==="mock"){ mockPass=G.score>=24; if(mockPass&&!P.chc[G.ch]){P.chc[G.ch]=true;} stageMsg=mockPass?"🎓 ミニ模試 合格！":"ミニ模試 不合格（24問で合格）"; }
+  const newB=checkBadges({kind:G.kind,lv:G.lv,fmode:G.fmode,perfect,score:G.score,n:G.n});
+  saveAll();
+  G.result={m,newB,xr,gain,stageMsg};
+  const R=RARE[m.r];
+  const fb=FORMS.filter(f=>G.fc[f].n).map(f=>`<span style="color:${FM[f].c}">${FM[f].t} ${G.fc[f].c}/${G.fc[f].n}</span>`).join("　");
+  const info=[];
+  if(stageMsg) info.push(`<b>${stageMsg}</b>`);
+  info.push(fb);
+  info.push(`🧡 ${pName(pi.m,stageOf(xr.a))} +${gain}XP（Lv.${xr.b}→${xr.a}）${xr.evoT?` 🎉${TYPES[xr.evoT].n}タイプに進化！`:xr.evo?" 🎉進化した！":""}`);
+  info.push(`💪 読む+${sg.ej}　書く+${sg.je}　聞く+${sg.listen}`);
+  if(G.balance) info.push("⚖️ バランスボーナス！（3つの形式で3問以上正解）");
+  if(G.bossMax>0) info.push(G.bossWin?`⚔️ ${G.boss.name} を倒した！`:`⚔️ ボスに負けた…（のこり${G.bossHP}）`);
+  if(G.coins) info.push(`🪙 復習コイン +${G.coins}（合計 ${P.coins}）`);
+  if(G.daily) info.push("🌟 今日の卵ボーナス！");
+  if(G.pityHit) info.push("🎁 天井発動でSSR以上！");
+  if(newB.length) info.push("🏅 "+newB.join("、"));
+  const rev=G.missed.length?`<h3>📝 まちがえた単語（${G.missed.length}）→ 復習の巣へ</h3><ul>${G.missed.map(q=>`<li><b>${q.en}</b><span>${q.ja}　<small style="color:${FM[q.form].c}">${FM[q.form].s}</small></span></li>`).join("")}</ul>`
     :`<div class="perfect">🎉 全問正解！ パーフェクト！</div>`;
+  const nextOk=G.kind==="story"&&isClear(G.stage)&&G.stage<CHD[G.ch].n-1;
   $("res").innerHTML=`
-   <div class="born">${lvName}の卵から生まれたのは…</div>
+   <div class="born">${label()}の卵から生まれたのは…</div>
    <div class="mei-card" style="background:linear-gradient(180deg,${m.belly===m.body?R.g:m.belly},#fff);border-color:${R.c}">
      ${isNew?'<span class="new-badge">NEW!</span>':''}
      <div class="art">${meiSVG(m)}</div>
-     <span class="rare-tag" style="background:${R.c}">${R.l}</span>
+     <span class="rare-tag" style="background:${R.c}">${R.l}</span> <span class="stars">${"★".repeat(m.r)}</span>
      <div class="mei-name">${m.name}</div>
-     <div class="stars">${"★".repeat(m.r)}</div>
-     <div class="score">正解 <b>${score}</b> / 20　最大 ${maxCombo} コンボ</div>
-     <div class="mei-desc">${m.desc}</div>
+     <div class="score">正解 <b>${G.score}</b> / ${G.n}　最大 ${G.maxCombo} コンボ</div>
+     <div class="res-info">${info.map(s=>`<span>${s}</span>`).join("")}</div>
    </div>
    <div class="review">${rev}</div>
-   <div class="btns"><button class="btn" id="again">もう一度</button><button class="btn ghost" id="toZ2">図鑑</button><button class="btn ghost" id="toTop">タイトル</button></div>`;
-  $("again").onclick=()=>start(lv); $("toTop").onclick=()=>{se("tap");goTitle();}; $("toZ2").onclick=()=>{se("tap");openZukan();};
+   <div class="btns"><button class="btn" id="again">${nextOk?"次のステージ":"もう一度"}</button><button class="btn ghost" id="copyBtn">📋 コピー</button><button class="btn ghost" id="toTop">${G.kind==="story"||G.kind==="mock"?"マップ":"タイトル"}</button></div>`;
+  $("again").onclick=()=>{ if(nextOk) goStage(G.stage+1); else start({kind:G.kind,stage:G.stage,lv:G.lv}); };
+  $("toTop").onclick=()=>{se("tap"); if(G.kind==="story"||G.kind==="mock")openMap(); else goTitle();};
+  $("copyBtn").onclick=copyResult;
   show("s-result");
+  if(G.kind==="mock") setTimeout(()=>showScene(mockPass?"clear":"fail","OK"),1200);
+  else if(G.kind==="story"&&firstClear&&allClear()) setTimeout(()=>toast(`🎓 英検${G.ch}級ミニ模試に挑戦できるようになった！`),1000);
+  else if(newB.length) setTimeout(()=>toast("🏅 称号ゲット！ "+newB[0]),900);
 }
-function goTitle(){ $("tCollect").textContent=`図鑑 ${Object.keys(Z).length} / ${CHARS.length}`; show("s-title"); }
+function copyResult(){
+  se("tap");
+  const r=G.result, m=r.m, d=new Date();
+  const fb=FORMS.filter(f=>G.fc[f].n).map(f=>`${FM[f].s}${G.fc[f].c}/${G.fc[f].n}`).join("・");
+  const t=`【タケルくんの卵】${S.name?S.name+"　":""}${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}
+${label()}
+正解 ${G.score}/${G.n}（${fb}／最大${G.maxCombo}コンボ）
+${r.stageMsg?r.stageMsg.replace(/^[^\s]+\s/,"")+"\n":""}${G.bossMax>0?(G.bossWin?"ボス撃破！":"ボスに負けた")+"\n":""}生まれた：${m.name}（${RARE[m.r].l}）
+マスター：5級${masteredCount(5)}/600・4級${masteredCount(4)}/700・3級${masteredCount(3)}/800
+${G.missed.length?"まちがえた単語："+G.missed.map(q=>`${q.en}（${q.ja}）`).join("、"):"全問正解！"}`;
+  const fb2=()=>{$("copyTxt").value=t;openModal("copy");};
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(()=>toast("📋 コピーしました！ LINEなどに貼れます")).catch(fb2); else fb2(); }catch(e){fb2();}
+}
 
-/* 図鑑 */
+/* ================= タイトル ================= */
+function goTitle(){
+  const pi=partnerInfo();
+  if(pi){
+    const t=pi.type, hint=pi.st===3?`${TYPES[t].n}タイプ（${TYPES[t].d}）`:t?`このままだと「${TYPES[t].n}」タイプに進化しそう`:"3つの力をきたえよう";
+    $("tPartner").innerHTML=`<div class="pa">${partnerSVG(pi.m,pi.st,pi.type)}</div><div class="pi"><div class="ps">🧡 相棒・${STAGE[pi.st]}・Lv.${pi.lv}</div><div class="pn">${pName(pi.m,pi.st)}</div><div class="xpbar"><i style="width:${pi.xp%XPL}%"></i></div>${statBars(pi.m.id)}<div class="ptype">${hint}</div></div>`;
+  } else $("tPartner").innerHTML=`<div class="pa">${eggSVG(0,"#bfe0ff",false)}</div><div class="pi"><div class="pn">相棒はまだいないよ</div><div class="ps">ストーリーで卵をかえすと、最初に生まれた子が相棒になるよ。</div></div>`;
+  const ch=[`⭐ ${masteredCount(5)+masteredCount(4)+masteredCount(3)}/2100語`,`🔥 ${P.streak}日連続`,`🎁 SSR確定まで${10-P.pity}回`,`🪙 ${P.coins}枚`];
+  $("tChips").innerHTML=(P.daily!==today()?`<span class="chip hot">🌟 今日の卵あり</span>`:"")+ch.map(c=>`<span class="chip">${c}</span>`).join("");
+  $("nestN").textContent=Object.keys(NEST).length;
+  const nc=CH_ORDER.find(l=>!P.chc[l]);
+  if(!nc) $("storySub").textContent="全章クリア！ 竜王の弟子";
+  else { const C=CHD[nc], cur=C.stages.findIndex(s=>!(P.st[nc+"-"+s.no]&&P.st[nc+"-"+s.no].clear));
+    $("storySub").textContent=cur<0?`${C.short} 英検${nc}級ミニ模試に挑戦しよう！`:`${C.short}（英検${nc}級）つぎは ${C.stages[cur].area+1}-${C.stages[cur].idx+1}「${C.stages[cur].theme}」`; }
+  show("s-title");
+}
+function openFree(){
+  document.querySelectorAll("#modes button").forEach(b=>b.classList.toggle("on",b.dataset.mode===S.fmode));
+  $("modeHint").textContent={auto:"おすすめ。単語ごとにスタンプがない形式から出し、苦手な形式を多めにして、読む・書く・聞くをバランスよく出します（目安 8・6・6問）。",
+    ej:"英語を見て、日本語の意味を選びます。",je:"日本語を見て、英語を選びます。英作文やつづりの基礎になります。",
+    listen:canListen?"英語の音声だけを聞いて、意味を選びます。🔊で何度でも聞けます。":"この端末では音声が使えないため、日→英で出題します。"}[S.fmode];
+  show("s-free");
+}
+
+/* ================= 図鑑 ================= */
 let zFilter=0;
 function openZukan(){ renderTabs(); renderGrid(); show("s-zukan"); }
 function renderTabs(){
   const tabs=[[0,"すべて"],[1,"N"],[2,"R"],[3,"SR"],[4,"SSR"],[5,"UR"],[6,"LR"]];
-  $("zTabs").innerHTML=tabs.map(([r,l])=>{const tot=r?CHARS.filter(c=>c.r===r).length:CHARS.length,got=(r?CHARS.filter(c=>c.r===r):CHARS).filter(c=>Z[c.id]).length;
-    return `<button class="z-tab ${zFilter===r?"on":""}" data-r="${r}">${l} ${got}/${tot}</button>`}).join("");
+  $("zTabs").innerHTML=tabs.map(([r,l])=>{const L=r?CHARS.filter(c=>c.r===r):CHARS,got=L.filter(c=>Z[c.id]).length;return `<button class="z-tab ${zFilter===r?"on":""}" data-r="${r}">${l} ${got}/${L.length}</button>`}).join("");
   $("zTabs").querySelectorAll(".z-tab").forEach(b=>b.onclick=()=>{se("tap");zFilter=+b.dataset.r;renderTabs();renderGrid();});
   $("zSum").textContent=`${Object.keys(Z).length}/${CHARS.length}`;
 }
 function renderGrid(){
   const list=CHARS.filter(c=>!zFilter||c.r===zFilter);
-  $("grid").innerHTML=list.map(c=>{const got=!!Z[c.id];return `<div class="cell ${got?"":"locked"}" data-no="${c.no}" style="${got?`border-color:${RARE[c.r].c}`:""}"><span class="no">${c.no}</span>${meiSVG(c)}<div class="nm">${got?c.name:"？？？"}</div></div>`}).join("");
-  $("grid").querySelectorAll(".cell").forEach(el=>el.onclick=()=>{const c=CHARS[+el.dataset.no-1];se("tap");detail(c);});
+  $("grid").innerHTML=list.map(c=>{const got=!!Z[c.id];return `<div class="cell ${got?"":"locked"}" data-no="${c.no}" style="${got?`border-color:${RARE[c.r].c}`:""}"><span class="no">${P.partner===c.id?"🧡":c.no}</span>${meiSVG(c)}<div class="nm">${got?c.name:"？？？"}</div></div>`}).join("");
+  $("grid").querySelectorAll(".cell").forEach(el=>el.onclick=()=>{se("tap");detail(CHARS[+el.dataset.no-1]);});
 }
 function detail(c){
-  const got=!!Z[c.id],R=RARE[c.r];
-  $("detail").innerHTML=`<div class="d-art" style="${got?"":"filter:brightness(0) opacity(.15)"}">${meiSVG(c)}</div>
+  const got=!!Z[c.id],R=RARE[c.r],xp=P.xp[c.id]||0,lv=lvOf(xp),st=stageOf(lv),t=st===3?P.evo[c.id]:typeOf(c.id);
+  $("detail").innerHTML=`<div class="d-art" style="${got?"":"filter:brightness(0) opacity(.15)"}">${got?partnerSVG(c,st,t):meiSVG(c)}</div>
    <span class="rare-tag" style="background:${R.c}">${R.l}</span>
-   <div class="mei-name">${got?c.name:"？？？のタケル"}</div><div class="stars">${"★".repeat(c.r)}</div>
-   <div class="mei-desc">${got?c.desc+`<br><b>生まれた回数：${Z[c.id]}回</b>`:"まだ生まれていないタケル。高い成績をとると出会えるかも…？"}</div>
-   <button class="btn" style="width:100%;margin-top:12px" data-close>とじる</button>`;
+   <div class="mei-name">${got?pName(c,st):"？？？のタケル"}</div><div class="stars">${"★".repeat(c.r)}</div>
+   <div class="mei-desc">${got?c.desc+`<br><b>出会った回数：${Z[c.id]}回　Lv.${lv}（${STAGE[st]}）</b>`:"まだ出会っていないタケル。高い成績やガチャで出会えるかも…？"}</div>
+   ${got?statBars(c.id):""}
+   ${got?(P.partner===c.id?`<div class="memo">🧡 いまの相棒です</div>`:`<button class="btn" style="width:100%;margin-top:10px;background:#ff8a3d;box-shadow:0 4px 0 #d86a20" id="setPartner">🧡 相棒にする</button>`):""}
+   <button class="btn ghost" style="width:100%;margin-top:10px" data-close>とじる</button>`;
+  const sp=$("setPartner"); if(sp) sp.onclick=()=>{P.partner=c.id;saveAll();se("ok");toast(`${c.name}が相棒になった！`);closeModals();renderGrid();};
   openModal("detail");
 }
 
-/* モーダル・設定 */
-function openModal(n){ $("m-"+n).classList.add("on"); if(n==="settings")renderSettings(); }
-function closeModals(){ document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on")); }
+/* ================= きろく ================= */
+function openStats(){
+  const lvRow=lv=>{const L=WORDS[lv],m=L.filter(mastered).length;
+    return `<div class="lvbar"><div class="lb"><span>英検${lv}級</span><span>${m} / ${L.length}語（${Math.round(m/L.length*100)}%）</span></div><div class="xpbar"><i style="width:${m/L.length*100}%"></i></div></div>`;};
+  const ALLW=[...WORDS[5],...WORDS[4],...WORDS[3]];
+  const fRow=f=>{const k=FM[f].k,n=ALLW.filter(w=>stamps(w)[k]).length,a=P.fa[f],tot=a.c+a.w;
+    return `<div class="lvbar"><div class="lb"><span style="color:${FM[f].c}">${FM[f].t}</span><span>スタンプ ${n}/2100　正答率 ${tot?Math.round(a.c/tot*100):"-"}%</span></div><div class="xpbar"><i style="width:${n/21}%;background:${FM[f].c}"></i></div></div>`;};
+  const weak=Object.entries(ST).filter(([k,s])=>s.w>0&&WMAP[k]).map(([k,s])=>({w:WMAP[k],s,r:s.c/(s.c+s.w)})).sort((a,b)=>a.r-b.r||b.s.w-a.s.w).slice(0,10);
+  $("stats").innerHTML=`
+   <div class="box"><h3>がんばりの記録</h3><div class="sumgrid">
+     <div><b>${P.plays}</b>遊んだ回数</div><div><b>${P.streak}</b>連続日数</div>
+     <div><b>${CH_ORDER.reduce((t,l)=>t+CHD[l].stages.filter(s=>P.st[l+"-"+s.no]&&P.st[l+"-"+s.no].clear).length,0)}/210</b>クリアしたステージ</div><div><b>${P.boss}</b>ボス撃破</div>
+     <div><b>${P.grad}</b>巣立った単語</div><div><b>${P.maxCombo}</b>最大コンボ</div></div></div>
+   <div class="box"><h3>3つの力（5〜3級 2100語）</h3>${FORMS.map(fRow).join("")}<div style="font-size:11px;color:var(--sub)">スタンプは、その形式で正解するともらえ、間違えると消えます。</div></div>
+   <div class="box"><h3>マスターした単語（スタンプ3つ）</h3>${[5,4,3].map(lvRow).join("")}</div>
+   <div class="box"><h3>苦手な単語ランキング</h3>${weak.length?`<ul class="weak">${weak.map((x,i)=>`<li><span>${i+1}. <b>${x.w.en}</b> ${x.w.ja}</span><span>${x.s.c}/${x.s.c+x.s.w}</span></li>`).join("")}</ul>`:'<div style="font-size:13px;color:var(--sub)">まだありません。たくさん遊ぶと出てきます。</div>'}</div>`;
+  show("s-stats");
+}
+function openBadges(){
+  $("badges").innerHTML=BADGES.map(([id,ic,nm,cd])=>`<div class="bd ${BD[id]?"":"off"}"><span class="bi">${ic}</span><div><div class="bn">${nm}</div><div class="bc">${cd}</div></div></div>`).join("");
+  openModal("badges");
+}
+
+/* ================= ガチャ ================= */
+const GRATE=[55,28,12,4,.8,.2], GCOST=10;
+function machineSVG(){ return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect x="50" y="110" width="100" height="78" rx="12" fill="#2f86f0"/><rect x="80" y="150" width="40" height="26" rx="6" fill="#1d4f9a"/>
+  <circle cx="100" cy="132" r="9" fill="#ffd43b" stroke="#e0a000" stroke-width="3"/>
+  <circle cx="100" cy="70" r="58" fill="#e8f6ff" stroke="#9fc8ef" stroke-width="5"/>
+  ${[[78,60,"#ff6b6b"],[112,52,"#ffd43b"],[96,88,"#69db7c"],[124,84,"#b28ae0"],[74,92,"#4dabf7"],[100,40,"#ff9fd0"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}"/><path d="M${x-14} ${y} H${x+14}" stroke="#fff" stroke-width="3"/>`).join("")}
+  <ellipse cx="80" cy="40" rx="14" ry="6" fill="#fff" opacity=".7"/></svg>`; }
+function openGacha(){ $("coinN").textContent=P.coins; $("machine").innerHTML=machineSVG(); $("machine").style.display=""; $("gResult").classList.remove("on"); $("gName").textContent=""; $("gSub").textContent=`1回 ${GCOST}枚で回せるよ`; $("gSpin").textContent=`${GCOST}枚で回す`; $("gSpin").disabled=P.coins<GCOST; show("s-gacha"); }
+let gBusy=false;
+function spinGacha(){
+  if(gBusy)return; audioInit();
+  if(P.coins<GCOST){ toast("コインが足りないよ。復習でためよう！"); return; }
+  gBusy=true; P.coins-=GCOST; P.gacha++; saveAll(); $("coinN").textContent=P.coins; $("gSpin").disabled=true;
+  let r=Math.random()*100,rar=1;for(let i=0;i<6;i++){if((r-=GRATE[i])<0){rar=i+1;break;}}
+  const list=CHARS.filter(c=>c.r===rar), m=list[Math.floor(Math.random()*list.length)];
+  $("gResult").classList.remove("on"); $("machine").style.display=""; $("gName").textContent=""; $("gSub").textContent="ガラガラ…";
+  const mc=$("machine"); mc.classList.remove("spin"); void mc.offsetWidth; mc.classList.add("spin");
+  [0,200,400,600,800,1000].forEach(d=>setTimeout(()=>se("shake"),d));
+  setTimeout(()=>{
+    const f=$("flash");f.style.background=rar>=4?RARE[rar].g:"#fff";f.classList.remove("go");void f.offsetWidth;f.classList.add("go"); se(rar>=4?"rare":"hatch");
+    const isNew=!Z[m.id]; Z[m.id]=(Z[m.id]||0)+1; let sub;
+    if(isNew){ sub=`NEW！ ${RARE[m.r].l} ${"★".repeat(m.r)}`; if(!P.partner)P.partner=m.id; }
+    else { const x=addXP(m.id,40); sub=`ダブり！ ${m.name}に経験値+40（Lv.${x.a}）`; }
+    const nb=checkBadges(null); saveAll();
+    mc.style.display="none"; $("gResult").innerHTML=meiSVG(m); $("gResult").classList.add("on");
+    $("gName").innerHTML=`<span class="rare-tag" style="background:${RARE[m.r].c}">${RARE[m.r].l}</span> ${m.name}`;
+    $("gSub").textContent=sub; $("gSpin").disabled=P.coins<GCOST; $("gSpin").textContent=`もう1回（${GCOST}枚）`; gBusy=false;
+    if(nb.length) setTimeout(()=>toast("🏅 称号ゲット！ "+nb[0]),900);
+  },1400);
+}
+
+/* ================= モーダル・設定 ================= */
+function openModal(n){ $("m-"+n).classList.add("on"); if(n==="settings")renderSettings(); if(n==="settings"||n==="quit")pauseTimer(); }
+function closeModals(){ document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on")); resumeTimer(); }
 function renderSettings(){
   document.querySelectorAll("[data-sw]").forEach(b=>b.classList.toggle("on",!!S[b.dataset.sw]));
-  $("songs").innerHTML=Object.entries(TRACKS).map(([k,t])=>`<button class="song ${S.song===k?"on":""}" data-song="${k}">♪ ${t.t}</button>`).join("");
-  $("songs").querySelectorAll(".song").forEach(b=>b.onclick=()=>{S.song=b.dataset.song;saveS();se("tap");renderSettings();if(curScreen==="s-quiz"){AU.track=null;bgm(S.song);}});
+  $("nameIn").value=S.name||"";
+  $("songs").innerHTML=Object.entries(TRACKS).filter(([k])=>k!=="boss").map(([k,t])=>`<button class="song ${S.song===k?"on":""}" data-song="${k}">♪ ${t.t}</button>`).join("");
+  $("songs").querySelectorAll(".song").forEach(b=>b.onclick=()=>{S.song=b.dataset.song;saveS();se("tap");renderSettings();if(curScreen==="s-quiz"&&!(G&&G.qi>=G.bossStart)){AU.track=null;bgm(S.song);}});
 }
+$("nameIn").addEventListener("input",e=>{S.name=e.target.value.trim();saveS();});
 document.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{const k=b.dataset.sw;S[k]=!S[k];saveS();audioInit();se("tap");renderSettings();});
 document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]"); if(o){audioInit();se("tap");openModal(o.dataset.open);return;}
-  if(e.target.closest("[data-close]")||e.target.classList.contains("modal")){se("tap");closeModals();}
+  if(e.target.closest("[data-back]")){se("tap");goTitle();return;}
+  if(e.target.closest("[data-close]")||(e.target.classList.contains("modal")&&e.target.id!=="m-story")){se("tap");closeModals();}
 });
-document.addEventListener("pointerdown",audioInit,{once:true});
+let spUnlocked=false;
+let rsMode=null;
+function askReset(mode){ rsMode=mode; closeModals();
+  $("rsTitle").textContent=mode==="all"?"全部リセットしますか？":"学習記録だけ消しますか？";
+  $("rsText").innerHTML=mode==="all"?"単語のスタンプ、ステージ、ミニ模試、復習の巣、図鑑、相棒、コイン、称号、きろくを<b>すべて</b>消して、最初の状態にもどします。<br>（BGM・効果音などの設定と名前は残ります）"
+    :"単語のスタンプ、ステージ、ミニ模試、ストーリーの場面、復習の巣、きろく（正答率・遊んだ回数など）を消します。<br><b>図鑑・相棒とその育成・コイン・称号は残ります。</b>";
+  openModal("reset"); }
+function doReset(){
+  if(rsMode==="all"){ Z={}; BD={}; P={partner:null,xp:{},pity:0,daily:"",last:"",streak:0,plays:0,boss:0,grad:0,maxCombo:0,coins:0,gacha:0,
+      pw:{},evo:{},st:{},seen:{},fa:{ej:{c:0,w:0},je:{c:0,w:0},listen:{c:0,w:0}},bal:0,chc:{}}; }
+  else { Object.assign(P,{st:{},seen:{},chc:{},fa:{ej:{c:0,w:0},je:{c:0,w:0},listen:{c:0,w:0}},plays:0,boss:0,grad:0,maxCombo:0,bal:0,streak:0,last:"",pity:0}); delete P.ch1; }
+  ST={}; NEST={}; curCh=5; G=null; saveAll(); closeModals(); se("tap");
+  toast(rsMode==="all"?"全部リセットしました":"学習記録をリセットしました"); goTitle(); }
+$("rsAll").onclick=()=>{se("tap");askReset("all");};
+$("rsLearn").onclick=()=>{se("tap");askReset("learn");};
+$("rsYes").onclick=doReset;
+document.addEventListener("pointerdown",()=>{ audioInit(); if(!spUnlocked&&canListen){ spUnlocked=true; try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u);}catch(e){} } });
 
-/* イベント */
-$("tEgg").innerHTML=eggSVG(0,"#bfe0ff",false);
-$("tCollect").textContent=`図鑑 ${Object.keys(Z).length} / ${CHARS.length}`;
-document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>start(+b.dataset.lv));
-$("speak").onclick=()=>{audioInit();speak(qs[qi].en);};
+/* ================= イベント ================= */
+document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>start({kind:"free",lv:+b.dataset.lv}));
+document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>{audioInit();se("tap");S.fmode=b.dataset.mode;saveS();openFree();});
+$("speak").onclick=e=>{e.stopPropagation();audioInit();if(G)speak(G.qs[G.qi].en);};
 $("quitBtn").onclick=()=>{se("tap");openModal("quit");};
-$("quitYes").onclick=()=>{closeModals();goTitle();};
+$("quitYes").onclick=()=>{ const k=G&&G.kind; if(G){clearTimeout(G.timerT);clearTimeout(G.nextT);G.locked="done";G.paused=false;} saveAll(); closeModals(); if(k==="story"||k==="mock")openMap(); else goTitle(); };
+$("toStory").onclick=()=>{audioInit();se("tap");openMap(CH_ORDER.find(l=>!P.chc[l])||curCh);};
+$("toFree").onclick=()=>{audioInit();se("tap");openFree();};
 $("toZukan").onclick=()=>{audioInit();se("tap");openZukan();};
-$("zBack").onclick=()=>{se("tap");goTitle();};
-document.addEventListener("visibilitychange",()=>{try{if(!AU.ctx)return;document.hidden?AU.ctx.suspend():AU.ctx.resume();}catch(e){}});
+$("toStats").onclick=()=>{audioInit();se("tap");openStats();};
+$("toBadges").onclick=()=>{audioInit();se("tap");openBadges();};
+$("toGacha").onclick=()=>{audioInit();se("tap");openGacha();};
+$("toNest").onclick=()=>start({kind:"review"});
+$("gSpin").onclick=spinGacha;
+$("gNest").onclick=()=>start({kind:"review"});
+document.addEventListener("visibilitychange",()=>{try{ if(document.hidden){pauseTimer(); if(AU.ctx)AU.ctx.suspend();} else { if(AU.ctx)AU.ctx.resume(); if(!document.querySelector(".modal.on"))resumeTimer(); } }catch(e){}});
+goTitle();
 </script>
 </body>
 </html>
