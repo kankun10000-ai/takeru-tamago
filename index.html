@@ -278,7 +278,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 <div id="app">
   <!-- タイトル -->
   <section class="screen on" id="s-title">
-    <div class="t-top"><span class="ver">ver 3.2</span>
+    <div class="t-top"><span class="ver">ver 3.3</span>
       <div class="t-icons"><button class="ibtn" id="toBadges" aria-label="称号">🏅</button><button class="ibtn" id="toStats" aria-label="きろく">📊</button><button class="ibtn" data-open="settings" aria-label="設定">⚙️</button></div></div>
     <div class="t-main">
       <div class="logo">タケルくんの卵</div>
@@ -1150,7 +1150,7 @@ function partnerSVG(m,st,type){
   return s;
 }
 function pName(m,st){ const t=P.evo[m.id]; return st===3&&t?`【${TYPES[t].n}】${m.name}`:m.name; }
-function partnerInfo(){ if(!P.partner)return null; const m=CBY(P.partner); if(!m)return null; const xp=P.xp[m.id]||0, lv=lvOf(xp), st=stageOf(lv); return {m,xp,lv,st,type:st===3?P.evo[m.id]:typeOf(m.id)}; }
+function partnerInfo(){ if(!P.partner)return null; const m=CBY(P.partner); if(!m)return null; const xp=P.xp[m.id]||0, lv=lvOf(xp), st=stageOf(lv); if(st===3&&!P.evo[m.id])P.evo[m.id]=typeOf(m.id)||"king"; return {m,xp,lv,st,type:st===3?P.evo[m.id]:typeOf(m.id)}; }
 function addXP(id,g){ const b=lvOf(P.xp[id]||0); P.xp[id]=(P.xp[id]||0)+g; const a=lvOf(P.xp[id]); let evoT=null;
   if(stageOf(a)===3&&!P.evo[id]){ P.evo[id]=typeOf(id)||"king"; evoT=P.evo[id]; }
   return {b,a,evo:stageOf(a)>stageOf(b),evoT}; }
@@ -1396,6 +1396,7 @@ function render(){
   const qw=$("qword"); qw.classList.toggle("small",q.form==="je"||q.en.length>12);
   qw.textContent=q.form==="je"?q.ja:q.form==="listen"?"🎧 ？？？":q.en;
   $("memo").textContent=q.form==="listen"?"🔊を押すと何度でも聞けるよ":"";
+  $("speak").style.visibility=q.form==="je"?"hidden":"visible";
   if(inBoss){
     if(G.qi===G.bossStart){ $("qEgg").style.display="none"; renderBoss(); $("bossArea").classList.add("on"); banner(G.kind==="mock"?"試験官ドラゴン登場！":"ボス出現！"); se("boss"); AU.track=null; bgm("boss"); }
   } else $("qEgg").innerHTML=eggSVG(Math.round(G.score*20/G.n),predict(),G.score/G.n>=.75&&G.qi>=G.n*.6);
@@ -1440,6 +1441,7 @@ function answer(btn,c){
     else { anim($("qEgg"),"a-ng",ALLA); cheer("おしい…"); burst(4,["💦","💧"]); }
     se("ng");
   }
+  $("speak").style.visibility="visible";
   if(q.form!=="ej"){ $("qword").textContent=q.en; $("qword").classList.toggle("small",q.en.length>12); }
   $("memo").textContent=`${POSN[q.pos]}｜${q.en} = ${q.ja}${EX[q.en]&&q.lv===5?"　例："+EX[q.en]:EX[q.en]&&q.lv!==5?"　例："+EX[q.en]:""}`;
   if(q.form!=="listen"&&!ok) speak(q.en);
